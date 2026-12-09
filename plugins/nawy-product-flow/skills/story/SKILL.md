@@ -6,6 +6,9 @@ argument-hint: "[what to describe]"
 
 # User story
 
+**One buildable ticket** a developer picks up and a tester checks. Not `prd` (a whole feature, split into stories
+later) or `visual-spec` (a flow explained as a page).
+
 The story says **what** the feature does, precisely enough that a developer builds it and a tester checks it without
 asking. The look lives in the design or prototype, so the story never describes colours, spacing or fonts; it
 describes entry points, behaviour, data and rules. Product: from the config's `products` (first one) unless named.

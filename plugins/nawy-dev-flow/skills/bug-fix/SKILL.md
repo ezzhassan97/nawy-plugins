@@ -34,6 +34,8 @@ read-only), trace to the cause at file:line, grep every caller, choose the small
 2. The smallest change at the root (`ponytail`), in the repo's style (`conventions`). No refactors on the side.
 3. Commit `<KEY>-<n>: fix <what>`. Then walk the bug's own steps again in the running copy: expected now happens.
 4. Also check the siblings the diagnosis listed under "Also affected".
+5. Stop and ask when the fix grows past the bug (another feature, shared code, > ~100 lines) or needs a schema change
+   (the owner's yes, then the `db` skill's migration steps, local only).
 
 ## 5. Ship
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 — 2026-12-09
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`. No setup rerun needed.
+
+- `learn` is now `improve-flow` in both plugins (same job: a lesson from a session becomes a PR to this repo).
+- Every skill reviewed: clearer openings (`workspace`, `db`, `quarter-plan` vs `qbr` and other neighbours), failure
+  and stop cases added, "Ready for Deployment" never counted as released, `db` gained a Check section.
+- Every skill has a `GUIDE.md` (what it does, when, what to say, what you get, an example, steps).
+- Reference site: `site/index.html`, built by `node scripts/build-site.mjs` from the skills and guides; rebuilt by a
+  GitHub Action on every merge to `main`; `validate.sh` fails when it is stale.
+
 ## 2.1.0 — 2026-12-09
 
 New skills in both plugins; marketplace and both plugins at 2.1.0. No setup rerun needed: run a setup again only to

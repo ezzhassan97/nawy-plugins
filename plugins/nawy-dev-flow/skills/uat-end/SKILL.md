@@ -11,7 +11,10 @@ handles the stories tested in this session.
 
 ## 1. Move each story
 
-Its `[Bug]` sub-tasks that are not Done decide:
+No name given → `node scripts/dev-flow.mjs list` and pick the `uat-…` copies; several → ask which.
+
+Its `[Bug]` sub-tasks, and Bugs linked to it or labelled `<KEY>-<n>` (the way `bug-scan` files them), that are not
+Done decide:
 - any open → ask "<KEY>-<n> has open bugs — move it back to <jira.statuses.returned>?"; on yes, move it;
 - none → ask "<KEY>-<n> passed UAT — move it to <jira.statuses.passed>?"; on yes, move it.
 

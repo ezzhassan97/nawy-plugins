@@ -38,7 +38,8 @@ The reviewer judges a PR first by "does it look like our code". Read, then write
 6. Don'ts: <format only changed files, no new dependency without asking, …>
 ```
 
-At most ~12 lines. Point to the files; don't copy them.
+At most ~12 lines. Point to the files; don't copy them. No rule files at all → say so; the closest existing feature
+and the lint config are the rules.
 
 ## 3. Use it
 

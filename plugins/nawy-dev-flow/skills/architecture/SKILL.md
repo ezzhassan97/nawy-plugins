@@ -12,7 +12,7 @@ every finding says what it means for the product first, then the file.
 
 ## 1. Map
 
-1. Scope: the repo, or the module they named. Read `AGENTS.md`/`CLAUDE.md`, the `conventions` checklist, the folder
+1. Scope: the repo, or the module they named (not found → list the top folders and ask). Read `AGENTS.md`/`CLAUDE.md`, the `conventions` checklist, the folder
    tree (2–3 levels), entry points (routes, controllers, pages), the data layer (entities, schemas, migrations).
 2. Trace one real flow end to end that they care about (e.g. "save a unit"): screen → API call → controller →
    service → database, with file:line at each hop.

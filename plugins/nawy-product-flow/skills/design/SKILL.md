@@ -6,6 +6,9 @@ argument-hint: "[screen | system | audit]"
 
 # Design
 
+**What the screens look like**, in the product's own design language. Not `visual-spec` (how a flow works, as a
+diagram page) or `story` (the behaviour in words for Jira, which links this design).
+
 Rule one: **never invent what the design system has.** New screens use the product's components, patterns and
 tokens; anything new is called out as new. Modes: **design** (default), **system**, **audit**.
 
@@ -52,4 +55,4 @@ audit's numbers.
 
 Whenever the person corrects a design ("tags are pills", "dates go in the body, not the footer"), add one line to
 `<workspace>/references/design-rules.md` with the date, and say so. A rule that applies to every product → offer
-`learn`.
+`improve-flow`.

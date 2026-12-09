@@ -6,6 +6,9 @@ argument-hint: "[flow or feature]"
 
 # Visual spec
 
+**How something works, as one moving picture page.** Not `prd` (the spec in words), `story` (one Jira ticket) or
+`design` (what the screens look like); it explains flows and rules, it does not design screens.
+
 A page a developer, tester or manager opens once and understands. Conclusion first, then the moving diagrams, then
 the detail. Facts only from the sources given; unknowns go to Open questions.
 
@@ -15,6 +18,8 @@ the detail. Facts only from the sources given; unknowns go to Open questions.
 - 2–4 views, each a tab, proposed with its type: **Flow** (steps, branches, who does what), **States** (a record's
   lifecycle), **Before → After** (old process vs new), **Data** (where it's stored and read), **Rules** (tables).
 - Sources: the PRD, story, Jira epic, notes, a recording, or a repo path (read-only).
+
+Build only after they agree the views. No source at all → ask for one; never draw a flow from guesses.
 
 ## 2. Build from the template
 

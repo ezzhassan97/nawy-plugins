@@ -6,6 +6,7 @@ argument-hint: "[idea or problem]"
 
 # Ideate
 
+**Deciding what to build**, before any spec. Once an option is picked: `prd` (spec), `story` (one ticket).
 A conversation, not a document dump. One step at a time: ask, then build on the answer.
 
 ## 1. Frame (max 3 questions, multiple choice, recommended first)

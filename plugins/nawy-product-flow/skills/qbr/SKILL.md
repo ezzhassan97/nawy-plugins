@@ -6,6 +6,12 @@ argument-hint: "[quarter] [product]"
 
 # QBR: what went live, and what it changed
 
+**This looks BACK**: what went live last quarter and which numbers it moved, as a management deck, ending with a
+pointer to the next plan. **`quarter-plan` looks FORWARD** (strategy → streams → epics → features); run it for slide 6.
+
+Neighbours: `review` = the weekly / bi-weekly deck; `monthly-review` = one month vs the month before; `standup` =
+today's squad status.
+
 The story management hears: **we set out to move these numbers → these features went live → this is what moved →
 here is next quarter.** Rules: `../../references/management-rules.md` (no counts, no keys, no status names; every
 number Verified or Assumed).
@@ -19,7 +25,8 @@ first.
 ## 2. What went live (build nothing yet)
 
 From Jira (`../../references/jira.md`): epics and stories resolved to a released fix version (or merged to the prod
-branch) inside the quarter. Group into **features** (an epic, or one story that matters on its own), each with its
+branch) inside the quarter. "Ready for Deployment", UAT or Done-but-unreleased is **not live**: it goes to "Moved to
+next quarter". Jira not reachable → say so and stop (ask them to reconnect it). Group into **features** (an epic, or one story that matters on its own), each with its
 live date and the plan's pillar/metric it served. Show one table:
 
 | Feature | Live date | Plan pillar | Metric it should move | Number? |
@@ -36,7 +43,7 @@ it read-only and show the result; `queries` → hand the SQL over, they paste re
 
 ## 4. The deck
 
-Build on the review deck engine (`../review/assets/site/shared/`, components in `../review/references/building.md`;
+Show the slide outline (one line per slide, the numbers with their tags) and build only after a yes. Build on the review deck engine (`../review/assets/site/shared/`, components in `../review/references/building.md`;
 copy once, link relatively) at `<workspace>/outputs/qbr/<YYYY>-q<n>/index.html`:
 1. Cover: product, "Q<n> <YYYY> review", presenter, logo.
 2. The quarter in one line + 3–4 headline metrics (before → after, Verified/Assumed chip).
@@ -50,4 +57,4 @@ copy once, link relatively) at `<workspace>/outputs/qbr/<YYYY>-q<n>/index.html`:
 ## 5. Check and hand over
 
 Every slide at 1440 and 390 px, no console errors, no Jira key or count anywhere (search the HTML for the project key
-and "stories"). Give the path. Sharing → `publish`.
+and "stories"). Give the path. Sharing → `publish` (a PR, on a yes). Never send or post the deck yourself.

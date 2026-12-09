@@ -6,7 +6,8 @@ argument-hint: "[KEY-n or description]"
 
 # Diagnose a bug
 
-Read-only until the user picks a fix: no code changes, no data changes, no tickets moved.
+Read-only until the user picks a fix: no code changes, no data changes, no tickets moved. A production bug is looked
+at only in the browser, read-only; never production data writes or queries.
 
 ## 1. Pin it down
 

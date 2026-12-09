@@ -35,6 +35,14 @@ Short and visual. Never more than one screen.
 | Make a video | "demo video" / "launch video" | demo-video |
 | Find AI wins | "where could AI help us" | ai-opportunities |
 | Share a page | "publish this" | publish |
-| Improve a skill | "make this a rule for next time" | learn |
+| Improve a skill | "make this a rule for next time" | improve-flow |
+
+Easy to mix up:
+- **Forward or back?** `quarter-plan` plans the coming quarter; `qbr` reviews the one that ended; `roadmap` shows today.
+- **Which report?** `standup` today (squad) · `review` every week or two (management) · `monthly-review` month vs
+  month · `qbr` quarter impact.
+- **Which document?** `ideate` choose · `prd` the whole feature · `story` one ticket · `visual-spec` a flow as a
+  picture · `design` the screens.
+- **Which data?** `analytics` answers a question · `mixpanel-audit` checks the tracking.
 
 Nothing reaches Jira, Slack, GitHub or the site without your yes.

@@ -5,6 +5,10 @@ description: Build the next product review for management, an interactive deck i
 
 # Product review
 
+**The weekly / bi-weekly management deck**: released, in testing, in progress and next since the last review, one
+pitch page per feature. Not `standup` (today, for the squad), `monthly-review` (a month vs the month before) or `qbr`
+(the quarter's impact on numbers).
+
 Every week or two a product manager presents their product to management. This skill saves them the mundane part:
 going through Jira and GitHub, writing each feature's description, making the demo videos and placing the
 screenshots. It hands them a review they're proud of. It never decides for them what management sees, and it never
@@ -33,6 +37,7 @@ Never on the page:
 - story keys, Jira links or Jira status names. Testing says **Testing** or **UAT**, In progress says nothing more,
   Next is an order of priority;
 - bug fixes and cosmetic tweaks, unless the PM asks for one;
+- "Ready for Deployment" shown as released: it is **UAT** until it is Released;
 - numbers or charts the PM didn't give: nothing from a staging database, nothing estimated.
 
 ## 1. The period

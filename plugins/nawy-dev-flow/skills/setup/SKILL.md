@@ -103,7 +103,7 @@ talks to GitHub runs with `export GH_TOKEN=$(gh auth token --user <account>)` in
    reviewer, the commands, and the safety rules below.
 6. Shortcuts with a prefix, in `~/.claude/commands/`: `<prefix>-start.md`, `-end.md`, `-uat.md`, `-help.md`, each a
    `description` line and `Use the nawy-dev-flow:<skill> skill with: $ARGUMENTS`. Only missing ones; never overwrite.
-7. No built-in profile for this product → offer the `learn` skill to contribute it as `profiles/<product>.json`.
+7. No built-in profile for this product → offer the `improve-flow` skill to contribute it as `profiles/<product>.json`.
 
 Safety rules (CLAUDE.md and `rules`): never merge or approve a PR; never push to a protected branch; every piece of
 work ends in a PR; never merge the PR branch into a feature branch; a schema change → ask the owner first, migrations

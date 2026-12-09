@@ -16,7 +16,8 @@ says the bug is in production, and only read-only in the browser.
   (find the screens and endpoints in the code: routes, page names, controller paths).
 - Where (ask once, recommended first): **staging** (what testers see; needs the feature deployed — check as
   `uat-start` step 4) / **local** (a copy: `start <folder> <KEY>` or an existing one; needed for unmerged work).
-- Staging access: the browser pane on `staging.app` from `dev-flow.json`; the user signs in themselves. Code to read:
+- Staging access: the browser pane on `staging.app` from `dev-flow.json`; the user signs in themselves. Staging
+  answers 403 → as `uat-start` step 1. Not deployed yet → offer local instead. Code to read:
   `node scripts/dev-flow.mjs uat-start <name>` (read-only copies at the deployed branch).
 
 ## 2. Plan (show it, the user adds or cuts)

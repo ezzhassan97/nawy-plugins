@@ -28,7 +28,7 @@ input** = works, but a decision from the owner would make it right.
 | `demo-video` | Walkthrough or launch film | 1. Pick mode 2. Story / beat script 3. Material (real screens) 4. Stills to check 5. Render MP4 (launch: 2 variations) | Screenshots or recording | ready (walkthrough); new-untested (launch) |
 | `ai-opportunities` | AI explained, opportunities found, costs checked live | 1. Explain / find / check 2. Finds manual work 3. Scores in a table 4. Live prices from OpenRouter 5. Hands repo audits to dev-flow | Product, or the AI feature's usage numbers | new-untested |
 | `publish` | A page on the product site, via a PR | 1. Checks the page 2. Finds the existing page for the topic 3. Adds or updates it the site's way 4. PR on yes; the owner deploys | Site repo access | ready |
-| `learn` | Turns a lesson into a skill edit | 1. Names the lesson and where it belongs 2. Drafts the smallest edit 3. Shows the diff 4. PR to nawy-plugins on yes | A local clone or GitHub access | new-untested |
+| `improve-flow` | Turns a lesson into a skill edit | 1. Names the lesson and where it belongs 2. Drafts the smallest edit 3. Shows the diff 4. PR to nawy-plugins on yes | A local clone or GitHub access | new-untested |
 
 ## Shared references (plugin `references/`)
 

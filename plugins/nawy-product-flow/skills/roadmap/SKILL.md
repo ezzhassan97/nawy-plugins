@@ -6,7 +6,8 @@ argument-hint: "[product]"
 
 # Roadmap
 
-Read-only on Jira: never creates, moves or edits epics, versions or dates (that is `quarter-plan` step 4 or
+**A living snapshot of where things stand now**, refreshed from Jira any time. `quarter-plan` decides what the quarter
+holds (and is the only one that creates epics, on a yes); `qbr` tells management what it achieved. Read-only on Jira: never creates, moves or edits epics, versions or dates (that is `quarter-plan` step 4 or
 `backlog-grooming`, both after a yes).
 
 ## 1. Pull
@@ -18,10 +19,13 @@ Read-only on Jira: never creates, moves or edits epics, versions or dates (that 
    each Jira epic to its stream and metric by name; list plan epics with no Jira epic yet, and Jira epics outside the
    plan.
 
+Jira not reachable → say so and stop. No quarter plan → build without the objective strip and say so.
+
 ## 2. Stage each epic
 
-- **Finished**: the epic is Done, or every child is Done.
-- **Now**: any child in progress, review, testing or UAT, or some done with open ones left.
+- **Finished**: the epic is Done, or every child is Done and released (fix version released or merged to prod).
+  "Ready for Deployment" is not finished: it is Now.
+- **Now**: any child in progress, review, testing, UAT or Ready for Deployment, or some done with open ones left.
 - **Next**: only To Do children, or none yet (rank, then due date).
 Progress = done children / all children. Releases: released, current (unreleased with work in progress), planned.
 
@@ -40,5 +44,5 @@ file, updated in place.
 
 ## 4. Check and publish
 
-Open at 1440 and 390 px, no console errors. Then `publish` with section `roadmap` (the owner's site already has
+Open at 1440 and 390 px, no console errors. Give the path. On a yes, `publish` with section `roadmap` (the owner's site already has
 `roadmap-<product>` pages reading the Development data: replace one only if the owner agrees in the PR).

@@ -1,15 +1,19 @@
 ---
-name: learn
+name: improve-flow
 description: Makes the Nawy plugins better as they are used - when a session discovers a repo rule, a gotcha, a changed access step or a better way to do a step, it writes the concrete edit to the right skill, profile or reference in the nawy-plugins repo and opens a PR for the owner after the user says yes (the CONTRIBUTING flow). Use when the user says "remember this for everyone", "add this to the plugin", "the plugin got this wrong", "update the skill", or when a skill hits something its instructions didn't know (a new branch rule, a new bot command, a repo convention). Not for the person's own settings (setup) or one repo's AGENTS.md.
 argument-hint: "[what was learned]"
 ---
 
-# Learn: turn a lesson into a plugin PR
+# Improve flow: turn a lesson into a plugin PR
+
+The plugins live in one GitHub repo, `ezzhassan97/nawy-plugins`. This skill turns one lesson from this session into
+one small PR there; the owner reviews and merges it, and then everyone gets it. One lesson per PR.
 
 ## 1. Name the lesson
 
 One sentence: what happened, what the right behaviour is, how we know (the error, the tech lead's words, a merged
 PR). Not sure it is true for everyone → ask the user; personal preferences go to their config or AGENTS.md instead.
+A lesson about a product-flow skill (story, design, prd…) → `nawy-product-flow:improve-flow`.
 
 ## 2. Find where it belongs (smallest place)
 
@@ -24,17 +28,21 @@ PR). Not sure it is true for everyone → ask the user; personal preferences go 
 
 ## 3. The edit
 
-1. The repo: `~/nawy/nawy-plugins` or wherever the user has it; else clone `ezzhassan97/nawy-plugins` there (with
-   `GH_TOKEN=$(gh auth token --user <github.account>)`). Fetch, branch `<prefix or initials>/learn-<slug>` from the
-   latest `main`.
+1. The repo: `<root>/nawy-plugins` (default `~/nawy/nawy-plugins`) or wherever the user has it; else clone
+   `ezzhassan97/nawy-plugins` there, never inside a product repo (with `GH_TOKEN=$(gh auth token --user
+   <github.account>)`). Fetch, branch `<prefix or initials>/improve-<slug>` from the latest `origin/main`. An open PR
+   on the same thing (`gh pr list --repo ezzhassan97/nawy-plugins --search "<words>"`) → add to it or stop.
 2. Make the smallest edit that teaches it: one line or one table row beats a new section. Keep the file's style.
    Never secrets: no passwords, tokens, account IDs, DB logins, `.env` values, hosts with credentials.
 3. Bump the patch version of the plugin in its `plugin.json` **and** its entry in `.claude-plugin/marketplace.json`
    (they must match), and add a `CHANGELOG.md` line.
 4. `sh scripts/validate.sh` → fix every error.
 5. Show the diff and the PR text to the user. Only on their yes: push the branch and
-   `gh pr create --base main --title "learn: <lesson>" --body "<what, why, evidence>"`. The owner reviews and merges;
-   never merge it.
+   `gh pr create --repo ezzhassan97/nawy-plugins --base main --title "improve: <lesson>" --body "<what, why,
+   evidence, how tested>"`. The owner reviews and merges; never merge it. Give the PR link.
+
+No access to the repo (clone or push refused) → save the diff as
+`<product-workspace>/outputs/improve-flow/<date>-<slug>.patch` and tell the person to send it to the owner.
 
 ## 4. Until it merges
 

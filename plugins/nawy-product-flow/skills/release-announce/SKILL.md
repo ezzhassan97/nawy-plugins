@@ -22,7 +22,9 @@ argument-hint: "[release or feature]"
 
 From Jira (`../../references/jira.md`): the version's issues with status, assignee and epic; group stories into
 features (an epic, or a story that matters alone). From descriptions: the problem and what changed for the user, in
-one line each. Bug fixes go in one "Fixes" line, or out. Personal data never.
+one line each. Bug fixes go in one "Fixes" line, or out. Personal data never. "Now live" only for what is Released
+(version released or merged to prod); anything still in "Ready for Deployment" or testing → ask: wait, or say
+"coming soon". Jira not reachable → draft from their notes only and say so.
 
 ## 3. Draft each chosen format
 

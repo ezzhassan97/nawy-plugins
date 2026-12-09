@@ -67,4 +67,4 @@ Done → `node scripts/dev-flow.mjs doctor` in the workspace; every ✗ maps to 
 
 Show the checklist again with what changed, and what is still waiting on someone else (an approval, the tech lead's
 `.env` values). Anything you could not confirm → "confirm with your tech lead". A new step or a changed command
-learned here → offer the `learn` skill so the next person gets it.
+learned here → offer the `improve-flow` skill so the next person gets it.

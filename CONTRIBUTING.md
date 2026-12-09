@@ -65,9 +65,35 @@ or auto-update.
 A skill that writes files writes them to `<product>/product-workspace/outputs/<type>/` as
 `plugins/nawy-dev-flow/references/workspace-layout.md` says (the product plugin keeps a copy; change both). New
 output type → a row there first. Learned facts go to the smallest place (a profile row, a template line), as the
-`learn` skill's table lists.
+`improve-flow` skill's table lists.
 
 ## Docs
 
 A new or changed skill updates its row in `docs/skills-dev-flow.md` or `docs/skills-product-flow.md` (what it does,
 3–6 steps, status). `scripts/validate.sh` also fails when a SKILL.md points to a file that does not exist.
+
+## The reference site
+
+`site/index.html` is one page listing every skill (what it does, what to say, what you get, an example, steps). It is
+built from the repo, never edited by hand: each skill's `SKILL.md` frontmatter plus a `GUIDE.md` beside it. **Every
+new skill needs a `GUIDE.md`**, in this format (headings exactly as written):
+
+```
+---
+title: Start a story
+category: Build            (dev flow: Get started | Build | Test and fix | Review and quality | Access and data | Help | Improve;
+                            product flow: Get started | Discover and define | Design | Plan | Report | Measure | Launch | Help | Improve)
+who: PM | Developer | Everyone
+---
+## What it does     2-3 sentences
+## Use it when      bullets
+## Say              bullets, each a quoted example prompt; the first is the most typical
+## What you get     bullets
+## Example          a line of prose and a fenced ```text block
+## Steps            numbered list
+## Good to know     bullets; `skill-name` links to that skill
+```
+
+Rebuild with `node scripts/build-site.mjs` and commit `site/index.html` with your change (`--strict` fails on a
+missing or incomplete guide). `scripts/validate.sh` fails if the page is out of date, and a GitHub Action rebuilds and
+commits it on every merge to `main`.

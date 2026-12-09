@@ -27,6 +27,8 @@ Per AI feature, one row: what it does for the user · file:line · provider + mo
 cron schedule, or the data counts via `node scripts/dev-flow.mjs sql "SELECT COUNT(*) …"` read-only; else ask the
 user, else a stated guess).
 
+No AI found → say so with the searches run, skip to step 5 (opportunities).
+
 ## 2. Cost (live prices only)
 
 Fetch current prices at run time; never use remembered prices:
@@ -35,7 +37,7 @@ Fetch current prices at run time; never use remembered prices:
 - the provider's own pricing page when the model isn't there (note the date read).
 Cost per call = input tokens × input price + output tokens × output price (estimate tokens from the prompt file
 size: characters ÷ 4). Per month = per call × calls per month. Show the assumptions next to each number; mark
-estimates "≈".
+estimates "≈". No live price reachable → write "price not checked" for that model; never fill in a remembered one.
 
 ## 3. Smells (each with evidence and what it costs)
 

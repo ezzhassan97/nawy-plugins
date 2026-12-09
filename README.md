@@ -20,6 +20,9 @@ Ezz Hassan, who owns this repo and the product workspace site.
 | `nawy-product-flow` | the product side: stories, PRDs, designs, reviews, standups, QBRs, roadmap, analytics, demo videos | [docs/skills-product-flow.md](docs/skills-product-flow.md) |
 | `nawy-dev-flow` | building: setup, access, start → review → end (PR), UAT, bug scan and fix, architecture, health, AI audit, help | [docs/skills-dev-flow.md](docs/skills-dev-flow.md) |
 
+Reference site: [`site/index.html`](site/index.html), every skill with what to say, what you get and an example. Open
+it in a browser; it rebuilds itself from the skills on every merge to `main`.
+
 Recommended third-party plugins, listed in the same marketplace: `ponytail` (smallest change that works),
 `mattpocock-skills` (grilling, TDD, code review, diagnosing bugs), `impeccable` (frontend design quality).
 
@@ -54,7 +57,7 @@ Lost at any point: `/nawy-dev-flow:help` or `/nawy-product-flow:help`.
 | "map the backend" / "AI audit" / "health check" | `architecture` / `ai-audit` / `health` |
 | "standup" / "weekly review for Sunday" / "monthly review" / "QBR" / "roadmap" | the product skills |
 | "publish this page" | `publish` → a PR to the product workspace site; its owner deploys |
-| "remember this for everyone" | `learn` → a PR to this repo |
+| "remember this for everyone" | `improve-flow` → a PR to this repo |
 
 Your setup can add shortcuts with your own prefix (`/jd-start`, `/jd-story`).
 
@@ -87,7 +90,7 @@ Your config, workspace and shortcuts stay; `start` refreshes the workspace's cop
 3. Try it: `claude --plugin-dir ./plugins/<plugin>`, ask for it in plain words.
 4. `sh scripts/validate.sh`, bump the version, a line in `CHANGELOG.md`, open a PR. The owner reviews and merges.
 
-Or let Claude do it: say "remember this for everyone" (the `learn` skill). Full rules:
+Or let Claude do it: say "remember this for everyone" (the `improve-flow` skill). Full rules:
 [CONTRIBUTING.md](CONTRIBUTING.md). A skill only for you can live in `~/.claude/skills/` instead.
 
 ## Safe by default

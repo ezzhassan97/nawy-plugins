@@ -6,6 +6,9 @@ argument-hint: "[question]"
 
 # Analytics: question → query → insight
 
+**Answers a question with numbers from the product's database.** Not `mixpanel-audit` (checks whether the Mixpanel
+tracking itself is clean, answers no business question).
+
 Read-only, always. Mode from `productFlow.<product>.data.mode` (`../../references/product-config.md`): `direct` = run
 queries through the person's read-only connector or `nawy-dev-flow:db`; `queries` = write the SQL, they run it in
 Metabase and paste the result (CSV or a screenshot); no access = their files (CSV, Excel, a Sheet).

@@ -9,8 +9,9 @@ argument-hint: <folder>
 Settings: as in the `start` skill (config → workspace → `dev-flow.json`). Run from the workspace; follow `rules`.
 
 Before anything leaves this computer (step 4 on), show one short summary: per repo the branch → PR branch and
-reviewers, the story's move, the Slack message. Push, open PRs and message only on their yes. **Never** merge, approve,
-push to a protected branch (`branches.protected`), resolve conflicts with the PR branch, deploy or run a migration
+reviewers, the story's move, the Slack message. Push, open PRs and message only on their yes; a no or a change →
+adjust and show it again; nothing leaves and the copies stay. **Never** merge, approve, push to a protected branch
+(`branches.protected`), force-push (`--force`), resolve conflicts with the PR branch, deploy or run a migration
 outside local. Every GitHub command: `export GH_TOKEN=$(gh auth token --user <github.account>)` in the same shell.
 
 ## 1. What is being shipped
@@ -26,7 +27,8 @@ the migration PR too (4b).
 1. Unsaved changes → commit `<KEY>-<n>: <what changed>`. Never `.env` or secrets.
 2. The repo's `checks` in each copy; fix what fails. Formatters and `--fix` linters only on the branch's own files
    (`git diff --name-only origin/<base>...HEAD`); commit `<KEY>-<n>: lint and format`. A check already failing on
-   `<base>` → say so; don't fix unrelated code.
+   `<base>` → say so; don't fix unrelated code. A check this branch breaks and you can't fix → stop and ask; a PR
+   with it failing only on their yes, written under Notes for the reviewer.
 3. **The `review` skill** on each copy (`../review/SKILL.md`): conventions, code review, simplify, security when it
    applies, and the verification run. Fix what it calls real (with the user's yes for anything beyond the story);
    list the rest with why under Notes for the reviewer. Never skip it, even for "a small change".
@@ -45,7 +47,8 @@ the migration PR too (4b).
 
 ## 4. Push and open the PRs
 
-Per repo with commits: `git push -u origin <branch>`. An open PR exists → refresh its description. Else
+Per repo with commits: `git push -u origin <branch>`. Push rejected (the remote branch moved, or 403) → stop and
+tell the user plainly (403 → the `access` skill); never force. An open PR exists → refresh its description. Else
 `gh pr create --repo <github> --base <pr branch> --head <branch> --title "<KEY>-<n> <Story title>"
 --reviewer <repos[].reviewers, else review.github> --body …`. Order: migration PR (4b), backend, others; then edit the earlier ones so
 every PR links every other. A PR from this branch already merged → a new PR.

@@ -36,7 +36,7 @@ Paths in the config always win (older setups such as `~/dev/ims` keep working).
 | `designs/`, `prototypes/`, `visual-specs/` | product design, visual-spec |
 | `reviews/`, `standups/`, `monthly/`, `qbr/`, `quarter-plans/`, `roadmap/` | product review, standup, monthly-review, qbr, quarter-plan, roadmap |
 | `analytics/`, `mixpanel/`, `backlog/` | product analytics, mixpanel-audit, backlog-grooming |
-| `announcements/`, `videos/`, `ai/`, `learn/` | product release-announce, demo-video, ai-opportunities, learn (both plugins) |
+| `announcements/`, `videos/`, `ai/`, `improve-flow/` | product release-announce, demo-video, ai-opportunities, improve-flow (both plugins) |
 | `briefs/` | one-pagers that fit nowhere else |
 | `bugs/` | dev diagnose, bug-scan, bug-fix |
 | `uat/` | dev uat-start (when kept) |

@@ -20,5 +20,7 @@ done
 node plugins/nawy-dev-flow/scripts/guard.mjs --test || fail=1
 node --check plugins/nawy-dev-flow/scripts/dev-flow.mjs && sh -n plugins/nawy-dev-flow/scripts/ims-cron-locks.sh \
   && sh -n plugins/nawy-dev-flow/scripts/machine-check.sh || fail=1
+# The reference site must be rebuilt from the current skills (node scripts/build-site.mjs).
+node scripts/build-site.mjs --check || fail=1
 [ $fail = 0 ] && echo "✓ all checks passed"
 exit $fail

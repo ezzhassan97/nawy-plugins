@@ -6,12 +6,20 @@ argument-hint: "[setup|tidy|where <type>] [product]"
 
 # Workspace
 
+In plain words: this skill decides **where things live on your Mac**. Each product gets one folder with two parts:
+`repos/` (the company's code, plus the private copies you build in) and `product-workspace/outputs/` (every file the
+plugins make for you: stories, bug reports, health checks…, sorted by type). It creates those folders, tells any
+skill where to save, and tidies duplicates and strays, only after you say yes.
+
 The layout and rules: `../../references/workspace-layout.md` (read it first; it is the contract both plugins write
-by). Config: `~/.claude/nawy/config.json` (`root`, `workspaces`, `productWorkspaces`).
+by). Config: `~/.claude/nawy/config.json` (`root`, `products`, `workspaces`, `productWorkspaces`).
+
+No mode given → config has no `root` → **setup**; else show the tree (2 levels) and ask: **tidy** (recommended) /
+where does X go / repair the folders. Several products and none named → ask which (or all).
 
 ## setup (create or repair, idempotent)
 
-1. Root: config `root`, else ask: **`~/nawy`** (recommended) / another folder. Products: config `products`.
+1. Root: config `root`, else ask: **`~/nawy`** (recommended) / another folder. Products: config `products`, else ask.
 2. `mkdir -p` for each product: `<root>/<product>/product-workspace/{references,outputs/<type>}` for every type in
    the layout's table, and `<root>/<product>/repos` for people who build (`setup` clones into it). Never touches
    what exists.
@@ -39,5 +47,7 @@ Answer with the exact folder for that type and product (from config + layout), a
    others — show what), **move** (to the right type folder, renamed to the pattern), or **delete** (only exact
    duplicates by content hash, `shasum`). Show it as a numbered table: files → action → result.
 3. On their yes (all, or the numbers they pick): do it. Deleting goes to the Trash (`mv` into `~/.Trash/`), never
-   `rm`, and only after the list was shown. Report what changed.
-4. Never touch code repos' tracked files, `.env` files, `.worktrees/`, or anything inside git history.
+   `rm`, and only after the list was shown. A name already in the Trash → add the time to the name, never overwrite.
+   Merging rewrites the kept file only after showing what is folded in. Report what changed (numbered, before → after).
+4. Never touch code repos' tracked files, `.env` files, `.worktrees/`, `raw/` exports, or anything inside git history.
+5. Nothing found → say "tidy: nothing to do" and stop.

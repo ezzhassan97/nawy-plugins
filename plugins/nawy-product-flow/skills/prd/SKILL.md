@@ -6,6 +6,9 @@ argument-hint: "[feature]"
 
 # PRD / spec
 
+**The whole feature in words**, bigger than one ticket. Not `story` (one buildable ticket for Jira), `visual-spec`
+(the same knowledge as a clickable picture) or `ideate` (still choosing what to build).
+
 Shorter is better: a developer, a tester and a manager each find their part in a minute.
 
 ## 1. Gather (ask once, then read)
@@ -38,5 +41,6 @@ A flow with branches, states or a before/after → offer `visual-spec` and link 
 ## 3. Save and hand over
 
 `<workspace>/outputs/prds/<kebab-feature>/prd.md` (`../../references/workspace-layout.md`). Update the same file on
-later rounds. Offer: "Split it into stories?" → the `story` skill per slice (small, each shippable, in build order).
-Sharing → `publish`.
+later rounds. Show the PRD in the chat and list the "(to confirm)" points with who should answer each. Offer:
+"Split it into stories?" → show the split as a numbered list (title, one line, size, in build order; each small and
+shippable) and wait for a yes; then the `story` skill per slice (each asks before filing in Jira). Sharing → `publish`.

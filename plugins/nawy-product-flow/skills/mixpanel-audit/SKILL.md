@@ -6,6 +6,9 @@ argument-hint: "[product]"
 
 # Mixpanel audit
 
+**Checks the tracking, not the business.** It tells you which events and properties are broken, duplicated or
+missing; to answer a question like "how many leads last month", use `analytics`.
+
 Read-only on Mixpanel: the audit proposes; the person (or their developer) changes tracking and hides/deletes events
 in Mixpanel. Product with `productFlow.<product>.mixpanel = null` → say so and stop.
 

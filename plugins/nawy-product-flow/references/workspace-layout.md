@@ -27,7 +27,7 @@ disagree, tell the owner; the dev-flow copy wins.
 | `designs/`, `prototypes/`, `visual-specs/` | design, visual-spec |
 | `reviews/`, `standups/`, `monthly/`, `qbr/`, `quarter-plans/`, `roadmap/` | review, standup, monthly-review, qbr, quarter-plan, roadmap |
 | `analytics/`, `mixpanel/`, `backlog/` | analytics, mixpanel-audit, backlog-grooming |
-| `announcements/`, `videos/`, `ai/`, `learn/` | release-announce, demo-video, ai-opportunities, learn |
+| `announcements/`, `videos/`, `ai/`, `improve-flow/` | release-announce, demo-video, ai-opportunities, improve-flow |
 | `briefs/` | one-pagers that fit nowhere else |
 
 ## File names

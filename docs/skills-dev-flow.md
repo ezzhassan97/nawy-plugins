@@ -27,7 +27,7 @@ input** = works, but a fact or decision from the owner would make it right.
 | `architecture` | Map a module, plan small refactor PRs | 1. Map + one traced flow 2. Diagnose (codebase-design) 3. Ladder of small PRs 4. Saved; steps go through start/end | new-untested |
 | `health` | Repo health report | 1. Architecture candidates 2. Likely bugs in hot files 3. Dead code (knip) 4. Report + "do next" | ready |
 | `ai-audit` | Where AI is used, cost, better options | 1. Find calls/prompts/embeddings 2. Cost from live prices 3. Smells 4. Cheaper/newer models (live) 5. Opportunities 6. Report | new-untested |
-| `learn` | Lessons → a PR to this repo | 1. Name the lesson 2. Find the file 3. Smallest edit + version bump + changelog 4. validate.sh 5. PR on yes; owner merges | new-untested |
+| `improve-flow` | Lessons → a PR to this repo | 1. Name the lesson 2. Find the file 3. Smallest edit + version bump + changelog 4. validate.sh 5. PR on yes; owner merges | new-untested |
 | `help` | Menu of everything | 1. Table of skills with example phrases 2. Points to the topics | new-untested |
 | `help-dev` | How start → build → end works | 1. Diagram 2. Four steps 3. Example phrases | new-untested |
 | `help-pr` | How the PR is opened | 1. Target branch 2. Reviewer 3. What it contains 4. After the PR | new-untested |

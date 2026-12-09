@@ -6,6 +6,9 @@ argument-hint: "[product]"
 
 # Standup brief
 
+**Today, for the squad**: who moved what since the last standup, who is blocked, which PRs wait. Not a management
+output: that is `review` (weekly deck), `monthly-review` or `qbr`.
+
 Read-only: never moves, comments on or creates Jira issues; never comments on, approves or merges PRs; never sends the
 brief anywhere without a yes. Product: named, else the config's first.
 
@@ -19,7 +22,7 @@ brief anywhere without a yes. Product: named, else the config's first.
 
 1. **Window**: since the previous working day's standup. Nawy week is Sun–Thu (Sunday → back to Thursday morning).
 2. **Jira** (`../../references/jira.md` for the connector): `project = <KEY> AND status CHANGED DURING (<start>, now())`
-   → per person: from → to, finished, in progress now.
+   → per person: from → to, finished, in progress now. Jira not reachable → say so and stop.
 3. **Blockers**: On-hold, Returned for Fix, Re-Open; Code Review > 2 days; In Progress with no update for 3+ days.
 4. **PRs**, in one shell with `export GH_TOKEN=$(gh auth token --user <github.account>)`:
    `gh pr list --repo NawyRE/<repo> --state open --json number,title,author,createdAt,isDraft,reviewDecision,baseRefName`;
@@ -34,7 +37,7 @@ brief anywhere without a yes. Product: named, else the config's first.
 - Title with the date, then **Ask about**: at most 3 bullets, the most useful questions for today.
 - Table: Person | Moved since last standup | In progress now | Blocked / waiting.
 - **PRs waiting**: Repo | PR | Author | Age | Review state.
-- **Shipped**: one line.
+- **Shipped**: one line; only what was Released or merged to the prod branch ("Ready for Deployment" is not shipped).
 - Issue keys as links (`https://nawy.atlassian.net/browse/<KEY>-<n>`). Names from Jira; no emails or phone numbers.
 
 Want it every morning? Offer a scheduled task that runs this skill (Sun–Thu, 30 min before standup); create it only on yes.

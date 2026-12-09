@@ -14,6 +14,8 @@ time, and report. Rules and JQL: `references/checks.md`. Jira tools: `../../refe
 Board or project (default: the config's), whole backlog or a period (created/updated since), include bugs (yes),
 and what "stale" means for them (default: no update for 90 days, not in an active sprint or release).
 
+Jira not reachable → say so and stop. Over ~500 issues → say so and offer to go one epic or one period at a time.
+
 ## 2. Pull (quietly)
 
 All open issues in scope with: key, type, summary, status, assignee, parent (epic), fix versions, created, updated,

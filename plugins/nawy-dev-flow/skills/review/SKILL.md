@@ -44,6 +44,9 @@ Merge the findings into one list; drop duplicates and style nits the repo's lint
    `read_network_requests` for the calls → 200 with the expected data). Screenshots of changed screens for the PR.
 4. A schema change → confirm it ran down and up on the **local** database (`db` skill); never elsewhere.
 
+A step that can't run (the app won't start, no data, no access) → the verdict says "not verified: <what, why>";
+never "Ready: yes" without step 4.
+
 ## 5. Verdict
 
 ```

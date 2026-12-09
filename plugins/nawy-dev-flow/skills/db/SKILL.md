@@ -5,8 +5,22 @@ description: Guides database access for local work on Nawy repos - a local datab
 
 # Database access
 
+In plain words: the app you run on your laptop needs data to show. This skill connects it to one of two places:
+**a local copy** of the database on your own Mac (recommended: safe to play with, nobody else sees it) or **staging's
+shared database** through a secure tunnel (real test data, but other people use it, so look, don't change). It also
+fixes "no data" errors and is the only way a database structure change (a **migration**) is tried, locally.
+
 Settings: the product's `dev-flow.json` (`tunnels`, `localDb`, `db`, `migrations`) and the profile's `databases`
-(`../../profiles/<product>.json`). The person's choice: `db` in `~/.claude/nawy/config.json`.
+(`../../profiles/<product>.json`). The person's choice: `db` in `~/.claude/nawy/config.json`. No `dev-flow.json` →
+the `setup` skill first. No choice saved → ask: **local copy** (recommended) / staging tunnel / explain the difference.
+
+## Check (what `start` and `setup` run, and "is my database OK?")
+
+1. `node scripts/dev-flow.mjs doctor` from the workspace → every ✗ has its fix on the same line.
+2. Local copy: `lsof -iTCP:<localDb.port> -sTCP:LISTEN` → nothing → run `localDb.start`, check again.
+3. Tunnels: `node scripts/dev-flow.mjs tunnels` (it checks only the local listener) → `up` / `started` / `FAILED`.
+4. Proof: the backend's health route → 200, and a list page's calls return rows.
+Tell the person in one line: `Database: local MySQL on 3307 ✓` or `Database: staging (tunnel 3308) ✓, read-only`.
 
 ## Rules (always)
 
@@ -31,7 +45,9 @@ tech lead or the `.env`, into `dev-flow.json` `tunnels`; never into the plugin.
 
 Same engine and version as staging (IMS: Homebrew `mysql@8.4` on 127.0.0.1:3307, same `sql_mode`). Filled from a
 read-only dump of staging over the tunnel (`mysqldump --single-transaction --no-tablespaces`, big non-product tables
-without rows), restored locally; refresh weekly or when needed. Save `localDb` (port, start command) and point the
+without rows), restored locally; refresh weekly or when needed. Before the first dump say the rough size and time
+and get a yes. The dump file is staging data: write it to the scratchpad (never inside a repo or `product-workspace/`), never
+commit or share it, and move it to the Trash after the restore. Never dump production. Save `localDb` (port, start command) and point the
 backend's DB keys at it in `repos[].env` (key names and local values only). New copies use it; safe to experiment,
 and the only place migrations run. IMS Mongo has no local copy: all copies use the testing DocumentDB tunnel.
 
@@ -59,7 +75,9 @@ staging keys), restart that backend, say which database it now uses.
 
 ## Reading data for UAT
 
-`node scripts/dev-flow.mjs sql "SELECT …"` (needs `db` in dev-flow.json): SELECT only, with a LIMIT.
+`node scripts/dev-flow.mjs sql "SELECT …"` (needs `db` in dev-flow.json): SELECT only, with a LIMIT. The script
+refuses anything else. Show results as a small table; never paste personal data (phones, emails, national IDs)
+into reports: count or mask them.
 
 ## Migrations (only with the owner's yes, every time)
 

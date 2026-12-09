@@ -1,6 +1,6 @@
 ---
 name: uat-start
-description: Runs UAT of product stories on the deployed staging app, run as /nawy-dev-flow:uat-start with optional story keys. Tests each story against its requirements in the browser, the API calls and the data, from read-only copies of the staging code, reports the findings, and files the bugs the user approves as Jira sub-tasks with the screenshot inline. Never changes code. Use when the user wants a story tested or re-tested, the stories waiting for product testing checked, or bugs found in something already on staging.
+description: Runs UAT of product stories on the deployed staging app, run as /nawy-dev-flow:uat-start with optional story keys. Tests each story against its requirements in the browser, the API calls and the data, from read-only copies of the staging code, reports the findings, and files the bugs the user approves as Jira sub-tasks with the screenshot inline. Never changes code. Use when the user says "test this on staging", "UAT IMS-1234", wants a story tested or re-tested, the stories waiting for product testing checked, or bugs found in something already on staging. Not for finding why one known bug happens (diagnose).
 argument-hint: [KEY-n …]
 ---
 

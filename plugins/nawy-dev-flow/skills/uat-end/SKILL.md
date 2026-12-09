@@ -12,7 +12,7 @@ handles the stories tested in this session.
 ## 1. Move each story
 
 Its `[Bug]` sub-tasks that are not Done decide:
-- any open → move the story to `jira.statuses.returned`;
+- any open → ask "<KEY>-<n> has open bugs — move it back to <jira.statuses.returned>?"; on yes, move it;
 - none → ask "<KEY>-<n> passed UAT — move it to <jira.statuses.passed>?"; on yes, move it.
 
 List the story's transitions and pick by the status it leads **to**. None leads there → tell the user what is

@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.0.1 — 2026-12-09
+
+Hardening after the first test pass. No setup rerun needed.
+
+- Safety hook in both plugins (`hooks/hooks.json`, `scripts/guard.mjs`): blocks `gh pr merge`, PR approvals, pushes
+  to protected branches, merging staging/test/testing into a feature branch, and `vercel deploy`.
+- `end` shows a summary and waits for a yes before pushing, opening PRs or messaging; `start` files a new Jira story
+  only on a yes; `uat-end` asks before returning a story.
+- `dev-flow.mjs`: `--help` works without a workspace; `sql` runs in a read-only transaction; warns when a copy's
+  `.env` is not git-ignored. `ims-cron-locks.sh` fails when it finds no job keys or cannot set a lock.
+- Setup is idempotent: merges config, never overwrites shortcuts or the workspace `AGENTS.md`, skips questions the
+  other setup answered; product setup is the entry for new people and offers dev setup; `start` refreshes the
+  workspace scripts after a plugin update.
+- Profiles from merged-PR data (last 60 days): per-repo `reviewers`; ims-ai PRs go to `testing` (reviewer
+  mabdussalam); E-realty reviewers okashoon / AnasKhaled7 / MoKamall. Unconfirmed items marked "CONFIRM WITH OWNER".
+- Descriptions sharpened so setup, story/start, end/publish, uat-start and standup route correctly.
+- README: one repo, one marketplace (`nawy`), two plugins; zero to working in the first 10 lines; Update and
+  Add your own skill sections.
+
 ## 2.0.0 — 2026-12-09
 
 One private marketplace, `nawy`, replacing the public `nawy-dev-flow` (1.1.0) and `nawy-product-review` (1.0.0).

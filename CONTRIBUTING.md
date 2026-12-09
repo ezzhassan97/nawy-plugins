@@ -33,6 +33,8 @@ plugins/<plugin>/
 - Under ~150 lines. Steps a person can follow; point to files instead of copying them.
 - Plain words: the readers are product people.
 - Paths to plugin files are relative to the skill folder (`../../references/jira.md`).
+- Shared by both plugins, identical copies (validate.sh checks): `references/nawy-config.md`, `scripts/guard.mjs`
+  and `hooks/hooks.json` (the safety hook). Change both or neither.
 - Per-person settings live in `~/.claude/nawy/config.json`, never in the plugin. A new setting: add it to
   `references/nawy-config.md` (both plugins keep an identical copy) and to the `setup` skill that asks for it.
 - Product facts (repos, branches, reviewers) go in `plugins/nawy-dev-flow/profiles/<product>.json`.

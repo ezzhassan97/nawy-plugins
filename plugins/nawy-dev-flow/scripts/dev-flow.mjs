@@ -13,7 +13,7 @@
 //   node scripts/dev-flow.mjs list                     every copy, its branch, ports and state
 //   node scripts/dev-flow.mjs tunnels                  (re)start the SSH tunnels in dev-flow.json (VPN fallback)
 //   node scripts/dev-flow.mjs doctor                   check tools, clones, .env files, tunnels and the local database
-//   node scripts/dev-flow.mjs sql "<query>"            read data for a UAT check (dev-flow.json "db", main clone's .env)
+//   node scripts/dev-flow.mjs sql "<query>"            read-only query for a UAT check (dev-flow.json "db", main clone's .env)
 import {execFileSync, spawn} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -28,6 +28,11 @@ const LAUNCH = join(ROOT, '.claude', 'launch.json');
 function die(msg) {
 	console.error(`✗ ${msg}`);
 	process.exit(1);
+}
+const USAGE = () => console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).join('\n'));
+if (['-h', '--help', 'help', undefined].includes(process.argv[2])) {
+	USAGE();
+	process.exit(0);
 }
 if (!existsSync(CONFIG)) die(`no dev-flow.json in ${ROOT} — run /nawy-dev-flow:setup first`);
 const cfg = JSON.parse(readFileSync(CONFIG, 'utf8'));
@@ -198,6 +203,7 @@ function copyEnv(folder, r, ports) {
 	if (!existsSync(from)) return console.log(`  ${r.name}: no ${envName} in ${r.clone} — ask your tech lead for it, then /nawy-dev-flow:start again`);
 	const to = join(copy(folder, r), envName);
 	copyFileSync(from, to);
+	if (tryGit(copy(folder, r), 'check-ignore', '-q', envName) === null) console.log(`  ${r.name}: WARNING ${envName} is not git-ignored here — never commit it; tell the tech lead`);
 	for (const [key, template] of Object.entries(r.env ?? {})) setEnv(to, key, fill(template, ports, r.name));
 }
 
@@ -419,6 +425,8 @@ function doctor() {
 
 // Reads with the main clone's own driver and .env, so the credentials never pass through the chat.
 async function sql(query) {
+	// ponytail: a READ ONLY transaction is the real guard; the keyword check just gives a clearer message first
+	if (!/^\s*(select|show|describe|desc|explain|with)\b/i.test(query)) die('sql is read-only: SELECT / SHOW / DESCRIBE / EXPLAIN only');
 	const db = cfg.db ?? die('no "db" in dev-flow.json — /nawy-dev-flow:setup can add it');
 	const repo = cfg.repos.find((r) => r.name === db.repo) ?? die(`db.repo "${db.repo}" is not one of the repos`);
 	const env = parseEnv(join(clone(repo), repo.envFile ?? '.env'));
@@ -428,12 +436,16 @@ async function sql(query) {
 		const {Client} = req('pg');
 		const client = new Client({...conn, port: Number(conn.port)});
 		await client.connect();
+		await client.query('BEGIN READ ONLY');
 		console.log(JSON.stringify((await client.query(query)).rows, null, 1));
+		await client.query('ROLLBACK');
 		await client.end();
 	} else {
 		const mysql = req('mysql2/promise');
 		const client = await mysql.createConnection({...conn, port: Number(conn.port), dateStrings: true});
+		await client.query('START TRANSACTION READ ONLY');
 		console.log(JSON.stringify((await client.query(query))[0], null, 1));
+		await client.query('ROLLBACK');
 		await client.end();
 	}
 }
@@ -452,5 +464,5 @@ switch (cmd) {
 	case 'forward': need(2, 'forward <local port> <host:port>'); await forward(a, b); break;
 	case 'doctor': doctor(); break;
 	case 'sql': need(1, 'sql "<query>"'); await sql(a); break;
-	default: console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).join('\n')); process.exit(1);
+	default: USAGE(); process.exit(1);
 }

@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Puts a finished page (a review, reference, spec, prototype, analysis, roadmap) on the shared Nawy product workspace site - default the owner's https://ims-product-workspace.vercel.app - the site's way: its own folder under site/, one entry in assets/pages.js under the right product and section, built and checked locally, then a pull request to the site repo for the owner, who deploys. Never deploys, never touches the site password. Use when someone asks to publish, share on the site, add a page to the product workspace, put a review or reference online, or get a link for a page.
+description: Puts a finished page (a review, reference, spec, prototype, analysis, roadmap) on the shared Nawy product workspace site - default the owner's https://ims-product-workspace.vercel.app - the site's way: its own folder under site/, one entry in assets/pages.js under the right product and section, built and checked locally, then a pull request to the site repo for the owner, who deploys. Never deploys, never touches the site password. Use when someone asks to publish, share on the site, add a page to the product workspace, put a review or reference online, or get a link for a page. Not for code PRs in the product repos (nawy-dev-flow:end).
 argument-hint: "<page folder>"
 ---
 

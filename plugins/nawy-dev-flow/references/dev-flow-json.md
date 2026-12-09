@@ -117,6 +117,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `branches.pattern` | start | `{KEY}` the Jira project key, `{n}` the story number, `{Title-Words}` the title, hyphenated |
 | `repos[].name` | all | short name; copies are `.worktrees/<folder>-<name>` |
 | `repos[].base`, `repos[].pr` | script, end | this repo's own start branch and PR branch when they differ from `branches` (e.g. a mobile app whose PRs go to `main`) |
+| `repos[].reviewers` | end | GitHub logins reviewing this repo's PRs when they differ from `review.github` (e.g. another team's service) |
 | `repos[].onDemand` | script | not copied at start; `node scripts/dev-flow.mjs add <folder> <name>` adds it when the work needs it (e.g. the repo that owns the migrations) |
 | `repos[].clone` | script | the main clone's folder in the workspace; never switch its branch (other sessions use it) |
 | `repos[].install` | script | run once in each new copy |
@@ -134,7 +135,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `migrations` | start, end | optional: the repo (one of `repos`, usually `onDemand`) and folder where schema changes are written, the commands that apply and undo them on the **local** database only, and who reviews that PR. No `migrations` → a schema change stops the work and goes to the tech lead |
 | `health.out` | health | where health writes its reports (default `<workspace>/outputs/health`) |
 | `jira.developmentField` | end | the story's Development field (the branches and PRs GitHub for Jira links); null if the site has none |
-| `db` | script `sql` | optional; read data for UAT with the main clone's driver (`mysql2` or `pg`) and env keys |
+| `db` | script `sql` | optional; read data for UAT with the main clone's driver (`mysql2` or `pg`) and env keys, inside a read-only transaction |
 | `jira.*` | start, end, uat | the site, project, you, the Code Reviewer field (null if the project has none), the statuses each step moves to |
 | `review.*` | end | who reviews: GitHub logins, whether to remove CODEOWNERS auto-added reviewers, their Jira id, their Slack DM |
 | `staging.*` | uat | the deployed app, a health URL, and what to do when access is blocked |

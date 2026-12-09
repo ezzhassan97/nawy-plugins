@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboards a Nawy product person (PM or product owner) to building in the product's real repos with Claude, in about 30 minutes. Asks name, product (IMS or E-realty), Jira project, GitHub account, shortcut prefix, reviewer, local database or staging tunnel, product workspace site; writes ~/.claude/nawy/config.json; checks and installs git, node, gh and the VPN; installs the recommended plugins (ponytail, mattpocock-skills, impeccable); clones the repos from the product's profile and proves it all with a test run. Use right after installing nawy-dev-flow, when someone asks to set up, onboard or configure their dev flow, repos, tunnels or worktrees, to change one of those settings, or when another nawy-dev-flow skill finds no config.
+description: Onboards a Nawy product person (PM or product owner) to building in the product's real repos with Claude, in about 30 minutes. Asks name, product (IMS or E-realty), Jira project, GitHub account, shortcut prefix, reviewer, local database or staging tunnel, product workspace site; writes ~/.claude/nawy/config.json; checks and installs git, node, gh and the VPN; installs the recommended plugins (ponytail, mattpocock-skills, impeccable); clones the repos from the product's profile and proves it all with a test run. Use when someone will build in the repos: "set up my dev environment", "clone the repos", "set me up to code", after nawy-product-flow:setup (a brand-new person with neither plugin set up starts there), to change a dev setting (repos, workspace folder, database, tunnels), or when another nawy-dev-flow skill finds no config.
 ---
 
 # Setup (dev flow)
@@ -15,7 +15,9 @@ known facts per product: `../../profiles/<product>.json`.
 
 **Already set up?** The config exists → show it as a short table, ask what to change, change only that, then rerun
 `node scripts/dev-flow.mjs doctor` in the workspace. Also refresh `<workspace>/scripts/` from `../../scripts/` when the
-files differ (a plugin update).
+files differ (a plugin update). Never ask again what the config already holds (the product setup may have filled
+name, products, prefix, site, GitHub account, reviewer). Every write below merges into what exists; nothing is
+overwritten wholesale.
 
 **Never** read credential values into the chat (no `cat .env`, tokens, passwords); key names are fine
 (`sed -n 's/=.*//p' .env`). Secrets are pasted by the person into a file you name, never into the chat.
@@ -97,11 +99,12 @@ tunnel to staging with their SSH key and access from the SRE Bot. Copy the start
    { "hooks": { "PreToolUse": [ { "matcher": "Edit|Write|NotebookEdit", "hooks": [ { "type": "command",
      "command": "jq -r '.tool_input.file_path // .tool_input.notebook_path // \"\"' | grep -q '/\\.worktrees/uat-' && { echo 'UAT copies (.worktrees/uat-*) are read-only: UAT never changes code.' >&2; exit 2; } || exit 0" } ] } ] } }
    ```
-5. `<workspace>/CLAUDE.md`: the product, the repos table, the branch flow (profile `flow`), the commands and the safety
+5. `<workspace>/CLAUDE.md` (create, or update only the section this skill wrote): the product, the repos table, the branch flow (profile `flow`), the commands and the safety
    rules below. Short.
 6. Shortcut commands, when they chose a prefix: one file each in `~/.claude/commands/`: `<prefix>-start.md`,
    `<prefix>-end.md`, `<prefix>-uat.md`, each two lines: a frontmatter `description` and
-   `Use the nawy-dev-flow:<skill> skill with: $ARGUMENTS`.
+   `Use the nawy-dev-flow:<skill> skill with: $ARGUMENTS`. Create only the missing ones; never overwrite a file there
+   (the person may have edited it). They call the skills by name, so plugin updates reach them.
 
 Safety rules written into CLAUDE.md and `rules` (always on):
 - never merge or approve a PR; never push to a protected branch; every piece of work ends in a PR for the reviewer;

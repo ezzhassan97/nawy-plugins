@@ -1,17 +1,27 @@
 {
   "_about": "E-realty repo profile. /nawy-dev-flow:setup merges it with the person's answers into <workspace>/dev-flow.json. Only ER-ticket work goes through this profile. Facts only, never secrets.",
   "product": "E-realty",
-  "jira": { "project": "ER", "board": 1365 },
+  "jira": {
+    "project": "ER",
+    "board": 1365
+  },
   "branches": {
     "base": "main",
     "pr": "test",
     "uat": "test",
-    "protected": ["main", "staging", "prod", "test", "testing", "dev"],
+    "protected": [
+      "main",
+      "staging",
+      "prod",
+      "test",
+      "testing",
+      "dev"
+    ],
     "pattern": "{KEY}-{n}-{Title-Words}"
   },
   "flow": [
     "Only work with an ER ticket. Branch ER-<n>-<Title-Words> from the latest main, the same name in every repo it touches.",
-    "PRs go to the testing branch: `test` in erealty-backend and 3d-model-building, `main` in nawy-suite-mobile. Confirm at setup from each repo's recent merged-PR bases; leads promote to staging and main.",
+    "PM work PRs go to the testing branch `test` in erealty-backend and 3d-model-building (the owner's own ER PRs did). Developers mostly open PRs straight into main (merged PRs 2026-10-10..12-09: erealty-backend 14 main / 4 test / 1 staging; 3d-model-building 9 main / 1 test). nawy-suite-mobile: ER work went into an ER integration branch (ER-3367-erealty-uat-to-main), then a release/<date> branch, then main; the mobile team uses testing and main. CONFIRM WITH OWNER: the PR branch per repo for product people. Leads promote; product people never merge.",
     "nawy-suite-mobile is shared with other Nawy products: touch it only for ER work, keep changes inside E-realty's own modules, and say so in the PR.",
     "Never merge, never push to test/testing/staging/main, never run migrations outside local."
   ],
@@ -23,7 +33,10 @@
       "stack": "NestJS; chat-v2 module uses Qdrant",
       "pr": "test",
       "health": "/health",
-      "notes": "install/start/port/env keys: worked out at setup from package.json and .env.example (port key grep: process.env.*PORT). Health route: confirm by grepping the router."
+      "notes": "install/start/port/env keys: worked out at setup from package.json and .env.example (port key grep: process.env.*PORT). Health route: confirm by grepping the router. Reviewer by merged-PR data (last 60 days): okashoon (merged 8 of 20; most reviews); AnasKhaled7 self-merges. CONFIRM WITH OWNER.",
+      "reviewers": [
+        "okashoon"
+      ]
     },
     {
       "name": "frontend",
@@ -32,8 +45,13 @@
       "stack": "Next.js",
       "pr": "test",
       "preview": true,
-      "rules": ["CLAUDE.md"],
-      "notes": "The E-realty web frontend. Start command and backend URL env key: worked out at setup."
+      "rules": [
+        "CLAUDE.md"
+      ],
+      "notes": "The E-realty web frontend. Start command and backend URL env key: worked out at setup. No PR reviews in the last 60 days: AnasKhaled7 authored and merged 9 of 10. Reviewer AnasKhaled7 is a guess from that: CONFIRM WITH OWNER.",
+      "reviewers": [
+        "AnasKhaled7"
+      ]
     },
     {
       "name": "mobile",
@@ -42,15 +60,24 @@
       "stack": "Flutter (shared Nawy mobile app)",
       "pr": "main",
       "onDemand": true,
-      "rules": ["CLAUDE.md"],
-      "checks": ["flutter analyze"],
-      "notes": "Shared with other products: only ER work, only E-realty modules. Runs in the iOS simulator, not a browser preview."
+      "rules": [
+        "CLAUDE.md"
+      ],
+      "checks": [
+        "flutter analyze"
+      ],
+      "notes": "Shared with other products: only ER work, only E-realty modules. Runs in the iOS simulator, not a browser preview. PR branch CONFIRM WITH OWNER: profile says main; ER PRs in the last 60 days went to ER-3367-erealty-uat-to-main, the mobile team's work to testing (49) or main (133). Reviewers: MoKamall reviewed every ER PR; mohamed-elshaar-nawy is the most frequent reviewer overall (56).",
+      "reviewers": [
+        "MoKamall"
+      ]
     }
   ],
   "review": {
-    "github": [],
+    "github": [
+      "okashoon"
+    ],
     "removeAutoReviewers": true,
-    "notes": "Reviewers: Okasha and Youssef Zanaty (tech). Setup finds their GitHub logins from who merged PRs in the last 60 days."
+    "notes": "Per repo in repos[].reviewers. From merged PRs 2026-10-10..12-09: erealty-backend okashoon (merges and reviews), 3d-model-building AnasKhaled7 (merges, no reviews), nawy-suite-mobile MoKamall (ER PRs) / mohamed-elshaar-nawy (overall). Y-Taha also merges. Earlier note said Okasha and Youssef Zanaty: CONFIRM WITH OWNER which logins they are."
   },
   "migrations": {
     "repo": "backend",
@@ -58,7 +85,11 @@
     "notes": "Schema changes live in erealty-backend's own migrations. Only with the owner's explicit yes; run on a local database only; flagged in the PR."
   },
   "databases": [
-    { "name": "E-realty database", "kind": "see .env", "access": "Ask the tech lead which database the local backend should use and how to reach it (local services in erealty-apps/local-infra, or a tunnel/VPN to the test environment). Read-only by default." }
+    {
+      "name": "E-realty database",
+      "kind": "see .env",
+      "access": "Ask the tech lead which database the local backend should use and how to reach it (local services in erealty-apps/local-infra, or a tunnel/VPN to the test environment). Read-only by default."
+    }
   ],
   "designSystem": "3d-model-building's own components and theme; read its CLAUDE.md first.",
   "prototype": "E-realty prototypes live in the owner's erealty-prototype folder (clickable, mocked)."

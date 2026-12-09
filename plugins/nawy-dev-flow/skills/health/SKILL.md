@@ -73,5 +73,5 @@ Read at <base> @ <short sha>. Read-only: nothing was changed.
 ```
 
 Then tell the user where it is and the "Do next" table. Turning a row into work: they say which, and it becomes a
-story through `the `start` skill` (or `/to-tickets` for a batch). Never create Jira issues, branches or PRs from here on your
+story through the `start` skill (or `/to-tickets` for a batch, on their yes). Never create Jira issues, branches or PRs from here on your
 own.

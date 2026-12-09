@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboards a Nawy product person (PM or product owner) to the product side in about 10 minutes - asks name, product(s), Jira project and board, shortcut prefix, product workspace site (default the owner's), GitHub account, reviewer and demo-video renderer with a recommended default for each; writes ~/.claude/nawy/config.json; creates their product workspace folder; checks the Atlassian, Slack and GitHub connections; installs the recommended plugins. Use right after installing nawy-product-flow, when someone asks to set up, onboard or configure their product flow, stories, reviews or site, to change one of those settings, or when another nawy-product-flow skill finds no config.
+description: Onboards a Nawy product person (PM or product owner) to the product side in about 10 minutes - asks name, product(s), Jira project and board, shortcut prefix, product workspace site (default the owner's), GitHub account, reviewer and demo-video renderer with a recommended default for each; writes ~/.claude/nawy/config.json; creates their product workspace folder; checks the Atlassian, Slack and GitHub connections; installs the recommended plugins. Run this first for anyone new ("I'm new", "set me up", "onboard me"), right after installing nawy-product-flow; it offers nawy-dev-flow:setup at the end for people who will build in the repos. Also to change a personal setting (name, product, reviewer, prefix, site, renderer) or when another nawy-product-flow skill finds no config. Not for repos, worktrees, tunnels or databases (nawy-dev-flow:setup).
 ---
 
 # Setup (product flow)
@@ -38,12 +38,15 @@ Who reviews their stories' code (IMS: Mazen): `lookupJiraAccountId`, Slack user 
 
 ## 4. Write and create
 
-1. `mkdir -p ~/.claude/nawy` and write/merge `config.json`.
-2. Create the product workspace: `<productWorkspace>/{outputs/stories,outputs/briefs,ideation,specs,designs,reviews,roadmap}`
-   and a short `AGENTS.md` there: what goes where, the design style (`../../references/design-style.md`, one line),
-   "never deploy; the site owner publishes".
+1. `mkdir -p ~/.claude/nawy`, then merge into `config.json`: read it, change only this skill's keys, keep the rest
+   (the dev setup's `workspaces`, `db`, …). Never replace the file. Show the result.
+2. Create the product workspace (`mkdir -p`, keeps what is there):
+   `<productWorkspace>/{outputs/stories,outputs/briefs,ideation,specs,designs,reviews,roadmap}`, and an `AGENTS.md`
+   only if missing: what goes where, the design style (`../../references/design-style.md`, one line), "never deploy,
+   never merge; everything shared goes through a PR the owner reviews".
 3. Shortcuts, when they chose a prefix: `~/.claude/commands/<prefix>-story.md`, `-standup.md`, `-review.md`,
-   `-publish.md`, each a `description` line and `Use the nawy-product-flow:<skill> skill with: $ARGUMENTS`.
+   `-publish.md`, each a `description` line and `Use the nawy-product-flow:<skill> skill with: $ARGUMENTS`. Create only
+   the missing ones; never overwrite one.
 4. Video check: render a card-only clip with the `demo-video` skill
    (`{"intro": {"kicker": "<product>", "title": "Your demo videos work"}, "scenes": []}`) to the scratchpad.
 
@@ -51,4 +54,5 @@ Who reviews their stories' code (IMS: Mazen): `lookupJiraAccountId`, Slack user 
 
 The skills in one table (setup, story, ideate, prd, design, review, standup, monthly-review, qbr, roadmap,
 demo-video, publish), their shortcuts, where outputs go, and the first thing to try: "write a story from these
-screenshots".
+screenshots". Will they build in the repos? → offer `nawy-dev-flow:setup` next (install `nawy-dev-flow@nawy` first if
+missing).

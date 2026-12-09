@@ -1,6 +1,6 @@
 ---
 name: start
-description: Starts or resumes a piece of product work in Nawy's real repos, run as /nawy-dev-flow:start with a folder name and a story (a Jira key like IMS-1234 or ER-512, a full branch, or title words). Files or reads the Jira story, names the branch after it, gives the work its own worktree copy of every repo on free ports from the latest base branch, opens the tunnels or local database, starts the apps and proves data flows before saying ready, then loads the repo's conventions. Use when the user starts, resumes or switches to a feature, fix or story, or asks for a branch, worktree or copy to work in.
+description: Starts or resumes a piece of product work in Nawy's real repos, run as /nawy-dev-flow:start with a folder name and a story (a Jira key like IMS-1234 or ER-512, a full branch, or title words). Files or reads the Jira story, names the branch after it, gives the work its own worktree copy of every repo on free ports from the latest base branch, opens the tunnels or local database, starts the apps and proves data flows before saying ready, then loads the repo's conventions. Use when the user says "start work on IMS-1234", starts, resumes or switches to a feature, fix or story, or asks for a branch, worktree or copy to work in. Not for only writing a story (nawy-product-flow:story).
 argument-hint: <folder> <story or title>
 ---
 
@@ -8,7 +8,8 @@ argument-hint: <folder> <story or title>
 
 Settings: `~/.claude/nawy/config.json` → the product's workspace (`workspaces.<product>`; ask which product if they
 have several and the story key doesn't say) → `<workspace>/dev-flow.json` (format:
-`../../references/dev-flow-json.md`). None → run the `setup` skill first. Run every command from the workspace;
+`../../references/dev-flow-json.md`). None → run the `setup` skill first. Plugin updated (`cmp -s ../../scripts/dev-flow.mjs <workspace>/scripts/dev-flow.mjs`
+differs) → copy the plugin's `scripts/*` over the workspace's and say so. Run every command from the workspace;
 follow `rules` in dev-flow.json throughout.
 
 `<folder>`: short kebab-case label for the copies (`filters` → `.worktrees/filters-frontend`, `-backend`).
@@ -22,7 +23,8 @@ Pattern `branches.pattern` (default `{KEY}-{n}-{Title-Words}`).
    still before `jira.statuses.start` → move it there. Branch = key + title hyphenated, unless one for that key exists
    (`git -C <clone> branch -a --list '*<KEY>-<n>-*'`): use it.
 2. Title words → look for work already started (`git -C <clone> branch -a --list '*<Title-Words>'`). Found → use it.
-3. Nothing → **create the story** as `../../references/story.md` says (draft from what the user said). Branch
+3. Nothing → draft the story as `../../references/story.md` says (from what the user said), show it, and create it
+   in Jira only on their yes. Branch
    `<KEY>-<n>-<Title-Words>`.
 4. The user says there is no story (an experiment, IMS only) → their kebab-case branch name.
 

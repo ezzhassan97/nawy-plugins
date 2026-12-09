@@ -1,6 +1,6 @@
 ---
 name: standup
-description: Prepares a daily standup brief or daily report for a Nawy product (IMS, E-realty or Listing) - what moved per person since the last standup, blockers, PRs waiting for review or getting old, what shipped - from Jira and GitHub, read-only, as a one-screen Markdown file in the product workspace. Use when someone asks for the standup, a standup brief, daily report, "what moved", "who is blocked", "which PRs are waiting", or today's squad status. Not for the weekly review (review), the monthly review or QBR.
+description: Prepares a daily standup brief or daily report for a Nawy product (IMS, E-realty or Listing) - what moved per person since the last standup, blockers, PRs waiting for review or getting old, what shipped - from Jira and GitHub, read-only, as a one-screen Markdown file in the product workspace. Use when someone asks for the standup, a standup brief, daily report, "what did the squad do yesterday", "what moved", "who is blocked", "which PRs are waiting", or today's squad status. Not for the weekly review (review), the monthly review or QBR.
 argument-hint: "[product]"
 ---
 

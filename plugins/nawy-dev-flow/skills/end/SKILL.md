@@ -1,6 +1,6 @@
 ---
 name: end
-description: Finishes a piece of work started with the start skill, run as /nawy-dev-flow:end with the folder name. Runs the repo checks and a code review, completes the Jira story from what was built, takes screenshots, pushes the branches, opens one small PR per repo into that repo's PR branch with only the reviewer, written for the tester and the tech lead (story link, what changed, screenshots, test steps), links the PRs, moves the story to review, messages the reviewer, then removes the copies. Never merges. Use when the user says the work is done, ship it, push it, open the PRs or send it for review.
+description: Finishes a piece of work started with the start skill, run as /nawy-dev-flow:end with the folder name. Runs the repo checks and a code review, completes the Jira story from what was built, takes screenshots, pushes the branches, opens one small PR per repo into that repo's PR branch with only the reviewer, written for the tester and the tech lead (story link, what changed, screenshots, test steps), links the PRs, moves the story to review, messages the reviewer, then removes the copies. Never merges. Use when the user says the work is done, ship it, push it, open the PR(s) or send it for review. Not for putting a page on the product workspace site (nawy-product-flow:publish).
 argument-hint: <folder>
 ---
 
@@ -8,7 +8,8 @@ argument-hint: <folder>
 
 Settings: as in the `start` skill (config → workspace → `dev-flow.json`). Run from the workspace; follow `rules`.
 
-Invoking it is the user's go-ahead to push, open PRs and message the reviewer. **Never** a go-ahead to merge, approve,
+Before anything leaves this computer (step 4 on), show one short summary: per repo the branch → PR branch and
+reviewers, the story's move, the Slack message. Push, open PRs and message only on their yes. **Never** merge, approve,
 push to a protected branch (`branches.protected`), resolve conflicts with the PR branch, deploy or run a migration
 outside local. Every GitHub command: `export GH_TOKEN=$(gh auth token --user <github.account>)` in the same shell.
 
@@ -44,7 +45,7 @@ the migration PR too (4b).
 
 Per repo with commits: `git push -u origin <branch>`. An open PR exists → refresh its description. Else
 `gh pr create --repo <github> --base <pr branch> --head <branch> --title "<KEY>-<n> <Story title>"
---reviewer <reviewer logins> --body …`. Order: migration PR (4b), backend, others; then edit the earlier ones so
+--reviewer <repos[].reviewers, else review.github> --body …`. Order: migration PR (4b), backend, others; then edit the earlier ones so
 every PR links every other. A PR from this branch already merged → a new PR.
 
 Description (for the tester and the tech lead):

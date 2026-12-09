@@ -1,6 +1,6 @@
 ---
 name: story
-description: Writes a product user story in the squad's format (Objective, Requirements, References, Testing) from screenshots, a screen recording, a written description or any mix; saves it as Markdown in the product workspace; and offers to file it in Jira (assignee, code reviewer, due date, release, epic, screenshots). Use whenever someone asks for a user story, story, requirements, ticket or its description, or shares design screenshots, mockups or recordings of a page, table, pop-up, form, filter or flow and wants it described, even without saying "story". Also for stories with no design: backend logic, data cleanups, migrations, full-stack features. Nawy products: IMS, E-realty, Listing.
+description: Writes a product user story in the squad's format (Objective, Requirements, References, Testing) from screenshots, a screen recording, a written description or any mix; saves it as Markdown in the product workspace; and offers to file it in Jira (assignee, code reviewer, due date, release, epic, screenshots). Use whenever someone asks for a user story, story, requirements, ticket or its description, or shares design screenshots, mockups or recordings of a page, table, pop-up, form, filter or flow and wants it described, even without saying "story". Also for stories with no design: backend logic, data cleanups, migrations, full-stack features. Nawy products: IMS, E-realty, Listing. Not for starting to build a story in the repos (nawy-dev-flow:start).
 argument-hint: "[what to describe]"
 ---
 

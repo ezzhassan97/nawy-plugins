@@ -5,13 +5,15 @@ account come from `~/.claude/nawy/config.json`; this file holds only what is spe
 never deployed.
 
 ```
-<productWorkspace>/reviews/<product>/
+<workspace>/outputs/reviews/
   review.json               this file
   site/                     what gets deployed: index.html, shared/, brand/, history/, reviews/<id>/
   work/                     working files: storyboards, grids, stills, raw screenshots (never deployed)
 ```
 
-Find it at `<productWorkspace>/reviews/<product>/review.json`. None → first run (the review skill, step 0).
+`<workspace>`: `../../../references/workspace-layout.md`. Find it at `<workspace>/outputs/reviews/review.json`; an
+older `<productWorkspace>/reviews/<product>/review.json` is used where it is (never moved without asking). None →
+first run (the review skill, step 0).
 
 ## Format
 
@@ -64,6 +66,6 @@ Find it at `<productWorkspace>/reviews/<product>/review.json`. None → first ru
    each section (propose from the project's statuses as a table); whose work counts (the whole project / some people);
    the repos and the squad's GitHub logins (propose from who merged PRs in the last 60 days); production and staging
    links; a PDF of past reviews (optional, goes to `site/history/past-reviews.pdf` as the first menu entry).
-2. Copy `assets/site/` (next to the skill's SKILL.md) to `<productWorkspace>/reviews/<product>/site/`, make `work/`,
+2. Copy `assets/site/` (next to the skill's SKILL.md) to `<workspace>/outputs/reviews/site/`, make `work/`,
    fill `{{PRODUCT}}`, `{{SHORT}}`, `{{TAGLINE}}`, `{{PRESENTER}}` in `site/index.html`, write `review.json`.
 3. Offer the quick test review (SKILL.md, Quick mode).

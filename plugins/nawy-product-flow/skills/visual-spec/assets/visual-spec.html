@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1E4164; --blue:#015C9A; --orange:#FF7043; --teal:#7DCBC1; --cyan:#00BDCF; --muted:#5B6573; --line:#E6E6E6; --soft:#F5F7FA;
+          --shadow:0 0 4px rgba(0,0,0,.04),0 8px 16px rgba(0,0,0,.08); }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 Poppins, sans-serif; color:var(--navy); background:#fff; }
+  main { max-width:1200px; margin:0 auto; padding:24px 16px 40px; }
+  .kicker { font-size:12px; font-weight:600; color:var(--blue); text-transform:uppercase; letter-spacing:.06em; }
+  h1 { font-size:28px; margin:4px 0; } .lead { margin:0 0 16px; color:var(--muted); max-width:820px; }
+  .points { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-bottom:20px; }
+  .points div { background:var(--soft); border-radius:12px; padding:12px; font-size:13px; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; overflow-x:auto; }
+  .tabs button { font:inherit; font-weight:500; border:0; background:none; padding:8px 12px; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
+  .tabs button[aria-selected="true"] { color:var(--blue); border-color:var(--blue); }
+  .view { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) 320px; }
+  .view[hidden] { display:none; }
+  .flow { display:flex; flex-direction:column; align-items:center; gap:28px; position:relative; padding:8px 0; }
+  .row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+  .node { font:inherit; min-width:150px; max-width:220px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#fff;
+          box-shadow:var(--shadow); cursor:pointer; text-align:center; opacity:0; transform:translateY(6px); transition:opacity .35s, transform .35s, border-color .2s; }
+  .node.in { opacity:1; transform:none; } .node b { display:block; font-size:13px; } .node small { color:var(--muted); font-size:11px; }
+  .node.auto { background:#EAF8F6; border-color:var(--teal); } .node.person { background:var(--navy); color:#fff; } .node.person small { color:#C9D6E3; }
+  .node.on { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,112,67,.25); animation:pulse .6s ease 1; }
+  svg.wires { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  svg.wires path { fill:none; stroke:var(--cyan); stroke-width:2; stroke-dasharray:6 6; animation:dash 1.2s linear infinite; }
+  .panel { background:var(--soft); border-radius:12px; padding:16px; align-self:start; position:sticky; top:12px; }
+  .panel h3 { margin:0 0 4px; font-size:16px; } .panel p { margin:0 0 8px; font-size:13px; } .panel .who { font-size:12px; color:var(--muted); }
+  .ba { display:grid; gap:12px; grid-template-columns:1fr 1fr; } .ba > div { border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .ba h3 { margin:0 0 8px; font-size:14px; } .ba .after h3 { color:var(--blue); } .ba li { margin:4px 0; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  .source { margin-top:24px; font-size:12px; color:var(--muted); }
+  @keyframes dash { to { stroke-dashoffset:-12; } } @keyframes pulse { 50% { transform:scale(1.04); } }
+  @media (max-width:860px) { .view { grid-template-columns:1fr; } .panel { position:static; } .ba { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce) { .node { transition:none; opacity:1; transform:none; } svg.wires path { animation:none; } .node.on { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="points" id="points" aria-label="In short"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="views"></div>
+  <p class="source" id="source"></p>
+</main>
+<script>
+/* ===== DATA: the visual-spec skill fills only this block ===== */
+const PAGE = { kicker: 'IMS · Reference', title: 'How a brochure becomes data', lead: 'One line that answers the page\'s question.',
+               source: 'PRD, story IMS-0000, 2026-12-09' };
+const POINTS = ['Point one, under 12 words.', 'Point two.', 'Point three.'];
+// kind: 'flow' (rows of steps; a row with several steps = parallel branches), 'beforeafter', 'table'
+// step kind: '' (system), 'auto' (AI / automatic), 'person' (someone does it)
+const VIEWS = [
+  { id: 'flow', name: 'Flow', kind: 'flow', rows: [
+      [{ id: 'upload', t: 'Upload brochure', who: 'Data specialist', kind: 'person', d: 'From the project page or WhatsApp.' }],
+      [{ id: 'read', t: 'AI reads pages', who: 'AI', kind: 'auto', d: 'Each page is classified.' }],
+      [{ id: 'floor', t: 'Floor plans', who: 'AI', kind: 'auto', d: 'Metadata extracted.' }, { id: 'render', t: 'Renders', who: 'AI', kind: 'auto', d: 'Tagged and embedded.' }],
+      [{ id: 'review', t: 'Review and publish', who: 'Data specialist', kind: 'person', d: 'Fix, approve, live.' }],
+  ] },
+  { id: 'change', name: 'Before → After', kind: 'beforeafter', before: ['Typed by hand', 'Days per project'], after: ['Read by AI', 'Minutes per project'] },
+  { id: 'rules', name: 'Rules', kind: 'table', head: ['Rule', 'Why'], rows: [['Only main projects', 'Phases inherit']] },
+];
+/* ===== END DATA ===== */
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('kicker').textContent = PAGE.kicker; $('title').textContent = PAGE.title; $('lead').textContent = PAGE.lead;
+$('source').textContent = 'Sources: ' + PAGE.source;
+$('points').innerHTML = POINTS.map((p) => `<div>${esc(p)}</div>`).join('');
+$('tabs').innerHTML = VIEWS.map((v) => `<button role="tab" data-v="${v.id}">${esc(v.name)}</button>`).join('');
+
+function render(v) {
+  if (v.kind === 'flow') return `<div class="view" data-view="${v.id}" hidden><div class="flow"><svg class="wires"></svg>
+    ${v.rows.map((r) => `<div class="row">${r.map((s) => `<button class="node ${s.kind || ''}" data-step="${s.id}"><b>${esc(s.t)}</b><small>${esc(s.who || '')}</small></button>`).join('')}</div>`).join('')}
+    </div><aside class="panel"><div class="who">Click a step</div><h3>${esc(v.rows[0][0].t)}</h3><p>${esc(v.rows[0][0].d || '')}</p></aside></div>`;
+  if (v.kind === 'beforeafter') return `<div class="view" data-view="${v.id}" hidden><div class="ba">
+    <div><h3>Before</h3><ul>${v.before.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="after"><h3>After</h3><ul>${v.after.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`;
+  return `<div class="view" data-view="${v.id}" hidden><table><thead><tr>${v.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${v.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+$('views').innerHTML = VIEWS.map(render).join('');
+
+function wire(view) {   // draw the animated path between consecutive rows
+  const flow = view.querySelector('.flow'); if (!flow) return;
+  const svg = flow.querySelector('svg'), box = flow.getBoundingClientRect(), rows = [...flow.querySelectorAll('.row')];
+  let d = '';
+  for (let i = 0; i < rows.length - 1; i++) rows[i].querySelectorAll('.node').forEach((a) => rows[i + 1].querySelectorAll('.node').forEach((b) => {
+    const p = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+    const x1 = p.left + p.width / 2 - box.left, y1 = p.bottom - box.top, x2 = q.left + q.width / 2 - box.left, y2 = q.top - box.top, m = (y1 + y2) / 2;
+    d += `M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2} `;
+  }));
+  svg.innerHTML = d ? `<path d="${d}"/>` : '';
+}
+function show(id, step) {
+  const v = VIEWS.find((x) => x.id === id) || VIEWS[0];
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === v.id));
+  document.querySelectorAll('.view').forEach((el) => { el.hidden = el.dataset.view !== v.id; });
+  const view = document.querySelector(`.view[data-view="${v.id}"]`);
+  view.querySelectorAll('.node').forEach((n, i) => setTimeout(() => n.classList.add('in'), reduce ? 0 : i * 120));
+  requestAnimationFrame(() => wire(view));
+  if (step && v.rows) {
+    const s = v.rows.flat().find((x) => x.id === step); if (!s) return;
+    view.querySelectorAll('.node').forEach((n) => n.classList.toggle('on', n.dataset.step === step));
+    view.querySelector('.panel').innerHTML = `<div class="who">${esc(s.who || '')}</div><h3>${esc(s.t)}</h3><p>${esc(s.d || '')}</p>`;
+  }
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.v; }));
+document.querySelectorAll('.node').forEach((n) => n.addEventListener('click', () => { location.hash = n.closest('.view').dataset.view + '/' + n.dataset.step; }));
+const route = () => { const [v, s] = location.hash.slice(1).split('/'); show(v, s); };
+addEventListener('hashchange', route); addEventListener('resize', () => wire(document.querySelector('.view:not([hidden])')));
+route();
+</script>
+</body>
+</html>

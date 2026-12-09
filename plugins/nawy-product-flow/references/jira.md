@@ -23,6 +23,10 @@ the same rules where the field exists, skip it where not (say which). Move by tr
 
 ## Filing a story
 
+Defaults from `jira.defaults` in the config (`product-config.md`; `jira.defaults.<product>` overrides): due =
+creation + `dueDays` (7); `release` and `epic` = `ask` → show the 3 likeliest open ones as numbered choices,
+recommended first (or a fixed name / key). Ask all choices in one message, always overridable, then create.
+
 1. **Assignee**: who the person names (`lookupJiraAccountId`). **Code Reviewer**: the squad rule is the assignee
    for squad stories; for the person's own build work (dev flow), their reviewer (`reviewer.<product>.jira`).
 2. **Epic**: `project = <KEY> AND issuetype = Epic AND statusCategory != Done`; pick the one whose area fits. None
@@ -31,7 +35,7 @@ the same rules where the field exists, skip it where not (say which). Move by tr
    exists and is unreleased; neither → propose one named after the month ("December 2026"), create on yes.
 4. **Create**: `createJiraIssue` type Story (Task/Bug when it clearly is one), summary = title, assignee, parent =
    epic, priority Medium, `contentFormat: "html"`, the description below, and `additional_fields`
-   `{"customfield_10095": {"accountId": "<reviewer>"}, "duedate": "<today + 7>", "fixVersions": [{"id": "<id>"}]}`.
+   `{"customfield_10095": {"accountId": "<reviewer>"}, "duedate": "<today + dueDays>", "fixVersions": [{"id": "<id>"}]}`.
    A rejected create says what's missing: fix and retry.
 5. **To Do**: by transition name (IMS "Ready for Dev").
 6. **Screenshots** under References (files only): `executeWrite uploadAttachmentToJiraIssue` {issueIdOrKey,

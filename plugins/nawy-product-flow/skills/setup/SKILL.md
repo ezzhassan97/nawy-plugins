@@ -1,58 +1,62 @@
 ---
 name: setup
-description: Onboards a Nawy product person (PM or product owner) to the product side in about 10 minutes - asks name, product(s), Jira project and board, shortcut prefix, product workspace site (default the owner's), GitHub account, reviewer and demo-video renderer with a recommended default for each; writes ~/.claude/nawy/config.json; creates their product workspace folder; checks the Atlassian, Slack and GitHub connections; installs the recommended plugins. Run this first for anyone new ("I'm new", "set me up", "onboard me"), right after installing nawy-product-flow; it offers nawy-dev-flow:setup at the end for people who will build in the repos. Also to change a personal setting (name, product, reviewer, prefix, site, renderer) or when another nawy-product-flow skill finds no config. Not for repos, worktrees, tunnels or databases (nawy-dev-flow:setup).
+description: Onboards a Nawy product person (PM or product owner, often non-technical) to the product side for any product - checks and guides installing the tools (git, Node/npm, Python, GitHub CLI, Vercel CLI), asks name, product, Jira project and board, GitHub repos, Mixpanel project, database access (query directly or "give me queries"), product workspace site (join the shared one or deploy your own), announcement channels and Jira ticket defaults, with a recommended answer for each; checks the Jira, GitHub, Slack, Mixpanel, Vercel and Google Drive connectors and says how to connect each; writes ~/.claude/nawy/config.json; creates the product workspace; ends with a guided tour. Run first for anyone new ("I'm new", "set me up", "onboard me", "install"), to change a personal setting, or when another nawy-product-flow skill finds no config. Not for repos, worktrees or databases for building (nawy-dev-flow:setup).
 ---
 
 # Setup (product flow)
 
-Plain words, every check done by you, one batch of questions. Keep a checklist (✓ → –). Config format:
-`../../references/nawy-config.md`. Already there → show it as a table, ask what to change, change only that.
-`nawy-dev-flow` setup may have filled part of it: never ask again what is already there.
+Plain words; you run every check yourself. Keep a visible checklist (✓ done, – skipped, ✗ needs them). Config formats:
+`../../references/nawy-config.md` (shared keys) and `../../references/product-config.md` (this plugin's
+`productFlow` block). Config already there → show it as a table, ask what to change, change only that. Never ask
+again what `nawy-dev-flow:setup` already filled.
 
-## 1. Questions (one message, multiple choice, recommended first)
+## 1. Tools (check first, install only on yes)
 
-1. Your name and role (Product Owner / PM / other).
-2. Product(s): **IMS** / E-realty / Listing / several.
-3. Jira: the product's project and board (IMS `IMS` 1197, E-realty `ER` 1365, Listing `NLP`) — recommended — / other.
-4. Shortcut prefix for personal commands, e.g. initials `jd` → `/jd-story`, `/jd-standup` (recommended) / none.
-5. Product workspace site: **the owner's** `https://ims-product-workspace.vercel.app` (recommended; you publish there
-   through the owner) / another URL.
-6. Where your product outputs live (stories, specs, designs, reviews): **`~/dev/product-workspace`** / another folder.
-7. Demo videos: **Swift** (Mac, usually nothing to install) / JavaScript (any computer, Node + ~100 MB once).
+Run `git --version`, `node --version`, `python3 --version`, `gh --version`, `vercel --version` and show one table.
+Only git, Python and gh are needed by everyone; Node only for the JavaScript video renderer or your own site; Vercel
+CLI only for your own site. Missing → `references/install-guide.md` walks them through it, one tool at a time, with
+what it is for in one line. Never install without a yes; anything needing their password they type themselves.
 
-## 2. Connections and tools
+## 2. Questions (one message, numbered, recommended first)
 
-1. Atlassian connector: its user-info tool → save `you.jira`. Not connected → walk them through Claude's connector
-   settings. Required.
-2. Slack connector (optional): for review messages and standup sharing.
-3. GitHub: `gh auth status`; several accounts → the one that sees NawyRE
-   (`GH_TOKEN=$(gh auth token --user <login>) gh repo view NawyRE/nawy-inventory-frontend --json name`) → `github.account`.
-   Missing → `brew install gh`, they run `gh auth login`.
-4. `python3 --version` (site builds), `node --version` (only for the JavaScript video renderer).
-5. Recommended plugins (from this marketplace): `claude plugin install impeccable@nawy` (design quality),
-   `ponytail@nawy`, `mattpocock-skills@nawy`; offer `nawy-dev-flow@nawy` if they will build in the repos.
+1. Name and role (Product Owner / PM / other).
+2. Product: **IMS** / E-realty / Listing / another (its name).
+3. Jira project and board: the known ones (IMS `IMS` 1197, E-realty `ER` 1365, Listing `NLP`) / another (look it up
+   with `getVisibleJiraProjects` and show the list).
+4. GitHub repos of the product (propose from the dev-flow profile or `gh repo list NawyRE --limit 200`) / none.
+5. Mixpanel: project id and the 3–5 boards that matter / **none** (IMS has none).
+6. Data: **"give me queries"** (I write Metabase SQL, you run it; recommended) / query directly (only if you
+   already have a read-only connector or the dev-flow `db` skill) / no data access. Metabase address (no login).
+7. Product workspace site: **join the shared one** (the owner's; you publish through a PR, the owner deploys) /
+   deploy your own on Vercel (guided now: `references/install-guide.md`, "Own site").
+8. Announcement channels: Slack channel(s) / user email / WhatsApp / in-app note (pick all that apply).
+9. Jira ticket defaults: **due = creation + 7 days, ask me the release, ask me the epic, code reviewer = assignee**
+   (recommended) / change one.
+10. Shortcut prefix, e.g. initials `jd` → `/jd-story` (recommended) / none.
 
-## 3. Reviewer and people
+## 3. Connectors
 
-Who reviews their stories' code (IMS: Mazen): `lookupJiraAccountId`, Slack user when connected → `reviewer.<product>`.
+Check each with `../../references/connectors.md` and show the ✓/✗ table with the one-line fix. Jira is required; the
+rest are optional and named by what they unlock (Slack → announcements and standups, Mixpanel → mixpanel-audit,
+Drive → reading strategy decks). Save `you.jira` from the Atlassian user info.
 
 ## 4. Write and create
 
-1. `mkdir -p ~/.claude/nawy`, then merge into `config.json`: read it, change only this skill's keys, keep the rest
-   (the dev setup's `workspaces`, `db`, …). Never replace the file. Show the result.
-2. Create the product workspace (`mkdir -p`, keeps what is there):
-   `<productWorkspace>/{outputs/stories,outputs/briefs,ideation,specs,designs,reviews,roadmap}`, and an `AGENTS.md`
-   only if missing: what goes where, the design style (`../../references/design-style.md`, one line), "never deploy,
-   never merge; everything shared goes through a PR the owner reviews".
-3. Shortcuts, when they chose a prefix: `~/.claude/commands/<prefix>-story.md`, `-standup.md`, `-review.md`,
-   `-publish.md`, each a `description` line and `Use the nawy-product-flow:<skill> skill with: $ARGUMENTS`. Create only
-   the missing ones; never overwrite one.
-4. Video check: render a card-only clip with the `demo-video` skill
-   (`{"intro": {"kicker": "<product>", "title": "Your demo videos work"}, "scenes": []}`) to the scratchpad.
+1. `mkdir -p ~/.claude/nawy`, read `config.json`, merge only this skill's keys (`you`, `products`, `jira` incl.
+   `jira.defaults`, `root`, `productWorkspaces.<product>`, `site`, `productFlow.<product>`), keep everything else.
+   Never replace the file. Show the result.
+2. Create the workspace (`../../references/workspace-layout.md`) with `mkdir -p`, keep what is there; write its
+   `AGENTS.md` only if missing (what goes where, "design: Nawy style, Poppins, compact", "never deploy, never merge;
+   shared things go through a PR").
+3. Shortcuts (if a prefix): `~/.claude/commands/<prefix>-<skill>.md` for story, standup, review, publish, help, each a
+   `description` line and `Use the nawy-product-flow:<skill> skill with: $ARGUMENTS`. Create only missing ones.
+4. Recommended plugins: `impeccable@nawy`, `ponytail@nawy`, `mattpocock-skills@nawy`; on yes, `claude plugin install`.
 
-## 5. Hand over
+## 5. Guided tour (5 minutes)
 
-The skills in one table (setup, story, ideate, prd, design, review, standup, monthly-review, qbr, roadmap,
-demo-video, publish), their shortcuts, where outputs go, and the first thing to try: "write a story from these
-screenshots". Will they build in the repos? → offer `nawy-dev-flow:setup` next (install `nawy-dev-flow@nawy` first if
-missing).
+1. Show the `help` menu (the `help` skill).
+2. Try one thing live with their own product, their pick: **a standup brief** (read-only, safe) / a story from a
+   screenshot / the roadmap from Jira.
+3. Say where outputs go, that nothing reaches Jira, Slack or the site without their yes, and that "help <topic>" works
+   any time.
+4. Will they build in the repos? → offer `nawy-dev-flow:setup` (install `nawy-dev-flow@nawy` first if missing).

@@ -28,7 +28,7 @@ handler → the API route → the service → the query/data; read the code at t
 (`git log -p --since=30.days -- <file>`). The cause is a line, not a guess: confirm it explains every symptom.
 Grep every caller of the function at fault: the fix belongs where all callers route through.
 
-## 4. Diagnosis (in chat; save to `<productWorkspace>/outputs/bugs/<date>-<slug>.md` if they want it kept)
+## 4. Diagnosis (in chat; save to `<product-workspace>/outputs/bugs/<date>-<slug>.md` if they want it kept; paths: `../../references/workspace-layout.md`)
 
 ```
 <Title>

@@ -53,4 +53,21 @@ plugins/<plugin>/
 
 Semantic: a new skill or option → minor (2.1.0); a fix → patch (2.0.1); a change that needs everyone to rerun setup →
 major. Bump it in both places: `plugins/<plugin>/.claude-plugin/plugin.json` and its entry in
-`.claude-plugin/marketplace.json` (and `metadata.version` there for a release of both).
+`.claude-plugin/marketplace.json` (and `metadata.version` there for a release of both). The two must match
+(`claude plugin validate` warns otherwise; `plugin.json` wins).
+
+**Every change that should reach teammates needs a bump.** Claude Code decides a plugin needs updating by its
+version, not the commit: new commits with the same version are never picked up by `/plugin marketplace update nawy`
+or auto-update.
+
+## Outputs and layout
+
+A skill that writes files writes them to `<product>/product-workspace/outputs/<type>/` as
+`plugins/nawy-dev-flow/references/workspace-layout.md` says (the product plugin keeps a copy; change both). New
+output type → a row there first. Learned facts go to the smallest place (a profile row, a template line), as the
+`learn` skill's table lists.
+
+## Docs
+
+A new or changed skill updates its row in `docs/skills-dev-flow.md` or `docs/skills-product-flow.md` (what it does,
+3–6 steps, status). `scripts/validate.sh` also fails when a SKILL.md points to a file that does not exist.

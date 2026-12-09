@@ -1,6 +1,6 @@
 ---
 name: db
-description: Guides database access for local work on Nawy repos - a local database copy (recommended), or a read-only tunnel to staging through the SSH bastion or the non-prod VPN - how to request access from the SRE Bot, how to check a tunnel safely without locking the bastion, how to switch a worktree copy between local and staging, how to read data for a UAT check, and how a schema migration runs on the local database only. Use when the user asks about the database, tunnels, VPN, bastion, "no data", "connection refused", "password expired", local MySQL, staging DB access, running a migration, or when start, setup or uat need the database.
+description: Guides database access for local work on Nawy repos - a local database copy (recommended), or a read-only tunnel to staging through the SSH bastion or the non-prod VPN - how to check a tunnel safely without locking the bastion, how to switch a worktree copy between local and staging, how to read data for a UAT check, and how a schema migration runs on the local database only. Use when the user asks about the database, tunnels, VPN, bastion, "no data", "connection refused", "password expired", local MySQL, staging DB access, running a migration, or when start, setup or uat need the database.
 ---
 
 # Database access
@@ -21,16 +21,11 @@ Settings: the product's `dev-flow.json` (`tunnels`, `localDb`, `db`, `migrations
 
 ## Access (the person does these; Claude never handles passwords)
 
-From the **SRE Bot** in Slack:
-1. **SSH key on the bastions**: Claude makes one if missing (`ssh-keygen -t ed25519 -C "<name> laptop" -N "" -f
-   ~/.ssh/id_ed25519`, with their OK) and shows the public key (`cat ~/.ssh/id_ed25519.pub`, safe to share); they add
-   it with the bot. "Permission denied (publickey)" from `ssh -o BatchMode=yes <bastion> true` → not added yet.
-2. **A personal staging DB user** (IMS: Database Access → System Listing, Environment Staging, Editor/DML). It
-   **expires every 7 days** ("Your password has expired") → request again, paste the new password into the main
-   clone's `.env` (`DB_PASSWORD`); Claude copies the DB keys to copies on staging.
-3. **The VPN** (OpenVPN Connect, non-prod profile): used automatically when the bastion is down.
-The bastion and database hosts come from the tech lead or the `.env`, into `dev-flow.json` `tunnels`; never into the
-plugin.
+Getting and renewing access (SSH key on the bastions, the VPN, the personal DB user that **expires every 7 days**,
+the `.env` login) is the `access` skill (`../access/SKILL.md`, exact SRE Bot commands in
+`../access/references/requests.md`). After a renewal the person pastes the new password into the main clone's `.env`; Claude
+copies only the DB keys to the copies on staging. The bastion and database hosts come from `/ssh-info <env>`, the
+tech lead or the `.env`, into `dev-flow.json` `tunnels`; never into the plugin.
 
 ## Option A: a local copy (recommended)
 

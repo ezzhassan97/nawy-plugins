@@ -91,6 +91,13 @@
       "access": "Ask the tech lead which database the local backend should use and how to reach it (local services in erealty-apps/local-infra, or a tunnel/VPN to the test environment). Read-only by default."
     }
   ],
+  "access": {
+    "needs": ["github", "vpn", "db", "env"],
+    "repoAccess": ["erealty-backend", "3d-model-building", "nawy-suite-mobile"],
+    "dbAccess": [
+      { "system": "E-realty", "environment": "Testing", "type": "Editor Access (DML Access)", "for": "the E-realty Postgres on testing; valid 168 hours. Reached through the non-prod VPN. CONFIRM WITH OWNER whether a tunnel is needed." }
+    ]
+  },
   "designSystem": "3d-model-building's own components and theme; read its CLAUDE.md first.",
   "prototype": "E-realty prototypes live in the owner's erealty-prototype folder (clickable, mocked)."
 }

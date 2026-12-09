@@ -12,6 +12,10 @@ have several and the story key doesn't say) → `<workspace>/dev-flow.json` (for
 differs) → copy the plugin's `scripts/*` over the workspace's and say so. Run every command from the workspace;
 follow `rules` in dev-flow.json throughout.
 
+Branches and reviewers come only from `dev-flow.json`, per repo: `repos[].base` (cut from), `repos[].pr` (the PR
+goes into), `repos[].reviewers`; `branches.*` / `review.github` are the fallback. Never assume a product's flow (no
+"IMS goes to staging" here): a repo with neither → ask once and offer to save it with the `setup` skill.
+
 `<folder>`: short kebab-case label for the copies (`filters` → `.worktrees/filters-frontend`, `-backend`).
 `<story>`: a key (`IMS-1234`), a full branch (`IMS-1234-New-Filters`) or title words (`New-Filters`). Missing either →
 ask once, suggesting a folder from the words. E-realty: an ER ticket is required.
@@ -23,8 +27,8 @@ Pattern `branches.pattern` (default `{KEY}-{n}-{Title-Words}`).
    still before `jira.statuses.start` → move it there. Branch = key + title hyphenated, unless one for that key exists
    (`git -C <clone> branch -a --list '*<KEY>-<n>-*'`): use it.
 2. Title words → look for work already started (`git -C <clone> branch -a --list '*<Title-Words>'`). Found → use it.
-3. Nothing → draft the story as `../../references/story.md` says (from what the user said), show it, and create it
-   in Jira only on their yes. Branch
+3. Nothing → draft the story as `../../references/story.md` says (from what the user said; due date, release and
+   epic from `jira.defaults`), show it, and create it in Jira only on their yes. Branch
    `<KEY>-<n>-<Title-Words>`.
 4. The user says there is no story (an experiment, IMS only) → their kebab-case branch name.
 
@@ -52,8 +56,10 @@ Never say "ready" until all pass:
 
 ## 4. Report, then work there
 
-A few lines: story link, branch (new / resumed), copies pruned, folders and addresses, **which database the backend
-uses (local or staging)**, checks: database ✓ backend ✓ frontend ✓ data ✓. Say it again when it changes.
+A few lines: story link, branch (new / resumed), per repo `base → PR branch · reviewer` (from dev-flow.json), copies
+pruned, folders and addresses, **which database the backend uses (local or staging)**, checks: database ✓ backend ✓
+frontend ✓ data ✓. Say it again when it changes. Missing access on the way (403 on clone, expired DB password, VPN)
+→ the `access` skill.
 
 Before writing any code: run the `conventions` skill for each repo the work touches.
 

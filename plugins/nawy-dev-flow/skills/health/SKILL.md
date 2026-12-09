@@ -1,6 +1,6 @@
 ---
 name: health
-description: A read-only health check of a product's repos, run as /nawy-dev-flow:health with an optional repo name - the architecture (where modules are shallow or tangled), likely bugs in recently changed code, refactors worth doing, and dead code (unused files, exports and dependencies), written up as one plain-language report with a short "do next" list. Never changes code, never files tickets or opens PRs without the user's OK. Use when the user asks for a code health check, tech debt, architecture review, dead code or cleanup list, bug scan, refactoring ideas, or "how healthy is the backend", or before planning a cleanup sprint.
+description: A read-only health check of a product's repos, run as /nawy-dev-flow:health with an optional repo name - the architecture (where modules are shallow or tangled), likely bugs in recently changed code, refactors worth doing, and dead code (unused files, exports and dependencies), written up as one plain-language report with a short "do next" list. Never changes code, never files tickets or opens PRs without the user's OK. Use when the user asks for a code health check, tech debt, dead code or cleanup list, or "how healthy is the backend", or before planning a cleanup sprint. Not for mapping a module and planning refactor PRs (architecture), testing a feature for bugs (bug-scan) or reviewing a change before a PR (review).
 argument-hint: "[repo]"
 ---
 
@@ -17,8 +17,9 @@ The user is a product manager: write findings as what it means for the product a
 
 ## 1. Architecture
 
-Run `/improve-codebase-architecture` (from the `mattpocock-skills` plugin) on the repo: it surveys for shallow
-modules worth deepening and writes its own report. Keep its top candidates (at most 5): module, the problem in one
+Ask the user to type `/mattpocock-skills:improve-codebase-architecture` in the repo (it runs only when a person
+types it): it surveys for shallow modules worth deepening and writes its own report. They'd rather not → use the
+`codebase-design` skill's vocabulary yourself on the largest, most-imported modules. Keep its top candidates (at most 5): module, the problem in one
 line, what deepening it would make easier. It may want to grill the user on one candidate: offer that, don't start it.
 
 Optional, when the user wants a picture: the `archify` skill's Code Analysis mode for a map of the modules, coupling,
@@ -51,7 +52,8 @@ skill would do it better.
 
 ## 4. The report
 
-One Markdown file per repo at `<health.out>/<YYYY-MM-DD>-<repo>.md` (default `<workspace>/outputs/health/`):
+One Markdown file per repo at `<health.out>/<YYYY-MM-DD>-<repo>.md` (default `<product-workspace>/outputs/health/`,
+`../../references/workspace-layout.md`):
 
 ```
 # <repo> health — <date>

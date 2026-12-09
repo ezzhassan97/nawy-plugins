@@ -9,8 +9,9 @@ argument-hint: "[month] [product]"
 ## 0. Ask first (one message)
 
 1. Month and product (default: last full month, the config's first product).
-2. Audience: **squad / you** (productivity numbers allowed) or **management** (the review skill's rules: no PR or
-   story counts, no squad productivity, no Jira keys or status names).
+2. Audience: **squad / you** (productivity and quality numbers allowed) or **management**
+   (`../../references/management-rules.md`: only what went live and its impact, Verified / Assumed numbers; the
+   quality and people slides are dropped).
 3. A headline to lead with (a launch, a result, a risk).
 
 ## 1. Gather (build nothing yet)
@@ -32,7 +33,7 @@ they have (usage, adoption, business metrics, with source and date). Never inven
 
 Copy the deck engine once from `../review/assets/site/shared/` (deck.css, deck.js, cover-visual.js) and the logo,
 then use its components (`../review/references/building.md`). Output
-`<productWorkspace>/reviews/<YYYY-MM>-<product>-monthly/index.html`. Slides: cover (product, "Monthly review · <Month
+`<workspace>/outputs/monthly/<YYYY-MM>-<product>/index.html` (`../../references/workspace-layout.md`). Slides: cover (product, "Monthly review · <Month
 YYYY>", presenter, logo) → the month in numbers (4–5 metrics with delta) → shipped (one card per feature) → slipped and
 why (their words) → quality → people (squad only) → next month (3 things) → sources and dates. Design style:
 `../../references/design-style.md`.

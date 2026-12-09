@@ -14,9 +14,19 @@ Four sections, in this order, written plainly for the developer and the tester. 
 
 Objective from what the user said; Requirements as far as known, otherwise "To be completed before the PR";
 References with any link given; Testing "To be completed before the PR". Fields: project `jira.project`, type
-Story, assignee `you.jira` (config), Code Reviewer (`jira.codeReviewerField`) = `reviewer.<product>.jira` (config) when the project has the field,
-due date a week out, the epic and release (fix version) the user names or the closest open ones (ask if unsure).
-Then move it to `jira.statuses.start`.
+Story, assignee `you.jira` (config), Code Reviewer (`jira.codeReviewerField`) = `reviewer.<product>.jira` (config) when the project has the field
+(no reviewer chosen → leave it empty).
+
+Defaults from `jira.defaults` in config (`workspace-layout.md`), all overridable:
+- **Due date** = today + `dueDays` (default 7).
+- **Release** (fix version): `"ask"` → list the project's unreleased versions, nearest release date first, the user
+  picks; a fixed name → that one.
+- **Epic** (parent): `"ask"` → list open epics (`project = <KEY> AND issuetype = Epic AND statusCategory != Done
+  ORDER BY updated DESC`), the user picks one or "none"; a fixed key → that one.
+
+Show the draft with these fields in one block; create it only on the user's yes. Then move it to
+`jira.statuses.start`. A Bug (from `bug-scan`) follows the same rules with type Bug and its own sections (see that
+skill).
 
 ## At end (complete)
 

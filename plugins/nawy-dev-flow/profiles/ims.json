@@ -141,6 +141,15 @@
       "access": "Homebrew mysql@8.4 on 127.0.0.1:3307, same version and sql_mode as staging, filled from a read-only dump of staging. Schema experiments and migrations run here only."
     }
   ],
+  "access": {
+    "needs": ["github", "vpn", "ssh", "db", "env"],
+    "repoAccess": ["nawy-inventory-frontend", "nawy-inventory-backend", "nawy-listing-backend", "brochure-extractor"],
+    "dbAccess": [
+      { "system": "Listing", "environment": "Staging", "type": "Editor Access (DML Access)", "for": "the shared MySQL (tunnel 3308); expires every 7 days" }
+    ],
+    "aws": "Only for S3 work from a local copy (staging Power-User keys, the profile named in the copy's .env AWS_PROFILE) or when the backend install needs CodeArtifact (@ums packages). Keys last hours.",
+    "mongo": "Testing DocumentDB through the testing bastion; the .env login from the tech lead works, no request needed."
+  },
   "startGuards": [
     {
       "name": "cron locks",

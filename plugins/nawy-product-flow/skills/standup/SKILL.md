@@ -25,7 +25,9 @@ brief anywhere without a yes. Product: named, else the config's first.
    `gh pr list --repo NawyRE/<repo> --state open --json number,title,author,createdAt,isDraft,reviewDecision,baseRefName`;
    flag non-draft PRs older than 2 days; PRs merged since the window started; merged into the prod branch = a release.
    GitHub fails (sandbox/TLS) → one line saying so, go on with Jira.
-5. **Write** `<productWorkspace>/outputs/briefs/<YYYY-MM-DD>-<product>-standup.md`, then show it.
+5. **Write** `<workspace>/outputs/standups/<YYYY-MM-DD>-<product>.md` (`../../references/workspace-layout.md`),
+   then show it. It is for the squad and the PM; anything forwarded to management follows
+   `../../references/management-rules.md` (no per-person counts, no keys).
 
 ## Format (one screen)
 

@@ -8,7 +8,15 @@ argument-hint: "<page folder>"
 
 The site (`site.url`, `site.repo`, `site.owner` in `~/.claude/nawy/config.json`): static, no build step, one shared
 password set by the owner on Vercel (never write it anywhere; ask the owner for it to view). **Only the owner
-deploys.** You prepare the page and open a PR; never `vercel deploy`.
+deploys.** You prepare the page and open a PR; never `vercel deploy`. With `productFlow.<product>.site.mode` =
+`own`, the site is the person's: same steps, they review and deploy it themselves.
+
+## One page per topic, updated in place
+
+Before adding anything, look for the topic's existing page (same slug in `site/assets/pages.js`, the same folder in
+`<workspace>/outputs/`, or the same Claude artifact). Found → **update it** (new content, `updated` date bumped, the
+PR says "Update <title>"); never a second page or a `-v2` slug. Claude artifacts the same: republish the existing
+artifact as a new version instead of creating another. A new page only for a new topic.
 
 ## 1. Ready to publish?
 
@@ -40,7 +48,8 @@ Read the site repo's `AGENTS.md` first and follow it over this list. In short (o
 
 ## 4. Pull request to the owner
 
-Commit (`Add <title> page`), push the branch, `gh pr create --repo <site.repo> --base main` with: what the page is, the
+Show the person the page's address, the `pages.js` line and the PR text, and wait for their yes. Then commit
+(`Add <title> page` or `Update <title> page`), push the branch, `gh pr create --repo <site.repo> --base main` with: what the page is, the
 product and section, its address once deployed, a screenshot, and "Built locally and checked at 1440/390". Reviewer:
 `site.owner`'s GitHub login. Never merge, never deploy.
 

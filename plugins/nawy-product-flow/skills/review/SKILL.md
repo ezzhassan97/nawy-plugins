@@ -18,6 +18,9 @@ you're working with (`presenter`). Design style: `../../references/design-style.
 
 ## What management sees, and never sees
 
+The shared rule for every management output is `../../references/management-rules.md` (Verified / Assumed tags on
+every number); the review applies it like this.
+
 A handful of features, each told as a short pitch on its own page:
 1. why: a pain point or an enhancement, and the objective;
 2. the metric it should move;

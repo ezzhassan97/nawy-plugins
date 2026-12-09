@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarter plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1E4164; --blue:#015C9A; --orange:#FF7043; --teal:#7DCBC1; --cyan:#00BDCF; --muted:#5B6573; --line:#E6E6E6; --soft:#F5F7FA;
+          --shadow:0 0 4px rgba(0,0,0,.04),0 8px 16px rgba(0,0,0,.08); }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 Poppins, sans-serif; color:var(--navy); background:#fff; }
+  main { max-width:1280px; margin:0 auto; padding:24px 16px 40px; }
+  .kicker { font-size:12px; font-weight:600; color:var(--blue); text-transform:uppercase; letter-spacing:.06em; }
+  h1 { font-size:28px; margin:4px 0 4px; } h2 { font-size:18px; margin:28px 0 12px; }
+  .lead { color:var(--muted); margin:0; max-width:820px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:var(--shadow); }
+  .pillar b { display:block; font-size:15px; } .pillar span, .metric small, .muted { color:var(--muted); font-size:12px; }
+  .metric .val { font-size:22px; font-weight:700; color:var(--blue); }
+  .metric .assumed { color:var(--muted); font-weight:500; }
+  .chip { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; background:var(--soft); color:var(--muted); }
+  .chip.v { background:#E3F4F1; color:#1F7A6C; }
+  .board { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); align-items:start; }
+  .stream { background:var(--soft); border-radius:12px; padding:12px; }
+  .stream h3 { font-size:15px; margin:0 0 2px; } .stream p { margin:0 0 10px; font-size:12px; color:var(--muted); }
+  .epic { width:100%; text-align:left; font:inherit; color:inherit; cursor:pointer; margin-bottom:8px; display:block; }
+  .epic:hover { border-color:var(--blue); }
+  .bar { height:6px; border-radius:6px; background:var(--line); margin-top:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--teal); transform-origin:left; transform:scaleX(0); transition:transform .8s ease; }
+  dialog { border:0; border-radius:12px; padding:0; max-width:640px; width:calc(100% - 32px); box-shadow:var(--shadow); }
+  dialog::backdrop { background:rgba(30,65,100,.35); }
+  dialog .in { padding:20px; } dialog h3 { margin:0 0 4px; font-size:20px; }
+  dialog ul { padding-left:0; list-style:none; margin:12px 0 0; } dialog li { padding:6px 0; border-top:1px solid var(--line); }
+  dialog li::before { content:'○ '; color:var(--muted); } dialog li.d::before { content:'● '; color:var(--teal); } dialog li.p::before { content:'◐ '; color:var(--cyan); }
+  .x { float:right; border:0; background:none; font-size:20px; cursor:pointer; color:var(--muted); }
+  .source { margin-top:28px; font-size:12px; color:var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p class="lead" id="objective"></p>
+  <h2>Pillars</h2><div class="grid" id="pillars"></div>
+  <h2>Metrics</h2><div class="grid" id="metrics"></div>
+  <h2>Streams and epics</h2><div class="board" id="board"></div>
+  <p class="source" id="source"></p>
+</main>
+<dialog id="dlg"><div class="in"><button class="x" aria-label="Close" onclick="dlg.close()">×</button><div id="dlgBody"></div></div></dialog>
+<script>
+/* ===== DATA: the quarter-plan skill fills only this block ===== */
+const QUARTER = { product: 'IMS', name: 'Q1 2027', objective: 'One sentence that ties the product to the company strategy.',
+                  source: 'Commercial strategy deck, 2026-12-01; Jira, 2026-12-09' };
+const PILLARS = {
+  automate: { name: 'Automate', line: 'AI reads every source' },
+};
+const METRICS = [
+  // verified: true only when now comes from a query or a report; target is always a target
+  { id: 'coverage', name: 'Data coverage', pillar: 'automate', dir: '↑', now: '62%', target: '80%', verified: true },
+];
+const D = (t) => ({ t, done: 1 });    // done
+const P = (t) => ({ t, done: 0.5 });  // in progress
+const STREAMS = [
+  { id: 'ai', name: 'AI pipelines', purpose: 'Every file read by AI and turned into data.', pillar: 'automate',
+    epics: [
+      { id: 'masterplans', name: 'Masterplan pipelines', metrics: ['coverage'], why: 'Many projects still have no masterplan.',
+        carry: false, features: [D('Track missing masterplans'), P('AI georeferencing'), 'Isometric view'] },
+    ] },
+];
+/* ===== END DATA ===== */
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const feat = (f) => typeof f === 'string' ? { t: f, done: 0 } : f;
+const progress = (e) => e.features.length ? e.features.map(feat).reduce((a, f) => a + f.done, 0) / e.features.length : 0;
+
+$('kicker').textContent = QUARTER.product + ' · Quarter plan';
+$('title').textContent = QUARTER.name;
+$('objective').textContent = QUARTER.objective;
+$('source').textContent = 'Sources: ' + QUARTER.source;
+$('pillars').innerHTML = Object.values(PILLARS).map((p) => `<div class="card pillar"><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div>`).join('');
+$('metrics').innerHTML = METRICS.map((m) => `<div class="card metric"><small>${esc(PILLARS[m.pillar]?.name || '')}</small>
+  <div><b>${esc(m.name)}</b> ${m.dir}</div><div class="val ${m.verified ? '' : 'assumed'}">${esc(m.now)} → ${esc(m.target)}</div>
+  <span class="chip ${m.verified ? 'v' : ''}">${m.verified ? 'Verified now' : 'Assumed'}</span></div>`).join('');
+$('board').innerHTML = STREAMS.map((s) => `<section class="stream"><h3>${esc(s.name)}</h3><p>${esc(s.purpose)}</p>
+  ${s.epics.map((e) => `<button class="card epic" data-s="${s.id}" data-e="${e.id}"><b>${esc(e.name)}</b>
+    <div class="muted">${e.features.length} features${e.carry ? ' · carried over' : ''}</div>
+    <div class="bar"><i data-w="${Math.round(progress(e) * 100)}"></i></div></button>`).join('')}</section>`).join('');
+requestAnimationFrame(() => document.querySelectorAll('.bar i').forEach((i) => { i.style.transform = 'scaleX(' + i.dataset.w / 100 + ')'; }));
+
+function openEpic(sid, eid) {
+  const s = STREAMS.find((x) => x.id === sid), e = s && s.epics.find((x) => x.id === eid);
+  if (!e) return;
+  const names = (e.metrics || []).map((id) => METRICS.find((m) => m.id === id)?.name).filter(Boolean).join(', ');
+  $('dlgBody').innerHTML = `<div class="kicker">${esc(s.name)}</div><h3>${esc(e.name)}</h3><p class="muted">${esc(e.why || '')}</p>
+    ${names ? `<span class="chip">Moves: ${esc(names)}</span>` : ''}
+    <ul>${e.features.map(feat).map((f) => `<li class="${f.done === 1 ? 'd' : f.done ? 'p' : ''}">${esc(f.t)}</li>`).join('')}</ul>`;
+  $('dlg').showModal();
+  history.replaceState(null, '', '#' + sid + '/' + eid);
+}
+document.querySelectorAll('.epic').forEach((b) => b.addEventListener('click', () => openEpic(b.dataset.s, b.dataset.e)));
+$('dlg').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+if (location.hash.includes('/')) openEpic(...location.hash.slice(1).split('/'));
+</script>
+</body>
+</html>

@@ -49,3 +49,9 @@ it or rerun setup any time. No secrets in it, ever: no tokens, passwords, DB log
 | `thirdParty` | setup | the recommended plugins installed from the `nawy` marketplace |
 
 Finding it: read `~/.claude/nawy/config.json`. Missing → run the `setup` skill of the plugin in use first.
+
+Added in 2.1:
+- Folder layout keys `root`, `workspaces.<product>`, `productWorkspaces.<product>` and Jira defaults
+  `jira.defaults` (due days, release, epic): `nawy-dev-flow/references/workspace-layout.md` (copy in
+  `nawy-product-flow/references/workspace-layout.md`).
+- The product side's per-product settings (Mixpanel, data, channels, …): `nawy-product-flow/references/product-config.md`.

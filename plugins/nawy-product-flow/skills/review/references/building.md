@@ -3,7 +3,7 @@
 ## Files
 
 ```
-<productWorkspace>/reviews/<product>/site/
+<workspace>/outputs/reviews/site/       (or an older <productWorkspace>/reviews/<product>/site/, where it is)
   index.html                       what the link opens: a landing cover ("See reviews"), then the side menu of every
                                    review with the chosen one beside it; "#<review id>" skips the cover, the logo returns to it
   shared/deck.css, shared/deck.js  the page engine every review uses. Improve it here, never copy it per review

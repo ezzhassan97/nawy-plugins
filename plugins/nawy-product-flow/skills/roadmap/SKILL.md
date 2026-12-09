@@ -1,40 +1,44 @@
 ---
 name: roadmap
-description: Builds a product roadmap page from Jira for a Nawy product - epics grouped Now / Next / Finished by the stage of their child tickets, every release (fix version) with its status and progress, and optional themes - as one compact Nawy-styled page ready for the product workspace site. Use when someone asks for a roadmap, "what's coming", a release plan, epics overview, or a roadmap page for IMS, E-realty or Listing. Read-only on Jira. Not for a quarter plan with objectives and metrics (qbr).
+description: Builds a product roadmap page for a Nawy product from Jira epics and releases plus the approved quarter plan - epics grouped Now / Next / Finished by the stage of their child tickets, tied to the quarter's streams and metrics, every release (fix version) with status and progress - as one compact Nawy-styled page, then publishes it to the product workspace site's Roadmap tab through the publish skill. Use when someone asks for a roadmap, "what's coming", a release plan, epics overview, or to refresh the Roadmap tab. Read-only on Jira. Not for planning the quarter (quarter-plan) or the quarter results (qbr).
 argument-hint: "[product]"
 ---
 
-# Roadmap from Jira
+# Roadmap
 
-Read-only: never creates, moves or edits epics, versions or dates.
+Read-only on Jira: never creates, moves or edits epics, versions or dates (that is `quarter-plan` step 4 or
+`backlog-grooming`, both after a yes).
 
 ## 1. Pull
 
-With the Atlassian connector (`../../references/jira.md`), for the product's project:
-1. Epics not cancelled: key, summary, status, due date, description's first line.
-2. Their child issues (`parent in (<epic keys>)`): status category and fix versions.
-3. Versions (`getJiraProjectVersions`): name, released, release date, and the issues in each.
+1. Jira (`../../references/jira.md`), the product's project: epics not cancelled (key, summary, status, due date,
+   description's first line), their children (`parent in (<epic keys>)`: status category, fix versions), versions
+   (`getJiraProjectVersions`: name, released, release date).
+2. The approved quarter plan, if any (`<workspace>/outputs/quarter-plans/<YYYY>-q<n>/index.html` data block): map
+   each Jira epic to its stream and metric by name; list plan epics with no Jira epic yet, and Jira epics outside the
+   plan.
 
 ## 2. Stage each epic
 
 - **Finished**: the epic is Done, or every child is Done.
-- **Now**: any child In Progress / Code Review / Testing / UAT, or done children with open ones left.
-- **Next**: only To Do / Open children, or none yet (ordered by rank, then due date).
-Progress = done children / all children. Releases: released, current (unreleased with issues in progress), planned.
+- **Now**: any child in progress, review, testing or UAT, or some done with open ones left.
+- **Next**: only To Do children, or none yet (rank, then due date).
+Progress = done children / all children. Releases: released, current (unreleased with work in progress), planned.
 
-Show the grouping as a short table and ask: anything to hide (internal, bugs-only epics), rename for the audience, or
-reorder in Next. Management audience → no Jira keys or status names on the page.
+Show the grouping as a short table (Now / Next / Finished × stream) and ask: hide anything (internal, bugs-only),
+rename for the audience, reorder Next. Management audience → `../../references/management-rules.md` (no keys, no
+status names, no counts beyond the progress bar).
 
 ## 3. Build
 
-One self-contained page `<productWorkspace>/roadmap/<product>-roadmap/index.html` in the design style
-(`../../references/design-style.md`): a header line (product, "Roadmap", date pulled); three columns Now / Next /
-Finished of compact epic cards (name, one line, progress bar, release); below, the releases as a list with status
-and dates; the data as a JSON block at the top of the script so the next refresh only replaces it. Last line:
-"From Jira, <date>".
+One self-contained page `<workspace>/outputs/roadmap/<product>-roadmap/index.html` in the design style
+(`../../references/design-style.md`): header line (product, "Roadmap", date pulled); the quarter's objective and
+metrics strip when a plan exists; three columns Now / Next / Finished of compact epic cards (name, one line, stream
+chip, progress bar, release); then releases as a list with status and dates. Data as one JSON block at the top of
+the script so a refresh only replaces it. Last line: "From Jira and the Q<n> plan, <date>". Refreshing = the same
+file, updated in place.
 
-## 4. Check and hand over
+## 4. Check and publish
 
-Open at 1440 and 390 px. Give the path. Sharing on the product workspace site → the `publish` skill (the owner's site
-already has `roadmap-<product>` pages reading the Development data; publish there only as a new page or a replacement
-the owner agrees).
+Open at 1440 and 390 px, no console errors. Then `publish` with section `roadmap` (the owner's site already has
+`roadmap-<product>` pages reading the Development data: replace one only if the owner agrees in the PR).

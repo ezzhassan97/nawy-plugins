@@ -1,41 +1,53 @@
 ---
 name: qbr
-description: Builds a Nawy product's quarterly business review (QBR) and the next quarter's plan - what the quarter delivered against its plan and metrics, what slipped, the link to the product vision, and the next quarter's objective, metrics, streams and epics - as a QBR deck and a quarter plan page. Use when someone asks for a QBR, quarterly review, quarter recap, next quarter's roadmap or plan, OKRs or quarter objectives. Not for the monthly review (monthly-review), the weekly review (review) or a rolling roadmap from Jira (roadmap).
+description: Builds a Nawy product's quarterly business review (QBR) as a management storyline - the epics and features that went LIVE last quarter and their impact on numbers (never story counts, velocity or bug counts) - with each number marked Verified or Assumed; numbers come from the person, or the skill proposes a Metabase SQL query per feature to verify success (and runs it when database access is configured); ends with the next quarter's plan from quarter-plan. Use when someone asks for a QBR, quarterly review, quarter recap, "what did we achieve this quarter", or a quarter results deck for management. Not for planning the next quarter alone (quarter-plan), the monthly review (monthly-review) or the weekly review (review).
 argument-hint: "[quarter] [product]"
 ---
 
-# QBR and next-quarter plan
+# QBR: what went live, and what it changed
 
-Two outputs in `<productWorkspace>/roadmap/`: the QBR deck `quarter-reviews/<YYYY>-q<n>/index.html` and the next plan
-`<YYYY>-q<n+1>/index.html`. When the owner's product workspace has an earlier quarter plan page (IMS:
-`roadmap/2026-q4/`, data at the top of its script: `PILLARS`, `METRICS`, `STREAMS`), copy it and change only the
-data; otherwise build both on the review deck engine (`../review/assets/site/shared/`, components in
-`../review/references/building.md`).
+The story management hears: **we set out to move these numbers → these features went live → this is what moved →
+here is next quarter.** Rules: `../../references/management-rules.md` (no counts, no keys, no status names; every
+number Verified or Assumed).
 
 ## 1. The yardstick
 
-The quarter's plan (its pillars, metrics with targets, streams → epics → features). No written plan → ask for the
-quarter's objectives and agree them before judging anything.
+The quarter's plan: `<workspace>/outputs/quarter-plans/<YYYY>-q<n>/index.html` (its data block), or an earlier plan
+the person points to (IMS: the owner's `roadmap/2026-q4/`). No plan → ask for the quarter's 2–4 goals and agree them
+first.
 
-## 2. What happened (build nothing yet)
+## 2. What went live (build nothing yet)
 
-Jira (`../../references/jira.md`): the quarter's epics and stories, resolved vs open; releases to prod (PRs merged into
-the prod branch). Per epic: done, partly done, not started, dropped. Per metric: the person's measured value (ask;
-never invent). Show one message: plan-vs-actual table, candidate wins, slips, and the questions only they can answer.
+From Jira (`../../references/jira.md`): epics and stories resolved to a released fix version (or merged to the prod
+branch) inside the quarter. Group into **features** (an epic, or one story that matters on its own), each with its
+live date and the plan's pillar/metric it served. Show one table:
 
-## 3. The QBR deck (management rules: no PR/story counts, no Jira keys or status names)
+| Feature | Live date | Plan pillar | Metric it should move | Number? |
 
-1. Cover: product, "Q<n> <YYYY> review", presenter, logo. 2. The quarter in one line + 3–4 metrics vs target.
-3. Plan vs actual per pillar. 4. Wins: one card or page per big feature (reuse weekly review pages and demo videos;
-link, don't remake). 5. Slips and lessons (their words). 6. Vision: where this quarter moved us. 7. Next quarter at a
-glance. 8. Sources and dates.
+Ask: which features to show (5–8 is right), and for each, the number and its source. Partly-done or dropped epics go
+to a separate "Moved to next quarter" list with the person's one-line reason.
 
-## 4. The next quarter's plan
+## 3. Impact numbers
 
-Agree the objective and metrics first. Then streams and epics: carry over unfinished epics, add new ones from their
-priorities and the To Do backlog. Never create or change Jira epics or versions without a yes.
+For every chosen feature without a number, propose a query from `../analytics/references/impact-queries.md`: the
+metric, before/after windows around the live date, the SQL, and how to read the result. `data.mode` = `direct` → run
+it read-only and show the result; `queries` → hand the SQL over, they paste results back. Mark each number Verified
+(query or report) or Assumed (estimate, target, unmeasured). No number → "not measured yet" + the query.
+
+## 4. The deck
+
+Build on the review deck engine (`../review/assets/site/shared/`, components in `../review/references/building.md`;
+copy once, link relatively) at `<workspace>/outputs/qbr/<YYYY>-q<n>/index.html`:
+1. Cover: product, "Q<n> <YYYY> review", presenter, logo.
+2. The quarter in one line + 3–4 headline metrics (before → after, Verified/Assumed chip).
+3. Plan vs live, per pillar: what went live, what moved to next quarter.
+4. One page per feature: problem → what we built → the number (+ demo video or screenshots if they exist; link,
+   don't remake).
+5. What we learned (their words, 3 bullets).
+6. Next quarter: run `quarter-plan` (or link its page if already approved): objective, metrics, streams at a glance.
+7. Sources and dates; the queries used, in a fold.
 
 ## 5. Check and hand over
 
-Both pages at 1440 and 390 px, every slide and pop-up, no console errors. Design style:
-`../../references/design-style.md`. Sharing → the `publish` skill.
+Every slide at 1440 and 390 px, no console errors, no Jira key or count anywhere (search the HTML for the project key
+and "stories"). Give the path. Sharing → `publish`.

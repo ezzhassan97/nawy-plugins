@@ -1,7 +1,7 @@
 {
   "name": "nawy-product-flow",
-  "version": "2.0.1",
-  "description": "The product side for Nawy squads: onboarding, user stories filed to Jira, ideation, PRDs, designs and prototypes in the product's design system, weekly review slides, standups, monthly reviews and QBRs, roadmaps from Jira, demo videos, and publishing pages to the shared product workspace site.",
+  "version": "2.1.0",
+  "description": "The product side for Nawy squads: guided onboarding and help, user stories filed to Jira, ideation, PRDs, quarter planning and QBRs on impact, roadmaps, weekly and monthly reviews, standups, product data analysis, Mixpanel audits, backlog grooming, designs and design-system audits as Claude artifacts, animated visual specs, release announcements, demo and launch videos, AI opportunities, and publishing to the product workspace site.",
   "author": { "name": "Ezz Hassan" },
-  "keywords": ["nawy", "product manager", "user story", "jira", "prd", "prototype", "review", "roadmap", "demo video"]
+  "keywords": ["nawy", "product manager", "user story", "jira", "prd", "quarter plan", "qbr", "roadmap", "analytics", "mixpanel", "backlog", "design system", "release notes", "demo video"]
 }

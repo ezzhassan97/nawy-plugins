@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.1.0 — 2026-12-09
+
+New skills in both plugins; marketplace and both plugins at 2.1.0. No setup rerun needed: run a setup again only to
+use the new folder layout or Jira defaults (it keeps your existing paths). Update: `/plugin marketplace update nawy`,
+then `/reload-plugins`.
+
+**nawy-dev-flow**
+- `setup` rewritten for any Nawy product and a blank Mac: machine check (`scripts/machine-check.sh`) with guided,
+  ask-first installs (Homebrew, git, Node, Python, gh, jq, OpenVPN, Docker only if needed); repos discovered with
+  `gh`; per repo base branch, PR branch and reviewer (or none); Jira defaults; guided tour at the end.
+- New `access`: GitHub org + `/repo-access`, AWS user/role (TEAM app), `/add-vpn-user` + OpenVPN Connect, SSH key +
+  `/ssh-info`, `/db-access` (7-day DB user), `.env`; a checklist of what is done and a "my access expired" table.
+  Learned from the owner's own requests; unconfirmed items say "confirm with your tech lead". `db` links to it.
+- New `workspace` (one folder layout per product, `references/workspace-layout.md`; tidy mode lists duplicates and
+  acts only on yes), `review` (conventions + /code-review + spec check + /simplify + /security-review + verification;
+  `end` runs it before every PR), `bug-scan`, `bug-fix`, `architecture`, `ai-audit` (live prices only), `learn`,
+  `help`, `help-dev`, `help-pr`, `help-access`, `help-claude`.
+- `start` / `end`: base branch, PR branch and reviewers read per repo from `dev-flow.json`, nothing product-specific
+  assumed; `[]` reviewers = PR without reviewer and no message. Jira tickets use `jira.defaults` (due = creation + 7
+  days, release and epic asked).
+- Outputs move to `<product>/product-workspace/outputs/<type>/` (health, bugs, uat, code-reviews, architecture,
+  ai-audit). Profiles gain an `access` block.
+- `scripts/validate.sh` also checks every file a skill points to exists.
+
+**nawy-product-flow**: see [docs/skills-product-flow.md](docs/skills-product-flow.md).
+
 ## 2.0.1 — 2026-12-09
 
 Hardening after the first test pass. No setup rerun needed.

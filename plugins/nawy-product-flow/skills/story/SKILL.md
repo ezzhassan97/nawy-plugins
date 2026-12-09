@@ -65,13 +65,14 @@ Title: the feature's short name in Title Case ("Developers Page", "Whatsapp Grou
 ## 3. Deliver
 
 1. Show the whole story in the chat.
-2. Save it: `<productWorkspace>/outputs/stories/<YYYY-MM-DD>-<kebab-title>.md` (config `productWorkspace`, else the
-   current folder's `product-workspace/`). Screenshots in a folder of the same name next to it, linked by relative path.
+2. Save it: `<workspace>/outputs/stories/<YYYY-MM-DD>-<kebab-title>.md` (workspace:
+   `../../references/workspace-layout.md`). Screenshots in a folder of the same name next to it, linked by relative path.
 3. List the "(to confirm)" questions.
-4. Ask: "File it in Jira? Who is the assignee?" and wait.
+4. Ask in one message: "File it in Jira?" + assignee + the release and epic choices (3 each, recommended first) + due
+   date (creation + 7 days by default). Wait for the yes.
 
 ## 4. File it (only on yes)
 
-`../../references/jira.md`, "Filing a story": the product's project, assignee as named, Code Reviewer = the assignee
-(squad rule), due in a week, release, epic, To Do, the description in HTML with a real checklist, screenshots under
-References. Report the link. Work the person builds themselves with `nawy-dev-flow:start` is filed there instead.
+`../../references/jira.md`, "Filing a story", with the person's `jira.defaults`: the product's project, assignee as
+named, Code Reviewer = the assignee (squad rule), due creation + 7 days, the chosen release and epic, To Do, the
+description in HTML with a real checklist, screenshots under References. Report the link. Work the person builds themselves with `nawy-dev-flow:start` is filed there instead.

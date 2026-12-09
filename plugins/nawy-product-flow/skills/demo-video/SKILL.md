@@ -1,9 +1,18 @@
 ---
 name: demo-video
-description: Make a feature demo video (feature announcement, go-to-market, product walkthrough) from real product screenshots or a screen recording. The screens play in a laptop in the order of the user's flow, the camera glides to what matters, a spotlight and a written label point at it, a cursor clicks, a numbered caption says each step, between a Nawy title card and an outro. Renders a 1920×1080 MP4 on the user's computer, on a Mac with Swift or on any computer with JavaScript. Use whenever someone asks for a demo video, feature video, announcement or launch video, walkthrough, or to turn screenshots or a recording into a video, and whenever the review skill needs a feature's demo. For IMS, E-realty, Listing or any Nawy product.
+description: Makes a product video in one of two modes the user picks - "walkthrough" (real screenshots or a screen recording in a laptop, in the order of the user's flow, camera glides, spotlight, label, cursor click, numbered captions, Nawy title and outro; renders a 1920×1080 MP4 locally with Swift on a Mac or JavaScript anywhere) or "launch" (a 20-45 s launch-film style: kinetic type, motion graphics, product shots, music-ready pacing, two variations offered; built on HyperFrames or Remotion when installed, else on the walkthrough renderer). Use whenever someone asks for a demo video, feature video, walkthrough, launch or announcement video, teaser, or to turn screenshots or a recording into a video, and whenever review or release-announce needs one. For IMS, E-realty, Listing or any Nawy product.
 ---
 
 # Product demo video
+
+**Pick the mode first** (one question, recommended first):
+- **Walkthrough** (recommended for reviews, training, Jira): the real flow, step by step. Everything below.
+- **Launch** (for announcements, all-hands, social): a short film that sells the idea. Read
+  `references/launch-mode.md` and follow it instead of steps 1–5 below; it reuses the storyboard and renderer when
+  no video tooling is installed.
+
+Output folder: `<workspace>/outputs/videos/<kebab-feature>/` (storyboard, grids, stills, the MP4), unless a review is
+calling (its own `work/` and `assets/`).
 
 A demo video sells a feature. It walks the viewer through the real screens in the order a user meets them, and at
 every step shows exactly where to look and why. It is not a slideshow of screenshots: each scene has one message

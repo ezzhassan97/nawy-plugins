@@ -1,6 +1,6 @@
 ---
 name: end
-description: Finishes a piece of work started with the start skill, run as /nawy-dev-flow:end with the folder name. Runs the repo checks and a code review, completes the Jira story from what was built, takes screenshots, pushes the branches, opens one small PR per repo into that repo's PR branch with only the reviewer, written for the tester and the tech lead (story link, what changed, screenshots, test steps), links the PRs, moves the story to review, messages the reviewer, then removes the copies. Never merges. Use when the user says the work is done, ship it, push it, open the PR(s) or send it for review. Not for putting a page on the product workspace site (nawy-product-flow:publish).
+description: Finishes a piece of work started with the start skill, run as /nawy-dev-flow:end with the folder name. Runs the repo checks and the review skill (conventions, code review, verification), completes the Jira story from what was built, takes screenshots, pushes the branches, opens one small PR per repo into that repo's own PR branch from dev-flow.json with only that repo's reviewer (or none), written for the tester and the tech lead (story link, what changed, screenshots, test steps), links the PRs, moves the story to review, messages the reviewer, then removes the copies. Never merges. Use when the user says the work is done, ship it, push it, open the PR(s) or send it for review. Not for putting a page on the product workspace site (nawy-product-flow:publish).
 argument-hint: <folder>
 ---
 
@@ -15,8 +15,10 @@ outside local. Every GitHub command: `export GH_TOKEN=$(gh auth token --user <gi
 
 ## 1. What is being shipped
 
-Each `.worktrees/<folder>-<repo>`: branch, story key, commits and changes against `origin/<base>`. Nothing on the
-branch → no push, no PR. PR branch = `repos[].pr`, else `branches.pr`. A migration in the `migrations.repo` copy →
+Each `.worktrees/<folder>-<repo>`: branch, story key, commits and changes against `origin/<base>` (`repos[].base`,
+else `branches.base`). Nothing on the branch → no push, no PR. PR branch = `repos[].pr`, else `branches.pr`;
+reviewers = `repos[].reviewers`, else `review.github`; `[]` → no reviewer, no review message (say so in the
+summary). Neither set for a repo → ask; never guess a product's flow. A migration in the `migrations.repo` copy →
 the migration PR too (4b).
 
 ## 2. Ready to push
@@ -25,18 +27,18 @@ the migration PR too (4b).
 2. The repo's `checks` in each copy; fix what fails. Formatters and `--fix` linters only on the branch's own files
    (`git diff --name-only origin/<base>...HEAD`); commit `<KEY>-<n>: lint and format`. A check already failing on
    `<base>` → say so; don't fix unrelated code.
-3. Conventions: re-check the diff against the repo's own rules (the `conventions` skill's list). Fix what breaks one.
-4. `/code-review` (mattpocock-skills, else the built-in) on each diff; `/ponytail-review` when installed. Fix real bugs;
-   list the rest with why under Notes for the reviewer.
-5. **Stop and ask** if: a schema change not confirmed; shared code changed that they haven't seen; the diff is large
+3. **The `review` skill** on each copy (`../review/SKILL.md`): conventions, code review, simplify, security when it
+   applies, and the verification run. Fix what it calls real (with the user's yes for anything beyond the story);
+   list the rest with why under Notes for the reviewer. Never skip it, even for "a small change".
+4. **Stop and ask** if: a schema change not confirmed; shared code changed that they haven't seen; the diff is large
    (> ~400 lines in a repo) → offer to split it into smaller PRs.
-6. Conflicts: `git fetch origin` then `git merge-tree --write-tree --name-only origin/<pr> HEAD`. Not resolved here,
+5. Conflicts: `git fetch origin` then `git merge-tree --write-tree --name-only origin/<pr> HEAD`. Not resolved here,
    never merge the PR branch in: list the files under Notes and tell the user.
 
 ## 3. The story and the evidence
 
 1. Complete the story as `../../references/story.md` says, from what was really built. Fill Code Reviewer, due date,
-   release if missing.
+   release, epic if missing (from `jira.defaults`; show them before saving).
 2. Screenshots for UI changes: with the copy running, open each changed screen in the preview and save screenshots
    (the browser tools' screenshot, or ask the user for them). They go in the PR as images (`gh` can't upload: attach
    them by editing the PR in the browser, or commit none and list where they are); never commit them to the repo.
@@ -90,7 +92,7 @@ Development Started → In Progress → Pending Review → Code Review); tell th
 
 ## 5. Tell the reviewer
 
-Only when PRs were opened. Slack DM to `reviewer.<product>.slack.userId` (`slack_send_message`):
+Only when PRs were opened with a reviewer. Slack DM to `reviewer.<product>.slack.userId` (`slack_send_message`):
 ```
 *Pull request review:*
 *<KEY>-<n> <Story title>*

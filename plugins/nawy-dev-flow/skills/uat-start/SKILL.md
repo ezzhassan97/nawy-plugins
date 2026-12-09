@@ -73,6 +73,8 @@ Findings only, numbered, short:
    Req 2.3 · Steps: <a> → <b> → <c> · Expected: <…> · Actual: <…> · Cause: <file:line>
 ```
 then one line `Passed: 1, 2, 4–9`. The user says which are real bugs and their priorities. File nothing before that.
+Kept as a file only if they ask: `<product-workspace>/outputs/uat/<date>-<KEY>-<n>.md`
+(`../../references/workspace-layout.md`).
 
 ## 9. File the approved ones
 

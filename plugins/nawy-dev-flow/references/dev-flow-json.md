@@ -116,8 +116,8 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `branches.protected` | end | never pushed to, never merged into |
 | `branches.pattern` | start | `{KEY}` the Jira project key, `{n}` the story number, `{Title-Words}` the title, hyphenated |
 | `repos[].name` | all | short name; copies are `.worktrees/<folder>-<name>` |
-| `repos[].base`, `repos[].pr` | script, end | this repo's own start branch and PR branch when they differ from `branches` (e.g. a mobile app whose PRs go to `main`) |
-| `repos[].reviewers` | end | GitHub logins reviewing this repo's PRs when they differ from `review.github` (e.g. another team's service) |
+| `repos[].base`, `repos[].pr` | script, start, end | this repo's own start branch and PR branch. Setup asks for both per repo and writes them on every repo; `branches.base` / `branches.pr` are only the fallback |
+| `repos[].reviewers` | end | GitHub logins reviewing this repo's PRs (setup asks per repo), else `review.github`; `[]` = open the PR with no reviewer and send no review message |
 | `repos[].onDemand` | script | not copied at start; `node scripts/dev-flow.mjs add <folder> <name>` adds it when the work needs it (e.g. the repo that owns the migrations) |
 | `repos[].clone` | script | the main clone's folder in the workspace; never switch its branch (other sessions use it) |
 | `repos[].install` | script | run once in each new copy |
@@ -133,7 +133,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `localDb` | script, start | optional: a database on this computer that new copies use (point the backend's DB keys at it in `repos[].env`); `start` is how to start it when it is down |
 | `startGuards` | script | optional: commands run at every start before the apps start, e.g. holding the scheduled jobs' locks so a local backend never runs them against shared data; a failure means don't start the backend |
 | `migrations` | start, end | optional: the repo (one of `repos`, usually `onDemand`) and folder where schema changes are written, the commands that apply and undo them on the **local** database only, and who reviews that PR. No `migrations` → a schema change stops the work and goes to the tech lead |
-| `health.out` | health | where health writes its reports (default `<workspace>/outputs/health`) |
+| `health.out` | health | where health writes its reports (default `<product-workspace>/outputs/health`, see `workspace-layout.md`) |
 | `jira.developmentField` | end | the story's Development field (the branches and PRs GitHub for Jira links); null if the site has none |
 | `db` | script `sql` | optional; read data for UAT with the main clone's driver (`mysql2` or `pg`) and env keys, inside a read-only transaction |
 | `jira.*` | start, end, uat | the site, project, you, the Code Reviewer field (null if the project has none), the statuses each step moves to |

@@ -25,7 +25,7 @@ const PLUGIN_UI = {
     flow: [
       ['setup', ['setup', 'workspace']], ['access', ['access', 'db', 'help-access']], ['start', ['start']],
       ['build', ['conventions', 'diagnose']], ['review', ['review']], ['end (PR)', ['end', 'help-pr']],
-      ['uat', ['uat-start', 'uat-end']],
+      ['uat', ['uat-start', 'uat-end']], ['release check', ['release-check']],
     ],
   },
   'nawy-product-flow': {

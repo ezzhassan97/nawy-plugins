@@ -15,6 +15,7 @@ Show this table (keep it), then ask which topic they want. Plain words; they may
 | Finish and open the PR | `/nawy-dev-flow:end filters` | `end` |
 | Check my change before the PR | "review my change" | `review` |
 | Test a story for bugs | "bug scan IMS-1234" / "UAT IMS-1234 on staging" | `bug-scan` / `uat-start`, `uat-end` |
+| Check a release on production | "release check for what went live today" | `release-check` |
 | Find why a bug happens (no fix yet) | "why does the units page show 0?" | `diagnose` |
 | Fix a reported bug | "fix IMS-2330" | `bug-fix` (uses `diagnose`) |
 | Understand or clean up code | "map the backend", "health check" | `architecture` / `health` |

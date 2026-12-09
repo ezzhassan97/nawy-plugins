@@ -20,6 +20,7 @@ input** = works, but a fact or decision from the owner would make it right.
 | `conventions` | Repo rules as a checklist | 1. AGENTS/CLAUDE.md 2. Rule files, CODE-STANDARDS 3. Lint/format config 4. Closest feature 5. Design system → 6-line checklist | ready |
 | `db` | Local DB copy or read-only tunnel | 1. Rules (read-only staging, never probe tunnels) 2. Local copy or tunnel 3. Switch a copy 4. SELECT for UAT 5. Migrations local only, on the owner's yes | ready (access moved to `access`) |
 | `uat-start` | UAT of stories on staging | 1. Access check 2. Pick stories 3. Read-only code copies 4. Deployed? 5. Test plan → yes 6. Test, report 7. File approved bugs | ready |
+| `release-check` | Released stories verified on production | 1. Pick released stories 2. Check plan → yes 3. Browser checks, read-only 4. Report 5. Done or Production Bug on yes | new, untested |
 | `uat-end` | Close a UAT session | 1. Pass / return each story on yes 2. Comment results 3. Remove copies | ready |
 | `bug-scan` | Find bugs in a feature or stories | 1. Scope + local or staging 2. Plan → yes 3. Screens, calls, data 4. Report saved to `outputs/bugs/` 5. Jira bugs on yes, linked, prod/non-prod label | new-untested |
 | `bug-fix` | Reported bug → PR | 1. Read bugs, group 2. Copy via `start` 3. `diagnose` root cause 4. Test-first fix on yes 5. Ticket → code review, PR via `end` | new-untested |

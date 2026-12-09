@@ -87,7 +87,9 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
       "review": "Code Review",
       "uat": ["Product UAT", "Ready for Re-test"],
       "passed": "Ready for Deployment",
-      "returned": "Returned for Fix"
+      "returned": "Returned for Fix",
+      "released": "Released",
+      "done": "Done"
     }
   },
   "review": {
@@ -101,6 +103,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
     "health": "https://api.staging.example.com/health",
     "access": "How to get access when it answers 403, e.g. the IP whitelist tool and who to ask"
   },
+  "prod": { "app": "https://app.example.com" },
   "rules": [
     "Database schema changes: stop and ask me, then the tech lead, before writing one."
   ]
@@ -138,5 +141,6 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `db` | script `sql` | optional; read data for UAT with the main clone's driver (`mysql2` or `pg`) and env keys, inside a read-only transaction |
 | `jira.*` | start, end, uat | the site, project, you, the Code Reviewer field (null if the project has none), the statuses each step moves to |
 | `review.*` | end | who reviews: GitHub logins, whether to remove CODEOWNERS auto-added reviewers, their Jira id, their Slack DM |
+| `prod.app`, `jira.statuses.released` / `done` | release-check | the live app (looked at read-only), the status a released story is in and the one it moves to once checked on production |
 | `staging.*` | uat | the deployed app, a health URL, and what to do when access is blocked |
 | `rules` | all | the user's own rules, in plain sentences; every command follows them |

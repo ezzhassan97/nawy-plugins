@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-12-09
+
+- New `release-check` (dev flow): after a release, checks each released story on production in the browser,
+  read-only; on a yes moves passed stories to Done, files a Production Bug on a failed one. New optional
+  `dev-flow.json` keys: `prod.app`, `jira.statuses.released`, `jira.statuses.done`.
+
 ## 2.2.0 — 2026-12-09
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`. No setup rerun needed.

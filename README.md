@@ -54,6 +54,7 @@ Lost at any point: `/nawy-dev-flow:help` or `/nawy-product-flow:help`.
 | `/nawy-dev-flow:end filters` | checks → `review` → summary for your yes → PRs with story, test steps, screenshots → reviewer messaged. Never merges |
 | "bug scan IMS-1234" / "fix IMS-2330" | `bug-scan` / `bug-fix` |
 | "UAT IMS-1234 on staging" | `uat-start` / `uat-end` |
+| "release check for what went live today" | `release-check`: released stories checked on production, read-only → Done or a Production Bug |
 | "map the backend" / "AI audit" / "health check" | `architecture` / `ai-audit` / `health` |
 | "standup" / "weekly review for Sunday" / "monthly review" / "QBR" / "roadmap" | the product skills |
 | "publish this page" | `publish` → a PR to the product workspace site; its owner deploys |

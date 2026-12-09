@@ -16,7 +16,7 @@ Small, precise improvements to the shared skills. One lesson per PR.
 
 ## 2. Draft the edit
 
-Find the plugin's repo: a local clone of `NawyRE/nawy-plugins` (ask where, or clone it outside any product repo to
+Find the plugin's repo: a local clone of `ezzhassan97/nawy-plugins` (ask where, or clone it outside any product repo to
 `~/dev/nawy-plugins` with `GH_TOKEN` of `github.account`). Make the smallest change that carries the rule: replace a
 line rather than add a paragraph; keep `SKILL.md` under ~150 lines and its description's trigger words. Show the diff.
 

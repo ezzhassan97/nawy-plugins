@@ -5,7 +5,7 @@ specs, designs, reviews, analytics) and `nawy-dev-flow` (from a blank Mac to bui
 ending in a PR). Start in 3 steps:
 
 ```
-/plugin marketplace add NawyRE/nawy-plugins
+/plugin marketplace add ezzhassan97/nawy-plugins
 /plugin install nawy-product-flow@nawy
 /plugin install nawy-dev-flow@nawy
 ```
@@ -32,7 +32,7 @@ Recommended third-party plugins, listed in the same marketplace: `ponytail` (sma
    the one-liner from https://brew.sh into Terminal first, or ask Claude in any folder "help me install Homebrew
    and gh".)
 3. Run the three lines above inside Claude Code (slash commands; in a terminal: `claude plugin marketplace add
-   NawyRE/nawy-plugins`, `claude plugin install nawy-product-flow@nawy`, `claude plugin install nawy-dev-flow@nawy`).
+   ezzhassan97/nawy-plugins`, `claude plugin install nawy-product-flow@nawy`, `claude plugin install nawy-dev-flow@nawy`).
 4. `/nawy-product-flow:setup` (everyone), then `/nawy-dev-flow:setup` (only if you will build). Each asks a few
    multiple-choice questions, checks your tools, creates one folder per product (`~/nawy/<product>/`) and writes your
    settings to `~/.claude/nawy/config.json`, one file both plugins share, outside the plugins so updates never touch

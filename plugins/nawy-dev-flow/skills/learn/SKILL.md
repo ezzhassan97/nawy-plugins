@@ -24,7 +24,7 @@ PR). Not sure it is true for everyone → ask the user; personal preferences go 
 
 ## 3. The edit
 
-1. The repo: `~/nawy/nawy-plugins` or wherever the user has it; else clone `NawyRE/nawy-plugins` there (with
+1. The repo: `~/nawy/nawy-plugins` or wherever the user has it; else clone `ezzhassan97/nawy-plugins` there (with
    `GH_TOKEN=$(gh auth token --user <github.account>)`). Fetch, branch `<prefix or initials>/learn-<slug>` from the
    latest `main`.
 2. Make the smallest edit that teaches it: one line or one table row beats a new section. Keep the file's style.

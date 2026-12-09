@@ -1,0 +1,96 @@
+{
+  "_about": "IMS repo profile. /nawy-dev-flow:setup merges it with the person's answers into <workspace>/dev-flow.json (format: references/dev-flow-json.md). Facts only, never secrets: .env files come from the tech lead, logins from the SRE Bot.",
+  "product": "IMS",
+  "jira": { "project": "IMS", "board": 1197 },
+  "branches": {
+    "base": "main",
+    "pr": "staging",
+    "uat": "staging",
+    "protected": ["main", "staging", "prod", "testing", "dev", "uae-testing"],
+    "pattern": "{KEY}-{n}-{Title-Words}"
+  },
+  "flow": [
+    "Every branch starts from the latest main; frontend and backend use the same branch name IMS-<n>-<Title-Words>.",
+    "PRs go into staging only (a push to staging deploys staging). Never into main, prod or testing (testing is reserved for the Postgres migration).",
+    "Leads release main -> prod through promotion PRs (EG + UAE, + Iraq for the frontend). PMs never open or merge those.",
+    "Adjustments after a merge: same branch, commit, push, a NEW PR into staging.",
+    "Never merge staging into a feature branch (staging is not a superset of main). Conflicts with staging are listed for the reviewer, never resolved here."
+  ],
+  "repos": [
+    {
+      "name": "frontend",
+      "github": "NawyRE/nawy-inventory-frontend",
+      "clone": "ims-frontend",
+      "stack": "React 18, Vite, TypeScript strict, MUI, TanStack Query/Table",
+      "install": "node .yarn/releases/yarn-*.cjs install",
+      "start": "node .yarn/releases/yarn-*.cjs dev --port {port} --strictPort",
+      "port": 9000,
+      "preview": true,
+      "env": {
+        "VITE_APP_PUBLIC_API": "http://localhost:{port:backend}",
+        "VITE_APP_COGNITO_REDIRECT_URI": "http://localhost:{port}/authorize",
+        "VITE_APP_COGNITO_SIGNOUT_REDIRECT_URI": "http://localhost:{port}/login"
+      },
+      "checks": ["node .yarn/releases/yarn-*.cjs lint", "node .yarn/releases/yarn-*.cjs build"],
+      "notes": "Cognito accepts only port 9000 as its return address: sign in once on the main clone's 9000 preview, the login carries over to copies on other ports."
+    },
+    {
+      "name": "backend",
+      "github": "NawyRE/nawy-inventory-backend",
+      "clone": "ims-backend",
+      "stack": "NestJS, TypeORM on MySQL 8, Mongoose (DocumentDB), Redis, BullMQ",
+      "install": "node .yarn/releases/yarn-*.cjs install",
+      "start": "node .yarn/releases/yarn-*.cjs start:dev",
+      "port": 3000,
+      "health": "/health",
+      "env": { "SERVER_PORT": "{port}" },
+      "checks": ["npx tsc --noEmit", "node .yarn/releases/yarn-*.cjs test"],
+      "formatOnlyChangedFiles": true,
+      "rules": [".claude/skills/CODE-STANDARDS.md", ".cursorrules", "CLAUDE.md"],
+      "notes": "Run prettier and eslint --fix on the branch's own files only; yarn format / lint:fix rewrite ~150 unrelated files. Testing and staging Mongo are Amazon DocumentDB: no update pipelines, classic $set/$unset only."
+    },
+    {
+      "name": "listing",
+      "github": "NawyRE/nawy-listing-backend",
+      "clone": "listing-backend",
+      "onDemand": true,
+      "stack": "NestJS, TypeORM; owns the shared MySQL and runs pending migrations when it deploys",
+      "notes": "Used by IMS only for schema migrations. Not installed, never run locally."
+    },
+    {
+      "name": "ims-ai",
+      "github": "NawyRE/brochure-extractor",
+      "clone": "ims-ai",
+      "onDemand": true,
+      "pr": "staging",
+      "stack": "Python, FastAPI, Qdrant, Mongo, MySQL (brochure/launch extraction, WhatsApp media, summaries, SEO prompts in prompts/)",
+      "notes": "The AI team's service. Read it before moving a feature into IMS; change it only without breaking changes and with the AI team's reviewer. PR branch to confirm at setup (merged PRs go to staging, testing and main)."
+    }
+  ],
+  "review": {
+    "github": ["mazenfayez"],
+    "removeAutoReviewers": true,
+    "autoReviewers": ["ahmedkoshek", "saeedalabbar"],
+    "notes": "Mazen (tech lead) is the only reviewer of IMS frontend/backend PRs; CODEOWNERS auto-adds others, remove them."
+  },
+  "migrations": {
+    "repo": "listing",
+    "dir": "src/database/migrations",
+    "reviewers": ["mazenfayez", "saeedalabbar"],
+    "autoReviewers": ["ahmedkoshek", "ghareeeb96"],
+    "mergeOrder": ["listing", "backend", "frontend"],
+    "notes": "A MySQL schema change is a third PR on nawy-listing-backend into its staging, merged first; the backend PR lists it under 'Depends on' with the exact DDL in Notes for the reviewer. New Mongo collections need no migration. Only with the owner's explicit yes, every time."
+  },
+  "databases": [
+    { "name": "staging MySQL (shared, listing DB)", "localPort": 3308, "kind": "mysql", "access": "SSH tunnel through the staging bastion, or the non-prod OpenVPN when the bastion is down. SSH key and a personal DB user from the SRE Bot in Slack (Database Access -> System Listing, Staging, Editor/DML). The DB user expires every 7 days." },
+    { "name": "testing Mongo (DocumentDB)", "localPort": 27317, "kind": "mongo", "access": "SSH tunnel through the testing bastion; the .env login from the tech lead works there. Local copies all use testing Mongo; there is no local Mongo." },
+    { "name": "local MySQL (optional, recommended)", "localPort": 3307, "kind": "mysql", "access": "Homebrew mysql@8.4 on 127.0.0.1:3307, same version and sql_mode as staging, filled from a read-only dump of staging. Schema experiments and migrations run here only." }
+  ],
+  "startGuards": [
+    { "name": "cron locks", "run": "sh scripts/ims-cron-locks.sh ims-backend", "why": "A local backend runs the scheduled jobs against shared staging data unless their Redis leader locks are held. Needs local Redis (brew services start redis)." }
+  ],
+  "neverProbe": "Never check a tunnel by connecting through it (nc -z, a client that doesn't log in): staging MySQL counts each as a failed login and blocks the bastion after ~100. Check only the local listener: lsof -iTCP:<port> -sTCP:LISTEN.",
+  "codeReference": "The owner's ims-code-reference skill (in the ims-nawy workspace .claude/skills/) holds the tech lead's rules learned from pre-merge fixes: limits, AI caps, Mongo, migrations, S3. If the person has it, read it before writing IMS code.",
+  "designSystem": "The frontend's own components (MUI theme, shared page tabs, breadcrumbs, menus, cards, tables). Design artifacts follow the IMS Design artifact's DS boards; never invent pieces.",
+  "prototype": "https://ims-nawy-prototype.vercel.app (Next.js, shadcn, mocked data; the design lab before anything reaches the real IMS)."
+}

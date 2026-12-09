@@ -1,0 +1,65 @@
+{
+  "_about": "E-realty repo profile. /nawy-dev-flow:setup merges it with the person's answers into <workspace>/dev-flow.json. Only ER-ticket work goes through this profile. Facts only, never secrets.",
+  "product": "E-realty",
+  "jira": { "project": "ER", "board": 1365 },
+  "branches": {
+    "base": "main",
+    "pr": "test",
+    "uat": "test",
+    "protected": ["main", "staging", "prod", "test", "testing", "dev"],
+    "pattern": "{KEY}-{n}-{Title-Words}"
+  },
+  "flow": [
+    "Only work with an ER ticket. Branch ER-<n>-<Title-Words> from the latest main, the same name in every repo it touches.",
+    "PRs go to the testing branch: `test` in erealty-backend and 3d-model-building, `main` in nawy-suite-mobile. Confirm at setup from each repo's recent merged-PR bases; leads promote to staging and main.",
+    "nawy-suite-mobile is shared with other Nawy products: touch it only for ER work, keep changes inside E-realty's own modules, and say so in the PR.",
+    "Never merge, never push to test/testing/staging/main, never run migrations outside local."
+  ],
+  "repos": [
+    {
+      "name": "backend",
+      "github": "NawyRE/erealty-backend",
+      "clone": "erealty-backend",
+      "stack": "NestJS; chat-v2 module uses Qdrant",
+      "pr": "test",
+      "health": "/health",
+      "notes": "install/start/port/env keys: worked out at setup from package.json and .env.example (port key grep: process.env.*PORT). Health route: confirm by grepping the router."
+    },
+    {
+      "name": "frontend",
+      "github": "NawyRE/3d-model-building",
+      "clone": "3d-model-building",
+      "stack": "Next.js",
+      "pr": "test",
+      "preview": true,
+      "rules": ["CLAUDE.md"],
+      "notes": "The E-realty web frontend. Start command and backend URL env key: worked out at setup."
+    },
+    {
+      "name": "mobile",
+      "github": "NawyRE/nawy-suite-mobile",
+      "clone": "nawy-suite-mobile",
+      "stack": "Flutter (shared Nawy mobile app)",
+      "pr": "main",
+      "onDemand": true,
+      "rules": ["CLAUDE.md"],
+      "checks": ["flutter analyze"],
+      "notes": "Shared with other products: only ER work, only E-realty modules. Runs in the iOS simulator, not a browser preview."
+    }
+  ],
+  "review": {
+    "github": [],
+    "removeAutoReviewers": true,
+    "notes": "Reviewers: Okasha and Youssef Zanaty (tech). Setup finds their GitHub logins from who merged PRs in the last 60 days."
+  },
+  "migrations": {
+    "repo": "backend",
+    "dir": "src/database/migrations",
+    "notes": "Schema changes live in erealty-backend's own migrations. Only with the owner's explicit yes; run on a local database only; flagged in the PR."
+  },
+  "databases": [
+    { "name": "E-realty database", "kind": "see .env", "access": "Ask the tech lead which database the local backend should use and how to reach it (local services in erealty-apps/local-infra, or a tunnel/VPN to the test environment). Read-only by default." }
+  ],
+  "designSystem": "3d-model-building's own components and theme; read its CLAUDE.md first.",
+  "prototype": "E-realty prototypes live in the owner's erealty-prototype folder (clickable, mocked)."
+}

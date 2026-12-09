@@ -1,0 +1,43 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nawy",
+  "owner": { "name": "Ezz Hassan" },
+  "metadata": {
+    "description": "Nawy product squad plugins: build in the real repos as a PM (dev flow) and run the product side (stories, specs, designs, reviews).",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "nawy-dev-flow",
+      "source": "./plugins/nawy-dev-flow",
+      "description": "Story to branch to own worktree copy to local run to checks to a PR for the tech lead. Never merges. IMS and E-realty profiles built in.",
+      "version": "2.0.0",
+      "category": "development"
+    },
+    {
+      "name": "nawy-product-flow",
+      "source": "./plugins/nawy-product-flow",
+      "description": "User stories, ideation, PRDs, designs and prototypes, weekly reviews, standups, monthly reviews and QBRs, roadmaps, demo videos, and publishing to the product workspace site.",
+      "version": "2.0.0",
+      "category": "productivity"
+    },
+    {
+      "name": "ponytail",
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail" },
+      "description": "Third party (Dietrich Gebert): the smallest change that works. Used by nawy-dev-flow while coding.",
+      "category": "development"
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": { "source": "url", "url": "https://github.com/mattpocock/skills.git" },
+      "description": "Third party (Matt Pocock): grilling, to-spec, TDD, code review, diagnosing bugs. Used by nawy-dev-flow start, end, health and diagnose.",
+      "category": "development"
+    },
+    {
+      "name": "impeccable",
+      "source": { "source": "git-subdir", "url": "https://github.com/pbakaus/impeccable.git", "path": "plugin" },
+      "description": "Third party (Paul Bakaus): frontend design quality (polish, audit, critique). Used by nawy-product-flow design and any UI work.",
+      "category": "design"
+    }
+  ]
+}

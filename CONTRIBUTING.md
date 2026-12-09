@@ -1,0 +1,54 @@
+# Contributing
+
+Anyone in the squad can add or improve a skill. The owner reviews every PR. Keep it small: one skill or one fix per PR.
+
+## Steps
+
+1. `git checkout -b <your-initials>/<what>` from the latest `main`.
+2. Change or add the skill (layout below).
+3. Test it locally: `claude --plugin-dir ./plugins/<plugin>` in a throwaway folder, then ask for the thing in plain
+   words and check the skill triggers and works. Try one prompt that should **not** trigger it.
+4. `sh scripts/validate.sh` (runs `claude plugin validate` on the marketplace and both plugins, and checks the shared
+   files are in sync). Fix every error.
+5. Bump the version (below), add a line to `CHANGELOG.md`.
+6. Open a PR to `main` with: what changed, why, how you tested it. The owner reviews and merges. Never merge your own.
+
+## Layout
+
+```
+plugins/<plugin>/
+  .claude-plugin/plugin.json      name, version, description
+  references/                     files several skills share (config format, Jira, design style)
+  scripts/                        scripts several skills share (dev-flow.mjs)
+  profiles/                       per-product repo facts (dev flow only), data not instructions
+  skills/<skill-name>/
+    SKILL.md                      required
+    references/  scripts/  assets/  only when that skill needs them
+```
+
+## SKILL.md rules
+
+- Frontmatter: `name` = the folder name (kebab-case), `description` = what it does + "Use when …" with the words people
+  really say, and what it is **not** for when a neighbour skill is close. Optional `argument-hint`.
+- Under ~150 lines. Steps a person can follow; point to files instead of copying them.
+- Plain words: the readers are product people.
+- Paths to plugin files are relative to the skill folder (`../../references/jira.md`).
+- Per-person settings live in `~/.claude/nawy/config.json`, never in the plugin. A new setting: add it to
+  `references/nawy-config.md` (both plugins keep an identical copy) and to the `setup` skill that asks for it.
+- Product facts (repos, branches, reviewers) go in `plugins/nawy-dev-flow/profiles/<product>.json`.
+
+## Never
+
+- Rename or remove a skill (people's shortcuts and habits call it). Replace behaviour inside it; if a skill must go,
+  keep it one release with a description saying what replaced it.
+- Put secrets in the repo: tokens, passwords, DB logins, `.env` values, hostnames with credentials, personal emails
+  or phones. Repo names, branch flows, Jira keys and GitHub logins are fine (the repo is private).
+- Vendor third-party plugins: list them in `.claude-plugin/marketplace.json` instead.
+- Weaken a safety rule (never merge, never push to protected branches, migrations local only, never touch deployed
+  things) without the owner's explicit OK in the PR.
+
+## Versions
+
+Semantic: a new skill or option → minor (2.1.0); a fix → patch (2.0.1); a change that needs everyone to rerun setup →
+major. Bump it in both places: `plugins/<plugin>/.claude-plugin/plugin.json` and its entry in
+`.claude-plugin/marketplace.json` (and `metadata.version` there for a release of both).

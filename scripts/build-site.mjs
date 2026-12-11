@@ -315,6 +315,9 @@ function overview(D) {
   <section class="hero">
     <h1>Nawy Plugins for Claude Code</h1>
     <p class="lead">Three plugins for Nawy's product squad: run the product side, keep one design system without a designer, and build in the real repos up to a pull request. Install once, then type a slash command or just say what you need.</p>
+    <div class="box update" id="update"><h3>Already installed? Update to v${esc(D.version)}</h3>
+      <ol class="cmds">${update.map(cmdLi).join('')}</ol>
+      <p class="muted">Run inside Claude Code. New here? <a href="#install">Install steps</a> · <a href="#changes">What changed</a></p></div>
   </section>
 
   <section aria-labelledby="plugins-h">
@@ -339,7 +342,7 @@ function overview(D) {
       <li><b>Set up once.</b> Run <code>/nawy-product-flow:setup</code>. It asks your product, Jira board, GitHub account and how you like to work, checks your Mac's tools, and offers the dev and design setups when you need them.</li>
       <li><b>Lost?</b> <code>/nawy-product-flow:help</code> shows every command.</li>
     </ol>
-    <div class="box"><h3>Update when a new version ships</h3><ol class="cmds">${update.map(cmdLi).join('')}</ol></div>
+    <p class="muted">Already installed? <a href="#update">Update to the latest version</a>.</p>
   </section>
 
   <section id="rules" aria-labelledby="rules-h">
@@ -395,7 +398,10 @@ function pluginPage(D, p) {
     <p class="kicker">v${esc(p.version)} · ${p.count} skills</p>
     <h1>${esc(p.label)}</h1>
     <p class="lead">${esc(p.description)}</p>
-    <ol class="cmds narrow">${cmdLi(`/plugin install ${p.name}@${D.marketplace}`)}</ol>
+    <div class="pair">
+      <div><h3>Install</h3><ol class="cmds">${cmdLi(`/plugin install ${p.name}@${D.marketplace}`)}</ol></div>
+      <div><h3>Update</h3><ol class="cmds">${[`/plugin marketplace update ${D.marketplace}`, '/reload-plugins'].map(cmdLi).join('')}</ol></div>
+    </div>
     <p class="start">Start with <code>/${esc(p.name)}:setup</code> · lost? <code>/${esc(p.name)}:help</code></p>
     ${p.flow.length ? `<p class="flow" aria-label="The usual order">${p.flow.map((f) => `<a href="#${esc(p.name)}/${esc(f.skills[0])}">${esc(f.label)}</a>`).join('<span aria-hidden="true">→</span>')}</p>` : ''}
   </section>
@@ -523,7 +529,12 @@ h2.big{font-size:30px}
 .narrow{max-width:520px;margin-top:20px}
 h2.cat{display:flex;align-items:baseline;gap:10px;margin:32px 0 4px;font-size:18px;color:var(--ink)}
 h2.cat:first-child{margin-top:8px}
-@media (max-width:560px){.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
+.update{margin-top:24px;border-color:var(--acc,var(--navy));background:var(--soft)}
+.update .cmd{background:#fff}
+.update p{margin-top:10px;font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.pair h3{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:-4px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 

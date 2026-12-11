@@ -110,7 +110,12 @@ h2.big{font-size:30px}
 .narrow{max-width:520px;margin-top:20px}
 h2.cat{display:flex;align-items:baseline;gap:10px;margin:32px 0 4px;font-size:18px;color:var(--ink)}
 h2.cat:first-child{margin-top:8px}
-@media (max-width:560px){.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
+.update{margin-top:24px;border-color:var(--acc,var(--navy));background:var(--soft)}
+.update .cmd{background:#fff}
+.update p{margin-top:10px;font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.pair h3{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:-4px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -139,7 +144,10 @@ h2.cat:first-child{margin-top:8px}
     <p class="kicker">v2.5.0 · 7 skills</p>
     <h1>Design flow</h1>
     <p class="lead">Design without a designer: onboard a product, scan its frontend and Figma, build ONE design artifact with a Design System page, build tokens and a shared component library in the repo (raw and entity components, login, shell, home, optional gallery), install guardrails (repo skill, lint check, Stop hook) so people and agents stay on one look, and migrate pages without changing behaviour. Never merges.</p>
-    <ol class="cmds narrow"><li class="cmd"><code>/plugin install nawy-design-flow@nawy</code><button type="button" class="copy" data-copy="/plugin install nawy-design-flow@nawy" aria-label="Copy /plugin install nawy-design-flow@nawy">Copy</button></li></ol>
+    <div class="pair">
+      <div><h3>Install</h3><ol class="cmds"><li class="cmd"><code>/plugin install nawy-design-flow@nawy</code><button type="button" class="copy" data-copy="/plugin install nawy-design-flow@nawy" aria-label="Copy /plugin install nawy-design-flow@nawy">Copy</button></li></ol></div>
+      <div><h3>Update</h3><ol class="cmds"><li class="cmd"><code>/plugin marketplace update nawy</code><button type="button" class="copy" data-copy="/plugin marketplace update nawy" aria-label="Copy /plugin marketplace update nawy">Copy</button></li><li class="cmd"><code>/reload-plugins</code><button type="button" class="copy" data-copy="/reload-plugins" aria-label="Copy /reload-plugins">Copy</button></li></ol></div>
+    </div>
     <p class="start">Start with <code>/nawy-design-flow:setup</code> · lost? <code>/nawy-design-flow:help</code></p>
     <p class="flow" aria-label="The usual order"><a href="#nawy-design-flow/setup">setup</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/scan">scan</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/system">system</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/library">library</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/guard">guard</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/migrate">migrate</a></p>
   </section>

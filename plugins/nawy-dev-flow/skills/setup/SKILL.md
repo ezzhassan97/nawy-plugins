@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboards a Nawy product person (PM or product owner, often with no technical background) to building in any Nawy product's real repos, from a blank Mac - checks the machine and installs what is missing with their OK (Homebrew, git, Node, Python, gh, jq, OpenVPN, Docker only if needed), asks product, Jira project and board, GitHub repos (discovered), each repo's base branch and PR branch, reviewer or none, local database or staging tunnel, command prefix and Jira defaults (due date, release, epic); creates the folder layout, clones the repos, walks through access, writes ~/.claude/nawy/config.json and dev-flow.json, proves it with a test run and ends with a guided tour. Use for "set me up to build", "I'm new and want to code", "clone the repos", to change a dev setting (repos, branches, reviewer, database, prefix), or when another nawy-dev-flow skill finds no config. A person with neither plugin set up can start here or at nawy-product-flow:setup.
+description: Sets a Nawy product person up to build in a product's real repos, from a blank Mac - checks the machine and installs what is missing with their OK (Homebrew, git, Node, Yarn, Python, gh, jq, OpenVPN, Docker, MySQL client and Redis only if needed), asks repos (discovered), each repo's base and PR branch, reviewer, local database or staging tunnel and dev Jira defaults; reuses what nawy-product-flow:setup already saved; creates the folder layout, clones the repos, walks through access, writes ~/.claude/nawy/config.json and dev-flow.json, proves it with a test run. Use for "set me up to build", "I want to code", "clone the repos", to change a dev setting (repos, branches, reviewer, database), or when another nawy-dev-flow skill finds no config. Someone brand new ("I'm new") starts at nawy-product-flow:setup, which hands over here.
 ---
 
 # Setup (dev flow)
@@ -48,6 +48,8 @@ Then say what setup will do (a few checks, one batch of questions, about 10 minu
 - **git** (keeps code history): `xcode-select --install` (a Mac pop-up; ~5 min).
 - **Node.js** 18+ with npm (runs the apps): `brew install node`. **Python 3** (some repos): `brew install python`.
 - **gh** (talks to GitHub): `brew install gh`. **jq** (reads JSON for the safety hook): `brew install jq`.
+- **Yarn** (installs packages in repos that use it, IMS included): `corepack enable` (comes with Node).
+- Only when the database choice needs them: **MySQL client** `brew install mysql@8.4`, **Redis** `brew install redis`.
 - **OpenVPN Connect** (non-prod network): `brew install --cask openvpn-connect`, only if the product needs the VPN.
 - **Docker / OrbStack** (containers): only if a repo needs `docker-compose*.yml` to run locally;
   `brew install --cask orbstack` (lighter on a Mac). **AWS CLI**: only if the access step says so.
@@ -121,7 +123,7 @@ talks to GitHub runs with `export GH_TOKEN=$(gh auth token --user <account>)` in
    ```
 5. `<workspace>/CLAUDE.md` (create, or update only its nawy section): product, repos table with base → PR branch and
    reviewer, the commands, and the safety rules below.
-6. Shortcuts with a prefix, in `~/.claude/commands/`: `<prefix>-start.md`, `-end.md`, `-uat.md`, `-help.md`, each a
+6. Shortcuts with a prefix, in `~/.claude/commands/`: `<prefix>-start.md`, `-end.md`, `-uat.md`, `-dev-help.md` (the product setup owns `-help`), each a
    `description` line and `Use the nawy-dev-flow:<skill> skill with: $ARGUMENTS`. Only missing ones; never overwrite.
 7. No built-in profile for this product → offer the `improve-flow` skill to contribute it as `profiles/<product>.json`.
 

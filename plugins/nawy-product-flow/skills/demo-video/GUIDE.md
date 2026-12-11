@@ -20,7 +20,7 @@ Makes a product video from real screenshots or a screen recording. A walkthrough
 ## What you get
 - A scene list (walkthrough) or a beat script (launch) to settle before anything renders.
 - Still frames of each scene to check the spotlight and captions.
-- A 1920×1080 MP4 in `product-workspace/outputs/videos/<feature>/` (or inside the review's folder when `review` calls it).
+- A 1920×1080 MP4 in `product-workspace/outputs/videos/<feature>/` (or inside the review's folder when `weekly-review` calls it).
 
 ## Example
 ```text
@@ -46,4 +46,4 @@ About 25 seconds. Change anything before I render stills?
 ## Good to know
 - Renders locally: Swift on a Mac, or JavaScript (Node) anywhere; setup asks which.
 - Silent by default: no music or voice-over unless you ask; paid AI video or voice needs a cost and a yes first.
-- `review` uses it for each feature's demo; `release-announce` offers a launch film.
+- `weekly-review` uses it for each feature's demo; `release-announce` offers a launch film.

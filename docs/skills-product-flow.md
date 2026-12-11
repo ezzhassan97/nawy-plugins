@@ -1,4 +1,4 @@
-# nawy-product-flow 2.4.0: skills
+# nawy-product-flow 2.5.0: skills
 
 For Nawy PMs and product owners. Every skill reads `~/.claude/nawy/config.json` (run `setup` first) and writes to
 `<product>/product-workspace/outputs/<type>/`. Nothing reaches Jira, Slack, GitHub or the site without your yes.
@@ -10,13 +10,18 @@ input** = works, but a decision from the owner would make it right.
 |---|---|---|---|---|
 | `setup` | Onboards anyone to any product | 1. Checks and guides installing git, Python, gh, Node, Vercel CLI 2. Asks 10 multiple-choice questions 3. Checks connectors 4. Writes config + workspace 5. Guided tour | Name, product, Jira project, repos, Mixpanel, data mode, site choice, channels | new-untested (rewritten) |
 | `help` | Menu and focused help | 1. Shows the menu, or 2. a topic: product, planning, analytics, design | Nothing | new-untested |
+| `meeting-notes` | Notes or transcript → decisions, action items, open questions | 1. Reads 2. Writes decisions, owners, dates 3. On yes: Jira tasks and a recap draft | Notes or transcript | new-untested |
+| `bug-report` | One bug you saw → a clear Jira Bug | 1. Understands 2. Checks for a duplicate 3. Writes steps, expected/actual, severity 4. On yes: files it | Description, screenshot or recording | new-untested |
+| `sprint-plan` | Next sprint's goal and scope that fit capacity | 1. Reads sprint, backlog, bugs, quarter plan 2. Asks capacity 3. Proposes must/should/if time 4. On yes: moves tickets in | Board, capacity | new-untested |
+| `status-update` | One topic for one audience, answer first | 1. Reads Jira and PRs 2. Asks audience and channel 3. Writes 5–8 lines 4. Sends only on yes | Topic, audience | new-untested |
+| `research` | User feedback themes or competitor comparison | 1. Agrees question and sources 2. Codes evidence or checks competitors live 3. Themes or table 4. Ranked opportunities | Notes, files, competitor names | new-untested |
 | `story` | Story in Objective / Requirements / References / Testing, filed to Jira | 1. Reads screenshots, recording or text 2. Writes the story 3. Saves Markdown 4. Asks assignee, release, epic, due 5. Files on yes | Designs or a description; assignee | ready |
 | `ideate` | Thinking partner for an idea | 1. Frames the problem 2. Checks Jira and past notes 3. 3–5 options table 4. Recommends 5. Saves a one-pager | The idea or problem | ready |
 | `prd` | Full spec, split into stories | 1. Asks problem, metric, scope 2. Reads Jira, screens, code 3. Writes the PRD 4. Offers stories | The feature; repo access helps | ready |
 | `quarter-plan` | Strategy → streams → epics → features → quarter roadmap | 1. Takes strategy, requests 2. Reads open Jira and the codebase 3. Shows the cascade for approval 4. Builds the plan page 5. Aligns Jira epics on a second yes | Commercial strategy (deck, doc or text) | new-untested |
 | `qbr` | Quarter review: what went live and its impact | 1. Reads the quarter plan 2. Lists live features 3. Gets or proposes impact queries 4. Builds the deck (Verified / Assumed) 5. Adds next quarter's plan | Quarter plan, numbers or DB/Metabase access | new-untested (rewritten) |
 | `roadmap` | Now / Next / Finished from Jira + the quarter plan | 1. Pulls epics, children, releases 2. Maps to the plan 3. Stages epics 4. Builds the page 5. Publishes to the Roadmap tab | Jira project; quarter plan optional | ready (extended) |
-| `review` | Weekly / bi-weekly management deck | 1. Gathers Jira + merged PRs 2. Asks what goes in 3. Gets numbers, screens 4. Builds pages + demo videos 5. Publishes on request | Presenting date, screenshots, numbers | ready |
+| `weekly-review` (was `review`) | Weekly / bi-weekly management deck | 1. Gathers Jira + merged PRs 2. Asks what goes in 3. Gets numbers, screens 4. Builds pages + demo videos 5. Publishes on request | Presenting date, screenshots, numbers | ready |
 | `standup` | Daily squad brief | 1. Window since last standup 2. Jira moves 3. Blockers 4. PRs waiting 5. One-screen brief | Jira, gh | ready |
 | `monthly-review` | The month vs the month before | 1. Audience (squad / management) 2. Gathers 3. Asks for numbers 4. Builds the deck 5. Checks | Month, product | ready |
 | `analytics` | Learns the DB, answers data questions insight-first | 1. Builds the DB reference once 2. Pins the question 3. Writes read-only SQL (runs it if direct) 4. Checks 5. Answers with 1–3 charts | Metabase or a read-only connection; the backend repo helps | new-untested |

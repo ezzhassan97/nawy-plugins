@@ -1,6 +1,6 @@
 ---
 name: improve-flow
-description: Turns something a session just learned (a better template, a rule, a correction the person made twice, a step a skill got wrong) into a proposed edit to the nawy-product-flow skill it belongs to, shows the diff, and after a yes opens a pull request to the nawy-plugins repo for the owner to review. Use when someone says "make this a rule", "remember this for next time", "update the skill", "the story skill should always…", "this template is better, keep it", or when a skill was corrected on the same point twice. Not for one product's own rules (those go in the workspace's references, e.g. design-rules.md) or personal settings (setup).
+description: Turns something a session just learned about the product or design side (a better template, a rule, a correction made twice, a step a nawy-product-flow or nawy-design-flow skill got wrong) into a proposed edit to that skill, shows the diff, and after a yes opens a pull request to the nawy-plugins repo for the owner to review. Use when someone says "make this a rule", "remember this for everyone", "the story skill should always…", "this template is better, keep it", or a product or design skill was corrected on the same point twice. Building and repo lessons go to nawy-dev-flow:improve-flow. Not for one product's own rules (the workspace's references) or personal settings (setup).
 ---
 
 # Improve flow: turn a lesson into a plugin PR

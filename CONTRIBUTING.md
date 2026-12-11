@@ -8,7 +8,7 @@ Anyone in the squad can add or improve a skill. The owner reviews every PR. Keep
 2. Change or add the skill (layout below).
 3. Test it locally: `claude --plugin-dir ./plugins/<plugin>` in a throwaway folder, then ask for the thing in plain
    words and check the skill triggers and works. Try one prompt that should **not** trigger it.
-4. `sh scripts/validate.sh` (runs `claude plugin validate` on the marketplace and both plugins, and checks the shared
+4. `sh scripts/validate.sh` (runs `claude plugin validate` on the marketplace and all three plugins, and checks the shared
    files are in sync). Fix every error.
 5. Bump the version (below), add a line to `CHANGELOG.md`.
 6. Open a PR to `main` with: what changed, why, how you tested it. The owner reviews and merges. Never merge your own.
@@ -33,10 +33,10 @@ plugins/<plugin>/
 - Under ~150 lines. Steps a person can follow; point to files instead of copying them.
 - Plain words: the readers are product people.
 - Paths to plugin files are relative to the skill folder (`../../references/jira.md`).
-- Shared by both plugins, identical copies (validate.sh checks): `references/nawy-config.md`, `scripts/guard.mjs`
-  and `hooks/hooks.json` (the safety hook). Change both or neither.
+- Shared by all three plugins, identical copies (validate.sh checks): `references/nawy-config.md`, `scripts/guard.mjs`
+  and `hooks/hooks.json` (the safety hook). Change all or none.
 - Per-person settings live in `~/.claude/nawy/config.json`, never in the plugin. A new setting: add it to
-  `references/nawy-config.md` (both plugins keep an identical copy) and to the `setup` skill that asks for it.
+  `references/nawy-config.md` (all three plugins keep an identical copy) and to the `setup` skill that asks for it.
 - Product facts (repos, branches, reviewers) go in `plugins/nawy-dev-flow/profiles/<product>.json`.
 
 ## Never

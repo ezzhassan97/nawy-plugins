@@ -1,6 +1,6 @@
 ---
 name: ai-audit
-description: Audits the AI in a Nawy repo for a product manager - finds every model call, prompt and embedding, which models and providers are used, estimates cost per call and per month from live prices, flags architecture smells (no caching, oversized prompts, wrong model tier, no evals, no structured output, no limits or retries), suggests newer or cheaper models checked live at run time, and spots places in the product with no AI yet where it would help; writes a short prioritized report in plain words. Read-only. Use when the user asks "where do we use AI", "how much does our AI cost", "AI audit", "are we on the right model", "cheaper model", "where could we add AI". Not for building an AI feature (start) or a general code health check (health).
+description: Audits the AI inside a Nawy repo's code for a product manager - finds every model call, prompt and embedding, which models and providers are used, estimates cost per call and per month from live prices, flags architecture smells (no caching, oversized prompts, wrong model tier, no evals, no structured output, no limits or retries) and suggests newer or cheaper models checked live; writes a short prioritized report in plain words. Read-only. Use when the user asks for an "AI audit of <repo>", "which model calls does the code make", "what does our AI cost in the code". Not for product-level AI ideas (nawy-product-flow:ai-opportunities), building an AI feature (start) or a general code health check (health).
 argument-hint: "[repo]"
 ---
 

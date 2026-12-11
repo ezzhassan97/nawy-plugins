@@ -11,7 +11,8 @@ component library, guardrails). Start in 3 steps:
 /plugin install nawy-dev-flow@nawy
 /plugin install nawy-design-flow@nawy
 ```
-Then run `/reload-plugins` (or restart Claude Code) and say **"I'm new, set me up"**. Everything else below is detail.
+Then run `/reload-plugins` (or restart Claude Code) and run `/nawy-product-flow:setup` (or say **"I'm new, set me up"**).
+Guide with every skill: https://nawy-product-plugins.vercel.app. Everything else below is detail.
 
 For Nawy's product squads: product owners and PMs, technical or not, who ideate, write requirements, design, build
 and test in the real repos, and always end in a pull request for the tech lead. Private to Nawy. "The owner" below is
@@ -23,8 +24,8 @@ Ezz Hassan, who owns this repo and the product workspace site.
 | `nawy-dev-flow` | building: setup, access, start → review → end (PR), UAT, bug scan and fix, architecture, health, AI audit, help | [docs/skills-dev-flow.md](docs/skills-dev-flow.md) |
 | `nawy-design-flow` | one look without a designer: onboard a product, scan → design system artifact → component library → guardrails → migrate pages | [docs/skills-design-flow.md](docs/skills-design-flow.md) |
 
-Reference site: [`site/index.html`](site/index.html), every skill with what to say, what you get and an example. Open
-it in a browser; it rebuilds itself from the skills on every merge to `main`.
+Guide: https://nawy-product-plugins.vercel.app (built from [`site/index.html`](site/index.html)), every skill with what to say,
+what you get and an example. It rebuilds itself from the skills on every merge to `main`.
 
 Recommended third-party plugins, listed in the same marketplace: `ponytail` (smallest change that works),
 `mattpocock-skills` (grilling, TDD, code review, diagnosing bugs), `impeccable` (frontend design quality).
@@ -32,19 +33,22 @@ Recommended third-party plugins, listed in the same marketplace: `ponytail` (sma
 ## Install, in detail (first run)
 
 1. **Claude Code**: the Claude desktop app's Code tab, or the `claude` terminal app.
-2. **GitHub access to this private repo**: a GitHub account in the NawyRE organization (no account or no access yet →
-   ask in #discuss-infrastructure-devops; `/nawy-dev-flow:help-access` explains). On the Mac: `brew install gh`, then
+2. **GitHub access to this private repo**: send the owner your GitHub username and accept the collaborator invite
+   (this repo is on the owner's account, so NawyRE membership alone does not give access; NawyRE access is still
+   needed later to build in the product repos: `/nawy-dev-flow:help-access`). On the Mac: `brew install gh`, then
    `gh auth login` and `gh auth setup-git`, so Claude Code can fetch the private marketplace. (No Homebrew yet? Paste
    the one-liner from https://brew.sh into Terminal first, or ask Claude in any folder "help me install Homebrew
    and gh".)
-3. Run the three lines above inside Claude Code (slash commands; in a terminal: `claude plugin marketplace add
-   ezzhassan97/nawy-plugins`, `claude plugin install nawy-product-flow@nawy`, `claude plugin install nawy-dev-flow@nawy`).
-4. `/nawy-product-flow:setup` (everyone), then `/nawy-dev-flow:setup` (only if you will build). Each asks a few
+3. Run the lines above inside Claude Code (slash commands; in a terminal: `claude plugin marketplace add
+   ezzhassan97/nawy-plugins`, then `claude plugin install <name>@nawy` for nawy-product-flow, nawy-dev-flow and
+   nawy-design-flow).
+4. `/nawy-product-flow:setup` (everyone, the one start); it hands over to `/nawy-dev-flow:setup` (only if you will
+   build) and `/nawy-design-flow:setup` (only if you own a product's look). Each asks a few
    multiple-choice questions, checks your tools, creates one folder per product (`~/nawy/<product>/`) and writes your
-   settings to `~/.claude/nawy/config.json`, one file both plugins share, outside the plugins so updates never touch
+   settings to `~/.claude/nawy/config.json`, one file all three plugins share, outside the plugins so updates never touch
    it. Running a setup again is safe: it shows your settings and changes only what you pick.
 
-Lost at any point: `/nawy-dev-flow:help` or `/nawy-product-flow:help`.
+Lost at any point: `/nawy-product-flow:help` (start here), `/nawy-dev-flow:help`, `/nawy-design-flow:help`.
 
 ## Use
 

@@ -6,7 +6,7 @@ argument-hint: "[month] [product]"
 
 # Monthly review
 
-**One month against the month before**, as a deck. Not `review` (the weekly / bi-weekly feature pitches), `standup`
+**One month against the month before**, as a deck. Not `weekly-review` (the weekly / bi-weekly feature pitches), `standup`
 (today) or `qbr` (a quarter's impact against its plan). Shipped means **Released** (a released fix version or merged
 to the prod branch); "Ready for Deployment" is not shipped, it is in flight.
 
@@ -36,8 +36,8 @@ confirm the list. Jira not reachable → say so and stop; GitHub fails → one l
 
 ## 2. Build
 
-Copy the deck engine once from `../review/assets/site/shared/` (deck.css, deck.js, cover-visual.js) and the logo,
-then use its components (`../review/references/building.md`). Output
+Copy the deck engine once from `../weekly-review/assets/site/shared/` (deck.css, deck.js, cover-visual.js) and the logo,
+then use its components (`../weekly-review/references/building.md`). Output
 `<workspace>/outputs/monthly/<YYYY-MM>-<product>/index.html` (`../../references/workspace-layout.md`). Slides: cover (product, "Monthly review · <Month
 YYYY>", presenter, logo) → the month in numbers (4–5 metrics with delta; management: impact metrics only, never
 counts of stories, PRs or bugs) → shipped (one card per feature) → slipped and

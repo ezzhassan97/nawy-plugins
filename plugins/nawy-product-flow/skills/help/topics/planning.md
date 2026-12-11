@@ -20,7 +20,7 @@ Jira keys or status names. Every number is tagged **Verified** or **Assumed**.
 1. `backlog-grooming` → a clean board.
 2. `quarter-plan` with the commercial strategy you share → approved streams and epics.
 3. `roadmap` → the site's Roadmap tab.
-4. Weekly `review`, monthly `monthly-review`.
+4. Weekly `weekly-review`, monthly `monthly-review`.
 5. `qbr` → impact, then the next `quarter-plan`.
 
 Say "plan Q1 from this strategy deck" and attach the deck (PDF, slides, a Drive link or text).

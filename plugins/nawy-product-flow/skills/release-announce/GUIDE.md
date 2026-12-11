@@ -46,4 +46,4 @@ WhatsApp (312 / 400 characters):
 - Drafts only: never sends, posts, schedules or emails.
 - Only released work is called "live"; anything in "Ready for Deployment" or testing is "coming soon" or waits.
 - Customer-facing formats have no Jira keys, internal names or status words.
-- For a management deck use `review`; for a launch film use `demo-video`.
+- For a management deck use `weekly-review`; for a launch film use `demo-video`.

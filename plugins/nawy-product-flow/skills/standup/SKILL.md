@@ -7,7 +7,7 @@ argument-hint: "[product]"
 # Standup brief
 
 **Today, for the squad**: who moved what since the last standup, who is blocked, which PRs wait. Not a management
-output: that is `review` (weekly deck), `monthly-review` or `qbr`.
+output: that is `weekly-review` (weekly deck), `monthly-review` or `qbr`.
 
 Read-only: never moves, comments on or creates Jira issues; never comments on, approves or merges PRs; never sends the
 brief anywhere without a yes. Product: named, else the config's first.

@@ -6,6 +6,8 @@ argument-hint: "[product]"
 
 # Guard: keep everyone on the design system
 
+**Where the work goes:** build in a `nawy-dev-flow:start` copy (its own branch) and finish with `nawy-dev-flow:end`, which opens the PR into the repo's PR branch from the product profile (IMS → `staging`, E-realty → `testing`), never the default branch, never merged by Claude.
+
 Templates in `../../templates/react-mui/` (other stacks: the "Check" row of `../../references/stacks.md`). Same
 placeholders and branch rules as `library`. Needs the library's `index.ts` and tokens to exist; if not, run
 `library` first.

@@ -1,6 +1,6 @@
 ---
 name: help
-description: Explains in plain words what this plugin is for, what it can do and how it fits with the other two Nawy plugins, then shows a short menu of everything nawy-design-flow does, with example phrases. Use when someone asks "help" about the design flow, "what is this plugin", "what is the design flow for", "what can the design plugin do", "how do I get a design system", "where do I start with design", or seems lost in the design steps.
+description: Help for the design system with nawy-design-flow - what the plugin is for, then a short menu of every design skill with the exact command to type and example phrases. Use when someone asks for help with the design flow or design system ("help design flow", "what can the design plugin do", "how do I get a design system", "where do I start with design"). General help belongs to nawy-product-flow:help.
 ---
 
 # Help: the design-flow menu
@@ -27,18 +27,20 @@ The three Nawy plugins (all from the `nawy` marketplace, one shared settings fil
 
 Show this table, then ask what they want to do.
 
-| I want to… | Say | Skill |
+| I want to… | Say | Command |
 |---|---|---|
-| Set up my product for the design flow | "set up design flow for E-realty" | `setup` |
-| Know how consistent our UI is today | "scan the E-realty frontend" / "design audit" | `scan` |
-| A design file (Figma replacement) with a Design system page | "build the design system artifact" | `system` |
-| Tokens and a shared component folder in the repo | "build the component library" | `library` |
-| Stop people and agents drifting from the look | "install the design guardrails" | `guard` |
-| Move existing pages onto the library | "migrate the units page to the library" | `migrate` |
-| Design one new screen in our look | "design the developers page" | `nawy-product-flow:design` |
+| Set up my product for the design flow | "set up design flow for E-realty" | `/nawy-design-flow:setup` |
+| Know how consistent our UI is today | "scan the E-realty frontend" / "design audit" | `/nawy-design-flow:scan` |
+| A design file (Figma replacement) with a Design system page | "build the design system artifact" | `/nawy-design-flow:system` |
+| Tokens and a shared component folder in the repo | "build the component library" | `/nawy-design-flow:library` |
+| Stop people and agents drifting from the look | "install the design guardrails" | `/nawy-design-flow:guard` |
+| Move existing pages onto the library | "migrate the units page to the library" | `/nawy-design-flow:migrate` |
+| Design one new screen in our look | "design the developers page" | `/nawy-product-flow:design` |
 
 The order for a product with no design system: `scan` → `system` → `library` → `guard` → `migrate`. The target is
 IMS (`../../references/ims-case.md`); the rules all steps follow are `../../references/lessons.md`.
 
 Always true: nothing is pushed, merged or published without your yes; a design pass never changes what a screen
 does.
+
+General help and the product side: `/nawy-product-flow:help`. Every skill with examples: https://nawy-product-plugins.vercel.app

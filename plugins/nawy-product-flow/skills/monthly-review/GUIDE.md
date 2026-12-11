@@ -45,5 +45,5 @@ Which features to show?
 ## Good to know
 - Shipped means Released; "Ready for Deployment" counts as still in flight.
 - Management audience: no story, PR or bug counts, no people slides, every number Verified or Assumed.
-- `review` is the weekly feature deck; `qbr` the quarter's impact; `standup` today.
+- `weekly-review` is the weekly feature deck; `qbr` the quarter's impact; `standup` today.
 - Nothing is sent or written to Jira without your yes.

@@ -18,10 +18,13 @@ if xcode-select -p >/dev/null 2>&1 && has git; then line ok git "$(git --version
 tool node "node --version" "Node.js: runs the apps and dev-flow.mjs (need 18+)"
 tool npm "npm --version" "npm: comes with Node"
 tool python3 "python3 --version" "Python 3: some repos and site builds"
+tool yarn "yarn --version" "Yarn: installs packages in repos that use it (IMS, design-system work); corepack enable"
 tool gh "gh --version" "GitHub CLI: clones repos, opens PRs"
 tool jq "jq --version" "jq: reads JSON in hooks"
 tool aws "aws --version" "AWS CLI: only for repos that need AWS (S3, CodeArtifact)"
 tool docker "docker --version" "Docker/OrbStack: only if a repo runs its services in containers"
+tool mysql "mysql --version" "MySQL client: only for a local database copy (brew install mysql@8.4)"
+tool redis-server "redis-server --version" "Redis: only for repos whose backend needs it locally (brew install redis)"
 if [ -d "/Applications/OpenVPN Connect.app" ] || [ -d "/Applications/OpenVPN Connect/OpenVPN Connect.app" ]; then
   line ok "OpenVPN Connect" "installed"
 else line missing "OpenVPN Connect" "VPN client for the non-prod network"; fi

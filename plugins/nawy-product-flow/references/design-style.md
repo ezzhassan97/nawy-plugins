@@ -17,7 +17,7 @@ instead (see the design skill).
 | Border | `#E6E6E6` | cards, tables |
 | Page / soft | `#FFFFFF` / `#F5F7FA` | background / alternating sections |
 
-Light theme only. Logo: `skills/review/assets/site/brand/nawy-logo.svg`, inlined, on white, never recoloured or redrawn.
+Light theme only. Logo: `skills/weekly-review/assets/site/brand/nawy-logo.svg`, inlined, on white, never recoloured or redrawn.
 
 ## Compact by default
 

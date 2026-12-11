@@ -1,6 +1,6 @@
 ---
 name: db
-description: Guides database access for local work on Nawy repos - a local database copy (recommended), or a read-only tunnel to staging through the SSH bastion or the non-prod VPN - how to check a tunnel safely without locking the bastion, how to switch a worktree copy between local and staging, how to read data for a UAT check, and how a schema migration runs on the local database only. Use when the user asks about the database, tunnels, VPN, bastion, "no data", "connection refused", "password expired", local MySQL, staging DB access, running a migration, or when start, setup or uat need the database.
+description: Guides database access for local work on Nawy repos - a local database copy (recommended), or a read-only tunnel to staging through the SSH bastion or the non-prod VPN - how to check a tunnel safely without locking the bastion, how to switch a worktree copy between local and staging, how to read data for a UAT check, and how a schema migration runs on the local database only. Use when the user asks about the database, tunnels, VPN, bastion, "no data", "connection refused", local MySQL, staging DB access, running a migration, or when start, setup or uat need the database. An expired password is the access skill.
 ---
 
 # Database access

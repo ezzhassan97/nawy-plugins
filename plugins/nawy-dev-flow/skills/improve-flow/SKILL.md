@@ -1,6 +1,6 @@
 ---
 name: improve-flow
-description: Makes the Nawy plugins better as they are used - when a session discovers a repo rule, a gotcha, a changed access step or a better way to do a step, it writes the concrete edit to the right skill, profile or reference in the nawy-plugins repo and opens a PR for the owner after the user says yes (the CONTRIBUTING flow). Use when the user says "remember this for everyone", "add this to the plugin", "the plugin got this wrong", "update the skill", or when a skill hits something its instructions didn't know (a new branch rule, a new bot command, a repo convention). Not for the person's own settings (setup) or one repo's AGENTS.md.
+description: Turns something learned while building (a repo rule, a gotcha, a changed access step, a better way to do a dev step) into the concrete edit to the right nawy-dev-flow skill, profile or reference in the nawy-plugins repo, and opens a PR for the owner after the user says yes (the CONTRIBUTING flow). Use when, during building, the user says "remember this for everyone", "add this to the plugin", "the plugin got this wrong", or a dev skill hits something its instructions didn't know (a new branch rule, bot command, repo convention). Product and design lessons go to nawy-product-flow:improve-flow. Not for personal settings (setup) or one repo's AGENTS.md.
 argument-hint: "[what was learned]"
 ---
 
@@ -23,7 +23,7 @@ A lesson about a product-flow skill (story, design, prd…) → `nawy-product-fl
 | an access step, bot command or message template | `plugins/nawy-dev-flow/skills/access/references/requests.md` |
 | where outputs go | `plugins/nawy-dev-flow/references/workspace-layout.md` (and the product plugin's copy) |
 | how a skill should behave | that skill's `SKILL.md` |
-| a config key | `plugins/<plugin>/references/nawy-config.md` in **both** plugins (identical) + the setup that asks it |
+| a config key | `plugins/<plugin>/references/nawy-config.md` in **all three** plugins (identical) + the setup that asks it |
 | a new product with no profile | a new `profiles/<product>.json` from that person's `dev-flow.json`, no secrets |
 
 ## 3. The edit

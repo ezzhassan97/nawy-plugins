@@ -6,6 +6,8 @@ argument-hint: "[product] [page or folder | all]"
 
 # Migrate: pages onto the library
 
+**Where the work goes:** build in a `nawy-dev-flow:start` copy (its own branch) and finish with `nawy-dev-flow:end`, which opens the PR into the repo's PR branch from the product profile (IMS → `staging`, E-realty → `testing`), never the default branch, never merged by Claude.
+
 Rules, all binding: `../../references/lessons.md` ("How the work is done"). The repo skill (`guard`) says which
 component replaces what.
 

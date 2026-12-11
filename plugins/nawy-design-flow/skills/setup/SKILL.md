@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboarding for nawy-design-flow - explains what the plugin does (design without a designer, the way IMS did it), asks a few multiple-choice questions about the product (web or mobile, frontend repo, product URL, existing Figma links, design artifacts or screenshots, whether it is live, not launched or being revamped, whether to add an in-app design-system gallery and who may see it), saves the answers and shows the recommended path. Use when someone installs the plugin or says "set up design flow", "onboard me to the design flow", "what can the design plugin do", "start a design system for <product>". Not for designing one screen (nawy-product-flow design).
+description: Sets up nawy-design-flow for one product - explains what it does (design without a designer, the way IMS did it), asks a few multiple-choice questions (web or mobile, frontend repo, product URL, existing Figma links, design artifacts or screenshots, live, not launched or being revamped, an in-app design-system gallery and who may see it), saves the answers and shows the recommended path. Use when someone says "set up design flow", "onboard me to the design flow", "start a design system for <product>", or nawy-product-flow:setup hands over. Not for designing one screen (nawy-product-flow:design).
 argument-hint: "[product]"
 ---
 

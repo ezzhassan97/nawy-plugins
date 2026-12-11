@@ -25,9 +25,10 @@ disagree, tell the owner; the dev-flow copy wins.
 |---|---|
 | `stories/`, `ideation/`, `prds/` | story, ideate, prd |
 | `designs/`, `prototypes/`, `visual-specs/` | design, visual-spec |
-| `reviews/`, `standups/`, `monthly/`, `qbr/`, `quarter-plans/`, `roadmap/` | review, standup, monthly-review, qbr, quarter-plan, roadmap |
+| `reviews/`, `standups/`, `monthly/`, `qbr/`, `quarter-plans/`, `roadmap/` | weekly-review, standup, monthly-review, qbr, quarter-plan, roadmap |
 | `analytics/`, `mixpanel/`, `backlog/` | analytics, mixpanel-audit, backlog-grooming |
 | `announcements/`, `videos/`, `ai/`, `improve-flow/` | release-announce, demo-video, ai-opportunities, improve-flow |
+| `meetings/`, `bugs/`, `sprints/`, `updates/`, `research/` | meeting-notes, bug-report, sprint-plan, status-update, research |
 | `briefs/` | one-pagers that fit nowhere else |
 
 ## File names

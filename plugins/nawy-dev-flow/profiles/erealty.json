@@ -88,7 +88,7 @@
     {
       "name": "E-realty database",
       "kind": "see .env",
-      "access": "Ask the tech lead which database the local backend should use and how to reach it (local services in erealty-apps/local-infra, or a tunnel/VPN to the test environment). Read-only by default."
+      "access": "Ask the tech lead which database the local backend should use and how to reach it (local services in apps/local-infra, or a tunnel/VPN to the test environment). Read-only by default."
     }
   ],
   "access": {

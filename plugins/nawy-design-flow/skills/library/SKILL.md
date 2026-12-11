@@ -6,6 +6,8 @@ argument-hint: "[product] [tokens | components | entities | shell | gallery]"
 
 # Library: the design system in code
 
+**Where the work goes:** build in a `nawy-dev-flow:start` copy (its own branch) and finish with `nawy-dev-flow:end`, which opens the PR into the repo's PR branch from the product profile (IMS → `staging`, E-realty → `testing`), never the default branch, never merged by Claude.
+
 Rules: `../../references/lessons.md`. Where things go per stack: `../../references/stacks.md`. Work in the repo the
 team's way: with `nawy-dev-flow` installed, `/nawy-dev-flow:start design-system <ticket>` gives a branch and a
 running copy; otherwise a branch from the latest `main`. Never commit to `main`, never merge.

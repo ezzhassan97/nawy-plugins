@@ -47,6 +47,6 @@ Shipped: Floor plan library merged to prod.
 
 ## Good to know
 - Read-only: never moves tickets, comments, approves or merges.
-- For the squad, not management: management outputs are `review`, `monthly-review` and `qbr`.
+- For the squad, not management: management outputs are `weekly-review`, `monthly-review` and `qbr`.
 - "Shipped" means released or merged to prod, not "Ready for Deployment".
 - If GitHub is unreachable it says so in one line and goes on with Jira.

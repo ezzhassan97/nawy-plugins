@@ -49,4 +49,4 @@ Which 5-8 to show, and do you have a number for "Time to fix"?
 - This looks back. To plan the coming quarter, use `quarter-plan`; its approved page fills the last slide.
 - Never shows story, bug or PR counts, Jira keys or status names.
 - "Ready for Deployment" or UAT is not live; it goes to "Moved to next quarter".
-- Sharing goes through `publish`, on your yes. `review` is the weekly deck; `monthly-review` the monthly one.
+- Sharing goes through `publish`, on your yes. `weekly-review` is the weekly deck; `monthly-review` the monthly one.

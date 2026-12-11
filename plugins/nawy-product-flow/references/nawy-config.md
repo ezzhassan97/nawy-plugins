@@ -7,7 +7,8 @@ it or rerun setup any time. No secrets in it, ever: no tokens, passwords, DB log
 ```json
 {
   "version": 2,
-  "you": { "name": "Jane Doe", "role": "Product Owner", "jira": "<your Jira account id>" },
+  "you": { "name": "Jane Doe", "role": "Product Owner", "jira": "<your Jira account id>",
+           "prefs": { "language": "English", "detail": "short", "level": "plain" } },
   "products": ["ims"],
   "prefix": "jd",
   "github": { "account": "jane-nawy", "org": "NawyRE" },
@@ -35,10 +36,10 @@ it or rerun setup any time. No secrets in it, ever: no tokens, passwords, DB log
 
 | Key | Used by | Meaning |
 |---|---|---|
-| `you` | all | name (on covers and stories), role, own Jira account id (assignee of own work) |
+| `you` | all | name (on covers and stories), role, own Jira account id (assignee of own work); `prefs`: how they like answers (language, short or detailed, plain or technical), also written as a short block in their `~/.claude/CLAUDE.md` so every session follows it |
 | `products` | all | which products they work on: `ims`, `erealty`, `listing`. A skill with no product named uses the first |
 | `prefix` | setup | short prefix for their personal shortcut commands in `~/.claude/commands/` (`/jd-start` → `nawy-dev-flow:start`) |
-| `github.account` | dev, standup | the `gh` login that sees NawyRE; every GitHub command runs with `GH_TOKEN=$(gh auth token --user <account>)` in the same shell, never `gh auth switch` |
+| `github.account` | all (setup asks it) | the `gh` login that sees NawyRE; every GitHub command runs with `GH_TOKEN=$(gh auth token --user <account>)` in the same shell, never `gh auth switch` |
 | `jira.*` | all | the site, cloudId, the Jira project key and board per product |
 | `reviewer.<product>` | dev end, story | who reviews their PRs: GitHub logins, Jira account id (Code Reviewer field), Slack user for the review message |
 | `db` | dev | `local` (a local database copy, recommended) or `staging-tunnel` (read-only by default) |

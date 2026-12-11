@@ -1,7 +1,20 @@
 {
   "name": "nawy-design-flow",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Design without a designer: onboard a product, scan its frontend (and Figma, if any), build ONE design artifact whose first page is the Design System, build the shared component library and tokens in the repo (raw and entity components, login, shell, home, an optional gallery page), install the guardrails (repo skill, lint check, Stop hook) so every person and agent builds in the same look, and migrate pages to the library without changing behaviour. React + MUI in depth; other stacks adapted.",
-  "author": { "name": "Ezz Hassan" },
-  "keywords": ["nawy", "design system", "design tokens", "component library", "design artifact", "ui consistency", "figma", "react", "mui", "frontend"]
+  "author": {
+    "name": "Ezz Hassan"
+  },
+  "keywords": [
+    "nawy",
+    "design system",
+    "design tokens",
+    "component library",
+    "design artifact",
+    "ui consistency",
+    "figma",
+    "react",
+    "mui",
+    "frontend"
+  ]
 }

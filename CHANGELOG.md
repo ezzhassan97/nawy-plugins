@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.5.0 — 2026-12-11
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- One start for everyone: `/nawy-product-flow:setup` now also asks your GitHub account and NawyRE access and how you
+  like answers (language, short or detailed, plain or technical, saved to your `~/.claude/CLAUDE.md` on yes), saves
+  your shortcut prefix, and hands over to the dev and design setups. `/nawy-product-flow:help` is the hub: every
+  command in full, plus where the dev and design help live and the guide site.
+- New product skills: `meeting-notes` (decisions and action items, Jira tasks on yes), `bug-report` (one bug, duplicate
+  check first), `sprint-plan` (goal and scope that fit capacity), `status-update` (one topic for one audience),
+  `research` (user feedback themes and competitor comparison).
+- `review` (product) is now `weekly-review`, so it no longer clashes with the dev `review` (code check). The old name
+  stays one release and points to the new one.
+- Clearer triggers so skills don't compete: the three `help` and three `setup` skills, the two `improve-flow` skills
+  (product + design lessons vs building lessons), `ai-audit` vs `ai-opportunities`, `uat-start` vs `bug-scan`, `db` vs
+  `access`.
+- Dev setup checks Yarn, and the MySQL client and Redis when your database choice needs them; its help shortcut is
+  `<prefix>-dev-help` (no clash with the product one).
+- Design skills say where their PR goes: through `nawy-dev-flow:end`, into the product's PR branch.
+- Guide site rebuilt as one simple page, organised like a skills catalogue, live at
+  https://nawy-product-plugins.vercel.app
+
 ## 2.4.1 — 2026-12-11
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

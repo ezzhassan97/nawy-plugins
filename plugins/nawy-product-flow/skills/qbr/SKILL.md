@@ -9,7 +9,7 @@ argument-hint: "[quarter] [product]"
 **This looks BACK**: what went live last quarter and which numbers it moved, as a management deck, ending with a
 pointer to the next plan. **`quarter-plan` looks FORWARD** (strategy → streams → epics → features); run it for slide 6.
 
-Neighbours: `review` = the weekly / bi-weekly deck; `monthly-review` = one month vs the month before; `standup` =
+Neighbours: `weekly-review` = the weekly / bi-weekly deck; `monthly-review` = one month vs the month before; `standup` =
 today's squad status.
 
 The story management hears: **we set out to move these numbers → these features went live → this is what moved →
@@ -43,7 +43,7 @@ it read-only and show the result; `queries` → hand the SQL over, they paste re
 
 ## 4. The deck
 
-Show the slide outline (one line per slide, the numbers with their tags) and build only after a yes. Build on the review deck engine (`../review/assets/site/shared/`, components in `../review/references/building.md`;
+Show the slide outline (one line per slide, the numbers with their tags) and build only after a yes. Build on the review deck engine (`../weekly-review/assets/site/shared/`, components in `../weekly-review/references/building.md`;
 copy once, link relatively) at `<workspace>/outputs/qbr/<YYYY>-q<n>/index.html`:
 1. Cover: product, "Q<n> <YYYY> review", presenter, logo.
 2. The quarter in one line + 3–4 headline metrics (before → after, Verified/Assumed chip).

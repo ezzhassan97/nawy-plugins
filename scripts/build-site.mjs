@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds site/index.html, the reference site for the nawy plugins, from the repo itself:
+// Builds site/index.html, the guide for the nawy plugins (organised like a skills catalogue), from the repo itself:
 // .claude-plugin/marketplace.json, each plugin's plugin.json, and each skill's SKILL.md frontmatter + GUIDE.md.
 // Zero dependencies, deterministic (no timestamps). One self-contained file; only the Poppins font is external.
 //   node scripts/build-site.mjs            write site/index.html (warns about skills with no or invalid GUIDE.md)
@@ -33,9 +33,9 @@ const PLUGIN_UI = {
     label: 'Product flow', accent: '#2F8F84', ink: '#277A71', soft: '#EAF7F5',
     categories: ['Get started', 'Discover and define', 'Design', 'Plan', 'Report', 'Measure', 'Launch', 'Help', 'Improve'],
     flow: [
-      ['ideate', ['ideate', 'ai-opportunities']], ['prd', ['prd']], ['story', ['story', 'backlog-grooming']],
-      ['design', ['design', 'visual-spec']], ['plan', ['quarter-plan', 'roadmap']],
-      ['review / report', ['review', 'standup', 'monthly-review', 'qbr', 'analytics', 'mixpanel-audit']],
+      ['ideate', ['ideate', 'research', 'ai-opportunities']], ['prd', ['prd']], ['story', ['story', 'bug-report', 'backlog-grooming']],
+      ['design', ['design', 'visual-spec']], ['plan', ['meeting-notes', 'sprint-plan', 'quarter-plan', 'roadmap']],
+      ['review / report', ['weekly-review', 'standup', 'status-update', 'monthly-review', 'qbr', 'analytics', 'mixpanel-audit']],
       ['announce', ['release-announce', 'demo-video', 'publish']],
     ],
   },
@@ -49,6 +49,8 @@ const PLUGIN_UI = {
     ],
   },
 };
+// Page order: product first (everyone), then design, then dev (people who build). Unlisted plugins go last.
+const ORDER = ['nawy-product-flow', 'nawy-design-flow', 'nawy-dev-flow'];
 const SECTIONS = { 'What it does': 'what', 'Use it when': 'when', 'Say': 'say', 'What you get': 'get', 'Example': 'example', 'Steps': 'steps', 'Good to know': 'notes' };
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -146,7 +148,8 @@ const firstSentence = (s) => {
 function main() {
 // --- read the repo ---
 const market = JSON.parse(read('.claude-plugin/marketplace.json'));
-const ours = market.plugins.filter((p) => typeof p.source === 'string' && p.source.startsWith('./'));
+const ours = market.plugins.filter((p) => typeof p.source === 'string' && p.source.startsWith('./'))
+  .sort((a, b) => (ORDER.indexOf(a.name) + 1 || 99) - (ORDER.indexOf(b.name) + 1 || 99));
 const raw = []; // { plugin, name, fm, guide }
 for (const p of ours) {
   const dir = path.join(p.source, 'skills');
@@ -154,6 +157,7 @@ for (const p of ours) {
   for (const name of fs.readdirSync(path.join(ROOT, dir)).sort()) {
     const skillMd = path.join(dir, name, 'SKILL.md');
     if (!exists(skillMd)) continue;
+    if (/^Renamed\b/.test(frontmatter(read(skillMd)).data.description || '')) continue; // a kept-for-one-release stub
     const guidePath = path.join(dir, name, 'GUIDE.md');
     raw.push({ plugin: p.name, name, fm: frontmatter(read(skillMd)).data, guide: exists(guidePath) ? frontmatter(read(guidePath)) : null });
   }
@@ -165,7 +169,7 @@ const skills = raw.map(({ plugin, name, fm, guide }) => {
   const ui = PLUGIN_UI[plugin] || {};
   const desc = fm.description || '';
   const s = {
-    plugin, name, title: humanize(name), category: 'Other', who: [], desc: plain(desc), oneLine: firstSentence(desc),
+    plugin, name, cmd: `/${plugin}:${name}`, title: humanize(name), category: 'Other', who: [], desc: plain(desc), oneLine: firstSentence(desc),
     hint: fm['argument-hint'] || '', guide: false, say: [], what: '', when: '', get: '', example: '', steps: [], notes: '',
   };
   if (!guide) { missing.push(`${plugin}/${name}`); return s; }
@@ -219,7 +223,11 @@ if (missing.length) console.warn(`${STRICT ? '✗' : '!'} ${missing.length} skil
 if (invalid.length) console.warn(`${STRICT ? '✗' : '!'} ${invalid.length} GUIDE.md file(s) are incomplete:\n  ${invalid.join('\n  ')}`);
 if (STRICT && (missing.length || invalid.length)) process.exit(1);
 
-const data = { version: market.metadata?.version || '', repo: REPO, marketplace: market.name, plugins, skills, thirdParty };
+const changes = exists('CHANGELOG.md') ? read('CHANGELOG.md').split(/^## +/m).slice(1, 4).map((c) => {
+  const nl = c.indexOf('\n');
+  return { title: c.slice(0, nl).trim(), html: md(c.slice(nl + 1).replace(/^Update:.*$/m, '').trim(), '') };
+}) : [];
+const data = { version: market.metadata?.version || '', repo: REPO, owner: market.owner?.name || 'the owner', marketplace: market.name, plugins, skills, thirdParty, changes };
 const html = page(data);
 
 if (CHECK) {
@@ -238,279 +246,136 @@ if (CHECK) {
 }
 
 // ======================================================================================================================
+// One simple page, organised like a skills catalogue: intro, install, then each plugin as a numbered group of skills,
+// each skill a row that opens in place (native <details>, no framework). The only script: copy buttons and opening the
+// row a link points at.
 function page(D) {
-  const logo = LOGO
-    .replace(/^<svg /, '<svg class="logo" role="img" aria-label="Nawy" focusable="false" ');
+  const logo = LOGO.replace(/^<svg /, '<svg class="logo" role="img" aria-label="Nawy" focusable="false" ');
   const mp = D.marketplace;
-  const install = [`/plugin marketplace add ${D.repo}`, ...D.plugins.map((p) => `/plugin install ${p.name}@${mp}`)];
+  const install = [`/plugin marketplace add ${D.repo}`, ...D.plugins.map((p) => `/plugin install ${p.name}@${mp}`), '/reload-plugins'];
   const update = [`/plugin marketplace update ${mp}`, '/reload-plugins'];
-  const cmd = (c) => `<li class="cmdline"><code>${esc(c)}</code><button type="button" class="copy" data-copy="${esc(c)}" aria-label="Copy ${esc(c)}">Copy</button></li>`;
-  const json = JSON.stringify(D).replace(/</g, '\\u003c');
+  const copyBtn = (c) => `<button type="button" class="copy" data-copy="${esc(c)}" aria-label="Copy ${esc(c)}">Copy</button>`;
+  const cmd = (c) => `<li class="cmd"><code>${esc(c)}</code>${copyBtn(c)}</li>`;
+  const total = D.skills.length;
+  const sec = (h, html) => (html ? `<h4>${h}</h4>${html}` : '');
+  const row = (s) => `
+      <details class="sk" id="${esc(s.plugin)}/${esc(s.name)}">
+        <summary><span class="sk-cmd"><code>${esc(s.cmd)}</code>${s.hint ? ` <span class="hint">${esc(s.hint)}</span>` : ''}</span>
+          <span class="sk-title">${esc(s.title)}</span><span class="sk-one">${esc(s.oneLine)}</span></summary>
+        <div class="sk-body">
+          ${s.guide ? '' : `<p>${esc(s.desc)}</p>`}
+          ${sec('What it does', s.what)}${sec('Use it when', s.when)}
+          ${s.say.length ? `<h4>Say</h4><ul class="say">${s.say.map((x) => `<li><q>${esc(x)}</q>${copyBtn(x)}</li>`).join('')}</ul>` : ''}
+          ${sec('What you get', s.get)}${sec('Example', s.example)}
+          ${s.steps.length ? `<h4>Steps</h4><ol>${s.steps.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}
+          ${sec('Good to know', s.notes)}
+          ${s.who.length ? `<p class="who">For: ${s.who.map(esc).join(', ')}</p>` : ''}
+        </div>
+      </details>`;
+  const group = (p, i) => {
+    const mine = D.skills.filter((s) => s.plugin === p.name);
+    return `
+  <section class="plugin" id="${esc(p.name)}" style="--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}" aria-labelledby="h-${esc(p.name)}">
+    <div class="ph"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2 id="h-${esc(p.name)}">${esc(p.label)}</h2><span class="ver">v${esc(p.version)} · ${p.count} skills</span></div>
+    <p class="pdesc">${esc(p.description)}</p>
+    <p class="start">Start with <code>/${esc(p.name)}:setup</code>, lost? <code>/${esc(p.name)}:help</code></p>
+    ${p.flow.length ? `<p class="flow" aria-label="The usual order">${p.flow.map((f) => `<a href="#${esc(p.name)}/${esc(f.skills[0])}">${esc(f.label)}</a>`).join('<span aria-hidden="true">→</span>')}</p>` : ''}
+    ${p.categories.map((c) => `
+    <h3>${esc(c)}</h3>
+    <div class="rows">${mine.filter((s) => s.category === c).map(row).join('')}
+    </div>`).join('')}
+  </section>`;
+  };
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nawy Plugins</title>
-<meta name="description" content="Dev, Product and Design flow for Claude Code: every skill, what to say, what you get.">
+<title>Nawy Plugins for Claude Code</title>
+<meta name="description" content="Product, design and dev flows for Nawy's product squad in Claude Code: every skill, what to type, what you get.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 <style>${STYLE}</style>
 </head>
 <body>
-<a class="skip" href="#catalogue">Skip to skills</a>
-<header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="#" aria-label="Nawy Plugins, top">${logo}<span class="brand-sep" aria-hidden="true"></span><h1><span class="sr">Nawy </span>Plugins</h1></a>
-    <span class="chip ver" title="Marketplace version">v${esc(D.version)}</span>
-    <div class="tools">
-      <label class="search">
-        <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Search skills" aria-label="Search skills" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
-      <div class="seg" role="group" aria-label="Plugin">
-        <button type="button" data-plugin="all" aria-pressed="true">All</button>
-        ${D.plugins.map((p) => `<button type="button" data-plugin="${esc(p.name)}" aria-pressed="false" style="--acc:${p.accent};--ink:${p.ink}" aria-label="${esc(p.label)}"><i class="dot" aria-hidden="true"></i><span class="long">${esc(p.label)}</span><span class="short" aria-hidden="true">${esc(p.label.split(' ')[0])}</span></button>`).join('')}
-      </div>
-    </div>
-  </div>
-</header>
+<a class="skip" href="#skills">Skip to skills</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="#" aria-label="Nawy Plugins, top">${logo}<span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
+  <span class="chip">v${esc(D.version)}</span>
+  <nav aria-label="Sections"><a href="#install">Install</a><a href="#skills">Skills</a><a href="#rules">Rules</a><a href="#changes">Changes</a></nav>
+</div></header>
 
-<main id="main">
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-intro">
-      <h2 id="hero-h">Dev, Product and Design flow for Claude Code</h2>
-      <p>Three plugins that take a Nawy product person from an idea to a story, a design system and a pull request. Pick a skill, say the line, get the result.</p>
-      <ul class="counts">${D.plugins.map((p) => `<li style="--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}"><b>${p.count}</b> ${esc(p.label.toLowerCase())} skills</li>`).join('')}</ul>
-    </div>
-    <div class="panel">
-      <h3>Install <span class="muted">inside Claude Code</span></h3>
-      <ol class="cmds">${install.map(cmd).join('')}</ol>
-      <p class="then">Then say <q>I'm new, set me up</q></p>
-    </div>
-    <div class="panel">
-      <h3>Update <span class="muted">when a new version ships</span></h3>
-      <ol class="cmds">${update.map(cmd).join('')}</ol>
-    </div>
+<main class="wrap">
+  <section class="hero">
+    <h1>Nawy Plugins for Claude Code</h1>
+    <p class="lead">Three plugins for Nawy's product squad: run the product side, keep one design system without a designer, and build in the real repos up to a pull request. Install once, then type a slash command or just say what you need.</p>
+    <ul class="stats">${D.plugins.map((p) => `<li style="--acc:${p.accent}"><a href="#${esc(p.name)}"><b>${p.count}</b> ${esc(p.label.toLowerCase())}</a></li>`).join('')}<li><b>${total}</b> skills in all</li></ul>
   </section>
 
-  <section class="flows" aria-label="How the work flows" id="flows"></section>
-
-  <section class="catalogue" id="catalogue" aria-labelledby="cat-h">
-    <div class="filters">
-      <h2 id="cat-h" class="sr">Skills</h2>
-      <div class="chips" id="cats" role="group" aria-label="Category"></div>
-      <div class="chips" id="whos" role="group" aria-label="Who it is for"></div>
-      <p class="result" id="result" aria-live="polite"></p>
-    </div>
-    <div id="list"></div>
+  <section id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <ol class="steps">
+      <li><b>Get access.</b> The repo <a href="https://github.com/${esc(D.repo)}" target="_blank" rel="noopener">${esc(D.repo)}</a> is private: send ${esc(D.owner)} your GitHub username and accept the invite.</li>
+      <li><b>Have Claude Code.</b> The desktop app (Code tab) or the <code>claude</code> terminal app, signed in.</li>
+      <li><b>Inside Claude Code, run these</b> (install all three; each is small):
+        <ol class="cmds">${install.map(cmd).join('')}</ol></li>
+      <li><b>Set up once.</b> Run <code>/nawy-product-flow:setup</code>. It asks your product, Jira board, GitHub account and how you like to work, checks your Mac's tools, and offers the dev and design setups when you need them.</li>
+    </ol>
+    <div class="box"><h3>Update when a new version ships</h3><ol class="cmds">${update.map(cmd).join('')}</ol></div>
   </section>
 
-  <section class="rules" aria-labelledby="rules-h">
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h" class="big">Skills</h2>
+    <p class="lead">Grouped by plugin, then by when you reach for them. Open a row for what it does, what to say and what you get.</p>
+    ${D.plugins.map(group).join('')}
+  </section>
+
+  <section id="rules" aria-labelledby="rules-h">
     <h2 id="rules-h">Rules that never bend</h2>
-    <ul>
-      <li><b>Always ends in a PR</b> for the tech lead to review.</li>
-      <li><b>Never merges or approves</b>, never pushes to testing, staging, main or prod.</li>
+    <ul class="rules">
+      <li><b>Always ends in a pull request</b> for the tech lead to review.</li>
+      <li><b>Never merges or approves</b>, never pushes to testing, staging, main or prod, never deploys.</li>
       <li><b>No secrets in chat</b>: passwords and keys stay out of the conversation.</li>
-      <li><b>Asks first</b>: nothing is sent or written to Jira without your yes.</li>
+      <li><b>Asks first</b>: nothing is sent, posted or written to Jira without your yes.</li>
     </ul>
   </section>
 
-  <section class="built" aria-labelledby="built-h">
+  ${D.thirdParty.length ? `<section aria-labelledby="built-h">
     <h2 id="built-h">Built on</h2>
-    <table>
-      <thead><tr><th scope="col">Plugin</th><th scope="col">By</th><th scope="col">What it does</th><th scope="col">We use it for</th></tr></thead>
-      <tbody>${D.thirdParty.map((t) => `<tr><th scope="row">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>` : esc(t.name)}</th><td>${esc(t.author)}</td><td>${esc(t.what)}</td><td>${esc(t.use.replace(/^Used by /, ''))}</td></tr>`).join('')}</tbody>
-    </table>
+    <ul class="built">${D.thirdParty.map((t) => `<li>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>` : `<b>${esc(t.name)}</b>`}${t.author ? ` <span class="muted">by ${esc(t.author)}</span>` : ''}: ${esc(t.what)}${t.use ? ` <span class="muted">${esc(t.use)}</span>` : ''}</li>`).join('')}</ul>
+  </section>` : ''}
+
+  <section aria-labelledby="improve-h">
+    <h2 id="improve-h">Improve it</h2>
+    <ul class="rules">
+      <li><b>Just say it</b> in any session: <q>remember this for everyone</q>. The <code>improve-flow</code> skill writes the change and opens a pull request to the repo.</li>
+      <li><b>Or edit it</b>: change a skill's <code>SKILL.md</code> and <code>GUIDE.md</code>, run <code>sh scripts/validate.sh</code>, open a pull request. The owner reviews and merges.</li>
+      <li><b>This page</b> rebuilds from the repo on every merge to <code>main</code>.</li>
+    </ul>
+  </section>
+
+  <section id="changes" aria-labelledby="changes-h">
+    <h2 id="changes-h">Changes</h2>
+    ${D.changes.map((c) => `<article class="change"><h3>${esc(c.title)}</h3>${c.html}</article>`).join('')}
+    <p><a href="https://github.com/${esc(D.repo)}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog</a></p>
   </section>
 </main>
+<footer class="foot wrap"><a href="https://github.com/${esc(D.repo)}" target="_blank" rel="noopener">github.com/${esc(D.repo)}</a> · owner ${esc(D.owner)}</footer>
 
-<footer class="foot" id="improve" aria-labelledby="improve-h">
-  <h2 id="improve-h">Improve it</h2>
-  <div class="ways">
-    <div><h3>Just say it</h3><p>In any session say <q>remember this for everyone</q>. The <a class="skref" href="#nawy-dev-flow/improve-flow"><code>improve-flow</code></a> skill writes the change and opens a PR to this repo.</p></div>
-    <div><h3>Edit it yourself</h3><ol>
-      <li>Edit <code>SKILL.md</code> and its <code>GUIDE.md</code> (a new skill needs both).</li>
-      <li>Bump the version, run <code>sh scripts/validate.sh</code>.</li>
-      <li>Open a PR to <code>main</code>. The owner reviews and merges.</li></ol></div>
-    <div><h3>This page</h3><p>Rebuilds itself from the repo on every merge to <code>main</code>. Locally: <code>node scripts/build-site.mjs</code>.</p>
-      <p><a href="https://github.com/${esc(D.repo)}" target="_blank" rel="noopener">github.com/${esc(D.repo)}</a></p></div>
-  </div>
-</footer>
-
-<div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden></aside>
-<div class="sr" id="live" aria-live="polite"></div>
-
-<script>const DATA = ${json};
-(${client.toString()})(DATA);</script>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
+  setTimeout(() => (b.textContent = 'Copy'), 1500);
+});
+const openHash = () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+addEventListener('hashchange', openHash); openHash();
+</script>
 </body>
 </html>
 `;
-}
-
-// Runs in the browser (inlined with Function.toString), never in Node.
-function client(D) {
-  const $ = (s, el = document) => el.querySelector(s);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const P = Object.fromEntries(D.plugins.map((p) => [p.name, p]));
-  const byKey = {};
-  for (const s of D.skills) {
-    s.key = s.plugin + '/' + s.name;
-    s.cmd = '/' + s.plugin + ':' + s.name;
-    s.hay = [s.name, s.cmd, s.title, s.desc, s.oneLine, s.category, ...s.say].join(' ').toLowerCase();
-    byKey[s.key] = s;
-  }
-  const st = { plugin: 'all', cat: '', who: '', q: '', flow: null };
-  const accent = (p) => `--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}`;
-  const visible = () => D.plugins.filter((p) => st.plugin === 'all' || p.name === st.plugin);
-  const match = (s) => {
-    if (st.plugin !== 'all' && s.plugin !== st.plugin) return false;
-    if (st.cat && s.category !== st.cat) return false;
-    if (st.who && !s.who.includes(st.who)) return false;
-    if (st.flow && !(s.plugin === st.flow.plugin && st.flow.skills.includes(s.name))) return false;
-    return st.q.split(/\s+/).filter(Boolean).every((w) => s.hay.includes(w));
-  };
-  const chip = (group, value, label, on) => `<button type="button" class="fchip" data-${group}="${esc(value)}" aria-pressed="${on}">${esc(label)}</button>`;
-
-  function render() {
-    const vis = visible();
-    $('#flows').innerHTML = vis.filter((p) => p.flow.length).map((p) => `<div class="flow" style="${accent(p)}">
-      <h2>How ${esc(p.label.toLowerCase())} works</h2>
-      <ol>${p.flow.map((f, i) => `<li><button type="button" class="step" data-flow="${esc(p.name)}" data-i="${i}" aria-pressed="${!!st.flow && st.flow.plugin === p.name && st.flow.i === i}" title="${esc(f.skills.join(', '))}">${esc(f.label)}</button></li>`).join('')}</ol></div>`).join('');
-    const cats = [...new Set(vis.flatMap((p) => p.categories))].sort((a, b) => (a === 'Other') - (b === 'Other'));
-    if (st.cat && !cats.includes(st.cat)) st.cat = '';
-    $('#cats').innerHTML = chip('cat', '', 'All categories', !st.cat) + cats.map((c) => chip('cat', c, c, st.cat === c)).join('');
-    const whos = [...new Set(D.skills.filter((s) => vis.some((p) => p.name === s.plugin)).flatMap((s) => s.who))].sort();
-    $('#whos').innerHTML = whos.length ? chip('who', '', 'Any audience', !st.who) + whos.map((w) => chip('who', w, 'For ' + (w === 'Everyone' ? 'everyone' : w), st.who === w)).join('') : '';
-    const total = D.skills.filter((s) => vis.some((p) => p.name === s.plugin)).length;
-    let shown = 0;
-    const html = vis.map((p) => {
-      const mine = D.skills.filter((s) => s.plugin === p.name && match(s));
-      shown += mine.length;
-      if (!mine.length) return '';
-      return `<section class="plug" style="${accent(p)}" aria-labelledby="h-${p.name}"><h2 id="h-${p.name}"><i class="dot" aria-hidden="true"></i>${esc(p.label)} <span class="n">${mine.length}</span><code class="pname">${esc(p.name)}</code></h2>` +
-        p.categories.map((c) => {
-          const list = mine.filter((s) => s.category === c);
-          return list.length ? `<h3>${esc(c)}</h3><div class="grid">${list.map(card).join('')}</div>` : '';
-        }).join('') + '</section>';
-    }).join('');
-    const filtered = st.cat || st.who || st.q || st.flow;
-    $('#result').innerHTML = (shown === total ? `${total} skills` : `${shown} of ${total} skills`) +
-      (st.flow ? ` in <b>${esc(st.flow.label)}</b>` : '') + (filtered ? ' <button type="button" class="link" id="clear">Clear filters</button>' : '');
-    $('#list').innerHTML = html || `<div class="empty"><p>No skill matches${st.q ? ` <b>${esc(st.q)}</b>` : ''}.</p><p>Try fewer words, or ask in Claude Code: <q>help</q> lists everything.</p><button type="button" class="btn" id="clear2">Clear filters</button></div>`;
-    for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', b.dataset.plugin === st.plugin);
-  }
-  function card(s) {
-    return `<a class="card" href="#${esc(s.key)}" data-k="${esc(s.key)}">
-      <span class="card-top"><code class="cmd">${esc(s.cmd)}</code>${s.who.map((w) => `<span class="who">${esc(w)}</span>`).join('')}</span>
-      <span class="card-title">${esc(s.title)}</span>
-      <span class="card-what">${esc(s.oneLine)}</span>
-      ${s.say[0] ? `<span class="card-say">${esc(s.say[0])}</span>` : ''}</a>`;
-  }
-
-  // --- drawer ---
-  const drawer = $('#drawer'), scrim = $('#scrim'), bg = ['#top', '#main', '#improve'].map((s) => $(s));
-  let openKey = null;
-  const copyBtn = (text, label) => `<button type="button" class="copy" data-copy="${esc(text)}" aria-label="Copy ${esc(label || text)}">Copy</button>`;
-  const sec = (title, body, cls = '') => body ? `<section class="d-sec ${cls}"><h3>${title}</h3>${body}</section>` : '';
-  function openSkill(key) {
-    const s = byKey[key];
-    if (!s) return closeDrawer();
-    const p = P[s.plugin];
-    drawer.setAttribute('style', accent(p));
-    drawer.innerHTML = `<div class="d-head">
-        <div class="d-meta"><span class="ptag"><i class="dot" aria-hidden="true"></i>${esc(p.label)}</span><span class="muted">${esc(s.category)}</span>${s.who.map((w) => `<span class="who">${esc(w)}</span>`).join('')}</div>
-        <button type="button" class="x" id="d-close" aria-label="Close">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        <h2 id="d-title" tabindex="-1">${esc(s.title)}</h2>
-        <div class="d-cmd"><code>${esc(s.cmd)}${s.hint ? ` <span class="hint">${esc(s.hint)}</span>` : ''}</code>${copyBtn(s.cmd)}</div>
-      </div>
-      <div class="d-body">
-        ${s.guide ? '' : `<p class="note">No guide yet for this skill. This is its description from SKILL.md.</p><p>${esc(s.desc)}</p>`}
-        ${sec('What it does', s.what)}
-        ${sec('Use it when', s.when)}
-        ${sec('Say', s.say.length ? `<ul class="says">${s.say.map((x) => `<li><q>${esc(x)}</q>${copyBtn(x)}</li>`).join('')}</ul>` : '')}
-        ${sec('What you get', s.get)}
-        ${sec('Example', s.example, 'ex')}
-        ${sec('Steps', s.steps.length ? `<ol class="stepper">${s.steps.map((x) => `<li>${x}</li>`).join('')}</ol>` : '')}
-        ${sec('Good to know', s.notes)}
-        ${s.hint ? sec('Arguments', `<p><code>${esc(s.hint)}</code> after the command, or just say it in words.</p>`) : ''}
-        <p class="src"><a href="https://github.com/${D.repo}/blob/main/plugins/${esc(s.plugin)}/skills/${esc(s.name)}/SKILL.md" target="_blank" rel="noopener">View source on GitHub</a></p>
-      </div>`;
-    const was = openKey;
-    openKey = key;
-    drawer.hidden = scrim.hidden = false;
-    drawer.scrollTop = 0;
-    document.body.classList.add('locked');
-    bg.forEach((el) => (el.inert = true));
-    if (!was) drawer.classList.add('in');
-    $('#d-title', drawer).focus({ preventScroll: true });
-    document.title = s.title + ' · Nawy Plugins';
-  }
-  function closeDrawer() {
-    if (!openKey) return;
-    const key = openKey;
-    openKey = null;
-    drawer.hidden = scrim.hidden = true;
-    drawer.classList.remove('in');
-    document.body.classList.remove('locked');
-    bg.forEach((el) => (el.inert = false));
-    document.title = 'Nawy Plugins';
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    const c = document.querySelector(`.card[data-k="${CSS.escape(key)}"]`);
-    if (c) c.focus();
-  }
-  const route = () => {
-    const key = decodeURIComponent(location.hash.slice(1));
-    if (byKey[key]) openSkill(key);
-    else closeDrawer();
-  };
-
-  // --- copy ---
-  const live = $('#live');
-  async function copy(text, btn) {
-    try { await navigator.clipboard.writeText(text); }
-    catch {
-      const t = Object.assign(document.createElement('textarea'), { value: text });
-      t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
-    }
-    btn.textContent = 'Copied';
-    btn.classList.add('done');
-    live.textContent = 'Copied ' + text;
-    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1400);
-  }
-
-  // --- events ---
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('button, a');
-    if (!t) return;
-    if (t.dataset.copy != null) return copy(t.dataset.copy, t);
-    if (t.id === 'd-close') return closeDrawer();
-    if (t.id === 'clear' || t.id === 'clear2') { Object.assign(st, { cat: '', who: '', q: '', flow: null }); $('#q').value = ''; return render(); }
-    if (t.closest('.seg')) { st.plugin = t.dataset.plugin; st.flow = null; return render(); }
-    if (t.dataset.cat != null) { st.cat = t.dataset.cat; return render(); }
-    if (t.dataset.who != null) { st.who = t.dataset.who; return render(); }
-    if (t.dataset.flow) {
-      const p = P[t.dataset.flow], i = +t.dataset.i, on = st.flow && st.flow.plugin === p.name && st.flow.i === i;
-      st.flow = on ? null : { plugin: p.name, i, label: p.flow[i].label, skills: p.flow[i].skills };
-      if (!on) st.cat = '';
-      render();
-      if (!on) $('#catalogue').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      const again = document.querySelector(`.step[data-flow="${p.name}"][data-i="${i}"]`);
-      if (again) again.focus({ preventScroll: true });
-    }
-  });
-  scrim.addEventListener('click', closeDrawer);
-  $('#q').addEventListener('input', (e) => { st.q = e.target.value.trim().toLowerCase(); render(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && openKey) { e.preventDefault(); closeDrawer(); }
-    else if (e.key === '/' && !openKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }
-  });
-  window.addEventListener('hashchange', route);
-  render();
-  route();
 }
 
 // The Nawy wordmark (from the product workspace site's assets), inlined so the page is one file.
@@ -529,185 +394,93 @@ const LOGO = `<svg width="158" height="42" viewBox="0 0 158 42" fill="none" xmln
 
 // Nawy brand tokens, copied from the product workspace site (ims-nawy product-workspace/site/assets/nawy.css). Light only.
 const STYLE = `
-:root{--navy:#1E4164;--blue:#015C9A;--orange:#FF7043;--teal:#7DCBC1;--cyan:#00BDCF;--teal-ink:#2F8F84;
---muted:#5B6573;--line:#E6E6E6;--line-2:#D3D8DE;--soft:#F5F7FA;--blue-soft:#E8F0F7;
---shadow:0 0 4px rgba(0,0,0,.04),0 8px 16px rgba(0,0,0,.08);--r-card:12px;--r-ctl:8px;
+:root{--navy:#1E4164;--blue:#015C9A;--muted:#5B6573;--line:#E6E6E6;--line-2:#D3D8DE;--soft:#F5F7FA;
 --font:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
---acc:var(--navy);--ink:var(--navy);--z-head:20;--z-scrim:30;--z-drawer:40}
+--acc:var(--navy);--ink:var(--navy)}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:120px}
-body{margin:0;background:#fff;color:var(--navy);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.locked{overflow:hidden}
+html{scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--navy);font:400 15px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.25;text-wrap:balance}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.25;text-wrap:balance}
 p{margin:0}
-code,kbd{font-family:var(--mono);font-size:.86em}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px}
 q{quotes:"\\201C" "\\201D"}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:8px;top:-40px;z-index:50;padding:6px 10px;background:var(--navy);color:#fff;border-radius:var(--r-ctl)}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:8px;top:-40px;z-index:50;padding:6px 10px;background:var(--navy);color:#fff;border-radius:8px}
 .skip:focus{top:8px}
-.muted{color:var(--muted);font-weight:400}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
-.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
 
-/* header */
-.top{position:sticky;top:0;z-index:var(--z-head);background:#fff;border-bottom:1px solid var(--line)}
-.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;border-radius:var(--r-ctl)}
-.logo{height:20px;width:auto;display:block}
-.brand-sep{width:1px;height:20px;background:var(--line-2)}
-.brand h1{font-size:16px;font-weight:600}
-.tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex:1 1 auto;justify-content:flex-end;min-width:0}
-.search{position:relative;display:flex;align-items:center;flex:0 1 340px;min-width:0}
-.search svg{position:absolute;left:10px;width:16px;height:16px;color:var(--muted);pointer-events:none}
-.search input{width:100%;height:34px;padding:0 30px 0 32px;border:1px solid var(--line-2);border-radius:var(--r-ctl);font:inherit;font-size:13px;color:var(--navy);background:#fff}
-.search input::placeholder{color:var(--muted)}
-.search input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
-.search kbd{position:absolute;right:8px;padding:0 5px;border:1px solid var(--line-2);border-radius:4px;color:var(--muted);font-size:11px;line-height:16px}
-.seg{display:flex;padding:2px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-ctl);flex:none}
-.seg button{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:6px;background:none;font:500 13px var(--font);color:var(--muted);cursor:pointer;white-space:nowrap}
-.seg button:hover{color:var(--navy)}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink,var(--navy));box-shadow:0 1px 2px rgba(30,65,100,.16)}
-.seg .short{display:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:600}
+.logo{height:18px;width:auto;display:block}
+.brand-sep{width:1px;height:18px;background:var(--line-2)}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--navy)}
 
-main,.foot{max-width:1280px;margin:0 auto;padding:0 24px}
+main section{padding:40px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+.hero{padding-top:56px}
+h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.01em}
+h2{font-size:24px;margin-bottom:16px}
+h2.big{font-size:30px}
+.lead{color:var(--muted);font-size:16px;margin-top:12px;max-width:62ch}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.stats a{color:inherit;text-decoration:none;border-bottom:2px solid var(--acc)}
+.stats b{color:var(--navy);font-size:20px;margin-right:4px}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,1.2fr) minmax(340px,.95fr);gap:16px;padding:20px 0 16px;align-items:start}
-.hero h2{font-size:20px;margin-bottom:6px}
-.hero-intro p{color:var(--muted);max-width:52ch}
-.counts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.counts li{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px}
-.counts b{font-size:15px}
-.panel{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--soft)}
-.panel h3{font-size:13px;margin-bottom:8px}
-.cmds{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:6px}
-.cmdline{display:flex;align-items:center;gap:8px;counter-increment:c;min-width:0}
-.cmdline::before{content:counter(c);flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line-2);font-size:11px;color:var(--muted)}
-.cmdline code{flex:1;min-width:0;padding:5px 8px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:12px;overflow-wrap:anywhere}
-.then{margin-top:8px;font-size:13px}
-.then q{font-weight:600}
-.copy{flex:none;height:26px;padding:0 9px;border:1px solid var(--line-2);border-radius:6px;background:#fff;font:500 12px var(--font);color:var(--blue);cursor:pointer}
+.steps{margin:0;padding-left:20px;display:grid;gap:14px}
+.steps>li::marker{font-weight:600}
+.cmds{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cmd,.say li{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.cmd{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px}
+.cmd code{background:none;padding:0;overflow-wrap:anywhere}
+.copy{flex:none;font:500 12px var(--font);color:var(--blue);background:#fff;border:1px solid var(--line-2);border-radius:6px;padding:3px 10px;cursor:pointer}
 .copy:hover{border-color:var(--blue)}
-.copy.done{color:#15803D;border-color:#15803D}
+.box{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.box h3{font-size:15px}
 
-/* flows */
-.flows{display:grid;gap:8px;padding:4px 0 16px}
-.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.flow h2{font-size:13px;font-weight:600;color:var(--ink);min-width:150px}
-.flow ol{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;padding:0;list-style:none}
-.flow li{display:flex;align-items:center}
-.flow li+li::before{content:"";width:14px;height:1px;background:var(--line-2);margin:0 2px}
-.step{height:28px;padding:0 11px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font:500 13px var(--font);color:var(--navy);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.step:hover{border-color:var(--acc);color:var(--ink)}
-.step[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.plugin{padding:32px 0 8px;border:0}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:3px solid var(--acc);padding-top:16px}
+.num{font:500 13px var(--mono);color:var(--muted)}
+.ph h2{margin:0;font-size:24px;color:var(--ink)}
+.ver{margin-left:auto;font-size:13px;color:var(--muted)}
+.pdesc{color:var(--muted);margin-top:8px}
+.start{margin-top:10px;font-size:14px}
+.flow{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.flow a{color:var(--ink);background:var(--soft);border-radius:999px;padding:2px 10px;text-decoration:none}
+.plugin h3{margin:28px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 
-/* filters + catalogue */
-.catalogue{border-top:1px solid var(--line);padding-top:14px}
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.fchip{height:26px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:400 12.5px var(--font);color:var(--navy);cursor:pointer}
-.fchip:hover{border-color:var(--line-2);background:var(--soft)}
-.fchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.result{margin-left:auto;font-size:12.5px;color:var(--muted)}
-.result b{color:var(--navy)}
-.link{border:0;background:none;padding:0 0 0 6px;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
-.plug{padding-top:10px}
-.plug>h2{display:flex;align-items:center;gap:8px;font-size:17px;padding:10px 0 2px;color:var(--navy)}
-.plug>h2 .n{font-size:12px;font-weight:500;color:var(--ink);background:var(--soft);padding:1px 8px;border-radius:999px}
-.pname{font-size:12px;color:var(--muted);font-weight:400}
-.plug h3{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.card{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;color:var(--navy);text-decoration:none;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--acc);box-shadow:var(--shadow)}
-.card-top{display:flex;align-items:center;gap:6px;min-width:0}
-.cmd{font-size:12px;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin-right:auto}
-.who{flex:none;font-size:11px;line-height:18px;padding:0 6px;border-radius:999px;background:var(--soft);color:var(--muted)}
-.card-title{font-weight:600;font-size:14px}
-.card-what{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-say{margin-top:3px;font-size:12.5px;color:var(--navy);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-say::before{content:"\\201C"}.card-say::after{content:"\\201D"}
-.empty{padding:28px;border:1px dashed var(--line-2);border-radius:var(--r-card);text-align:center;color:var(--muted);display:grid;gap:6px;justify-items:center;margin-top:10px}
-.btn{height:30px;padding:0 12px;border:1px solid var(--navy);border-radius:var(--r-ctl);background:var(--navy);color:#fff;font:500 13px var(--font);cursor:pointer;margin-top:4px}
+.sk{border-bottom:1px solid var(--line)}
+.sk summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;position:relative}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary::after{content:"→";grid-column:2;grid-row:1/4;align-self:center;color:var(--muted);transition:transform .15s}
+.sk[open] summary::after{transform:rotate(90deg)}
+.sk summary:hover .sk-title{color:var(--blue)}
+.sk-cmd{font-size:13px;color:var(--muted)}
+.sk-cmd code{background:none;padding:0;color:var(--ink)}
+.hint{font-family:var(--mono);font-size:12px}
+.sk-title{font-weight:600;font-size:16px}
+.sk-one{color:var(--muted);font-size:14px}
+.sk-body{padding:4px 0 20px;display:grid;gap:8px;font-size:14px}
+.sk-body h4{font-size:13px;margin-top:8px;color:var(--ink)}
+.sk-body ul,.sk-body ol{margin:0;padding-left:20px}
+.sk-body pre{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font:12px/1.5 var(--mono)}
+.sk-body pre code{background:none;padding:0}
+.say{list-style:none;padding:0!important;display:grid;gap:6px}
+.say q{font-style:italic}
+.who{color:var(--muted);font-size:13px}
 
-/* rules, built on, footer */
-.rules,.built{margin-top:28px}
-.rules h2,.built h2,.foot h2{font-size:15px;margin-bottom:8px}
-.rules ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.rules li{padding:10px 12px;border-radius:var(--r-card);background:var(--soft);font-size:13px;color:var(--muted)}
-.rules b{display:block;color:var(--navy);font-weight:600}
-.built table{width:100%;border-collapse:collapse;font-size:13px}
-.built th,.built td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.built thead th{font-size:12px;font-weight:500;color:var(--muted);background:var(--soft)}
-.built tbody th{font-weight:600;white-space:nowrap}
-.built td{color:var(--muted)}
-.foot{margin-top:28px;padding-top:18px;padding-bottom:28px;border-top:1px solid var(--line)}
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:13px;color:var(--muted)}
-.ways h3{font-size:13px;color:var(--navy);margin-bottom:4px}
-.ways ol{margin:0;padding-left:18px}
-.ways p+p{margin-top:6px}
-.ways q{color:var(--navy);font-weight:500}
-
-/* drawer */
-.scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:rgba(30,65,100,.28)}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:var(--z-drawer);width:min(600px,100vw);overflow-y:auto;background:#fff;box-shadow:-8px 0 24px rgba(30,65,100,.16);overscroll-behavior:contain}
-.drawer.in{animation:slide .22s cubic-bezier(.22,1,.36,1)}
-@keyframes slide{from{transform:translateX(24px);opacity:.4}}
-.d-head{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:14px 20px 12px;background:#fff;border-bottom:1px solid var(--line)}
-.d-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
-.ptag{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
-.x{grid-row:1/3;grid-column:2;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:var(--r-ctl);background:none;color:var(--navy);cursor:pointer}
-.x:hover{background:var(--soft)}
-.x svg{width:18px;height:18px}
-#d-title{font-size:19px;outline:none}
-.d-cmd{grid-column:1/3;display:flex;align-items:center;gap:8px;min-width:0}
-.d-cmd code{flex:1;min-width:0;padding:5px 8px;background:var(--soft);border-radius:6px;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
-.d-cmd .hint{color:var(--muted);font-weight:400}
-.d-body{padding:4px 20px 24px;font-size:13.5px}
-.d-sec{padding:12px 0;border-bottom:1px solid var(--line)}
-.d-sec h3{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.d-body p+p,.d-body p+ul,.d-body ul+p,.d-body p+pre,.d-body pre+p{margin-top:6px}
-.d-body ul,.d-body ol{margin:0;padding-left:18px}
-.d-body li+li{margin-top:3px}
-.d-body li::marker{color:var(--muted)}
-.d-body code{padding:1px 4px;background:var(--soft);border-radius:4px}
-.skref{text-decoration:none}
-.skref code{color:var(--blue);background:var(--blue-soft)!important}
-.skref:hover code{text-decoration:underline}
-.says{list-style:none;padding:0!important;display:grid;gap:6px}
-.says li{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border:1px solid var(--line);border-radius:var(--r-ctl);margin:0!important}
-.says q{flex:1;min-width:0}
-.term{margin:6px 0 0;padding:10px 12px;background:var(--navy);color:#E8F0F7;border-radius:var(--r-ctl);font:12.5px/1.55 var(--mono);white-space:pre;overflow-x:auto}
-.term code{background:none!important;padding:0!important;font-size:inherit}
-.stepper{list-style:none;padding:0!important;counter-reset:s;display:grid;gap:0}
-.stepper li{position:relative;padding:0 0 10px 30px;counter-increment:s;margin:0!important}
-.stepper li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
-.stepper li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:22px;bottom:2px;width:1px;background:var(--line-2)}
-.note{padding:8px 10px;margin-top:12px;border-radius:var(--r-ctl);background:#FFF6DA;color:#6B4A00;font-size:13px}
-.src{padding-top:14px;font-size:13px}
-
-@media (max-width:1180px){
-  .hero{grid-template-columns:1fr 1fr}.hero-intro{grid-column:1/-1}
-  .rules ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:680px){
-  html{scroll-padding-top:150px}
-  .top-in{padding:8px 14px;gap:8px}
-  .tools{flex-basis:100%;margin-left:0}
-  .search{flex:1 1 auto}.search kbd{display:none}
-  .seg .long{display:none}.seg .short{display:inline}.seg button{padding:0 8px}
-  main,.foot{padding:0 14px}
-  .hero,.ways,.rules ul{grid-template-columns:minmax(0,1fr)}
-  .result{margin-left:0;flex-basis:100%}
-  .flow h2{min-width:0;flex-basis:100%}
-  .built thead{display:none}
-  .built tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
-  .built th,.built td{padding:0;border:0}
-  .built td:nth-child(n+3){grid-column:1/-1}
-  .d-head{padding:12px 14px 10px}.d-body{padding:4px 14px 24px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.rules,.built{margin:0;padding-left:20px;display:grid;gap:8px}
+.change{padding:12px 0;border-top:1px solid var(--line);font-size:14px;display:grid;gap:6px}
+.change h3{font-size:15px}
+.change ul{margin:0;padding-left:20px}
+.foot{padding:32px 24px 48px;color:var(--muted);font-size:13px}
+@media (max-width:560px){.top nav{display:none}.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 
 main();

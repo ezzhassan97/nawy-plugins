@@ -1,6 +1,6 @@
 ---
 name: help
-description: Explains in plain words what this plugin is for, what it can do and how it fits with the other two Nawy plugins, then shows what the Nawy product-flow plugin can do - a one-screen menu of every skill with an example phrase, or a focused topic - help product (what each skill does and what to say), help planning (quarter plan, roadmap, QBR, grooming), help analytics (data, Metabase, Mixpanel), help design (design system, prototypes, visual specs, videos). Use when someone says help, "what is this plugin", "what is this for", "what can you do", "what skills do I have", "how do I…", "where do I start", "help planning", "help analytics", "help design", or seems lost. Not for setting up (setup).
+description: The starting point for help with any Nawy plugin. Explains in plain words what the three Nawy plugins (product, design, dev) are for, then shows a one-screen menu of every product-flow skill with the exact command to type and an example phrase, where the other plugins' help lives, and the guide site; or a focused topic - help product, help planning (quarter plan, roadmap, QBR, grooming, sprint), help analytics (data, Metabase, Mixpanel), help design. Use when someone says help, "what is this", "what can you do", "what skills do I have", "what do I type", "how do I…", "where do I start", or seems lost. Not for setting up (setup).
 argument-hint: "[product | planning | analytics | design]"
 ---
 
@@ -33,35 +33,46 @@ Short and visual. Never more than one screen.
 
 ## Menu
 
-| Want to… | Say | Skill |
+Type the command, or just say the phrase. Show commands in full (`/nawy-product-flow:<skill>`), never bare names.
+
+| Want to… | Say | Command |
 |---|---|---|
-| Get set up | "set me up" | setup |
-| Write a story → Jira | "story from these screenshots" | story |
-| Think an idea through | "brainstorm X" | ideate |
-| Write a full spec | "PRD for X" | prd |
-| Explain a flow visually | "visual spec of the X flow" | visual-spec |
-| Design a screen | "design the X page" | design |
-| Design system, audit, component library, guardrails | "design audit" / "build our design system" | nawy-design-flow (`/nawy-design-flow:help`) |
-| Plan next quarter | "plan Q1" | quarter-plan |
-| Quarter review | "QBR for Q4" | qbr |
-| Roadmap page | "roadmap" | roadmap |
-| Clean the backlog | "groom the IMS backlog" | backlog-grooming |
-| Squad status | "standup" | standup |
-| Management review | "weekly review for Sunday" / "monthly review" | review / monthly-review |
-| Answer a data question | "how many X last month" | analytics |
-| Audit Mixpanel | "audit our Mixpanel" | mixpanel-audit |
-| Announce a release | "announce the November release" | release-announce |
-| Make a video | "demo video" / "launch video" | demo-video |
-| Find AI wins | "where could AI help us" | ai-opportunities |
-| Share a page | "publish this" | publish |
-| Improve a skill | "make this a rule for next time" | improve-flow |
+| Get set up (start here) | "I'm new, set me up" | `/nawy-product-flow:setup` |
+| Write a story → Jira | "story from these screenshots" | `/nawy-product-flow:story` |
+| File a bug you saw | "file a bug: the filter resets" | `/nawy-product-flow:bug-report` |
+| Think an idea through | "brainstorm X" | `/nawy-product-flow:ideate` |
+| Users' feedback or competitors | "what are users saying about X" / "how do competitors do X" | `/nawy-product-flow:research` |
+| Write a full spec | "PRD for X" | `/nawy-product-flow:prd` |
+| Explain a flow visually | "visual spec of the X flow" | `/nawy-product-flow:visual-spec` |
+| Design a screen | "design the X page" | `/nawy-product-flow:design` |
+| Meeting → decisions and tasks | "turn these notes into action items" | `/nawy-product-flow:meeting-notes` |
+| Clean the backlog | "groom the IMS backlog" | `/nawy-product-flow:backlog-grooming` |
+| Plan the next sprint | "plan next sprint" | `/nawy-product-flow:sprint-plan` |
+| Plan next quarter | "plan Q1" | `/nawy-product-flow:quarter-plan` |
+| Roadmap page | "roadmap" | `/nawy-product-flow:roadmap` |
+| Squad status | "standup" | `/nawy-product-flow:standup` |
+| Quick update for a stakeholder | "status update on X for Ahmed" | `/nawy-product-flow:status-update` |
+| Management review | "weekly review for Sunday" / "monthly review" | `/nawy-product-flow:weekly-review` / `monthly-review` |
+| Quarter review | "QBR for Q4" | `/nawy-product-flow:qbr` |
+| Answer a data question | "how many X last month" | `/nawy-product-flow:analytics` |
+| Audit Mixpanel | "audit our Mixpanel" | `/nawy-product-flow:mixpanel-audit` |
+| Announce a release | "announce the November release" | `/nawy-product-flow:release-announce` |
+| Make a video | "demo video" / "launch video" | `/nawy-product-flow:demo-video` |
+| Find AI wins | "where could AI help us" | `/nawy-product-flow:ai-opportunities` |
+| Share a page | "publish this" | `/nawy-product-flow:publish` |
+| Improve a skill | "make this a rule for everyone" | `/nawy-product-flow:improve-flow` |
+| Design system, components, guardrails | "build our design system" | `/nawy-design-flow:help` |
+| Build in the repos, PRs, UAT, bugs in code | "start IMS-1234" | `/nawy-dev-flow:help` |
+
+Every skill with examples and what you get: https://nawy-product-plugins.vercel.app
 
 Easy to mix up:
-- **Forward or back?** `quarter-plan` plans the coming quarter; `qbr` reviews the one that ended; `roadmap` shows today.
-- **Which report?** `standup` today (squad) · `review` every week or two (management) · `monthly-review` month vs
-  month · `qbr` quarter impact.
-- **Which document?** `ideate` choose · `prd` the whole feature · `story` one ticket · `visual-spec` a flow as a
-  picture · `design` the screens.
+- **Forward or back?** `quarter-plan` plans the coming quarter; `sprint-plan` the next sprint; `qbr` reviews the
+  quarter that ended; `roadmap` shows today.
+- **Which report?** `standup` today (squad) · `status-update` one topic for one person · `weekly-review` every week
+  or two (management) · `monthly-review` month vs month · `qbr` quarter impact.
+- **Which document?** `ideate` choose · `research` evidence · `prd` the whole feature · `story` one ticket ·
+  `bug-report` one bug · `visual-spec` a flow as a picture · `design` the screens.
 - **Which data?** `analytics` answers a question · `mixpanel-audit` checks the tracking.
 
 Nothing reaches Jira, Slack, GitHub or the site without your yes.

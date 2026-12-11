@@ -1,9 +1,29 @@
 ---
 name: help
-description: A short menu of everything the nawy-dev-flow plugin does, with example phrases, and pointers to the focused help topics (help-dev, help-pr, help-access, help-claude). Use when someone asks "help", "what can you do", "what are the commands", "how does this plugin work", "where do I start", or seems lost. Not for a specific error (access, db or diagnose handle those).
+description: Explains in plain words what this plugin is for, what it can do and how it fits with the other two Nawy plugins, then shows a short menu of everything the nawy-dev-flow plugin does, with example phrases, and pointers to the focused help topics (help-dev, help-pr, help-access, help-claude). Use when someone asks "help", "what is this plugin", "what is this for", "what can you do", "what are the commands", "how does this plugin work", "where do I start", or seems lost. Not for a specific error (access, db or diagnose handle those).
 ---
 
 # Help: the menu
+
+## First: what this plugin is (say it in these plain words)
+
+Lets a product person build in the real Nawy repos without being a developer: one command gives you your own running copy of the product for a story, Claude builds with you, and one command checks the work and opens the pull request for the tech lead. Claude never merges.
+
+What it can do:
+- Set up a blank Mac and the repos, and get access (GitHub, VPN, database)
+- Start a story in its own copy, build, review, open the PR
+- Test stories on staging (UAT), check releases on production
+- Find and fix bugs, map and health-check the code, audit AI costs
+
+The three Nawy plugins (all from the `nawy` marketplace, one shared settings file):
+
+| Plugin | For | Start with |
+|---|---|---|
+| `nawy-product-flow` | the product side: ideas, PRDs, stories to Jira, screen designs, reviews, roadmap, data, videos | `/nawy-product-flow:setup` |
+| `nawy-dev-flow` | building in the real repos: your own running copy, a story to a PR for the tech lead, UAT, bug fixes | `/nawy-dev-flow:setup` |
+| `nawy-design-flow` | one look without a designer: design system artifact, shared components, guardrails, page migration | `/nawy-design-flow:setup` |
+
+## The menu
 
 Show this table (keep it), then ask which topic they want. Plain words; they may be non-technical.
 

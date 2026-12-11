@@ -20,6 +20,26 @@ account, reviewer).
 
 **Never** read secrets into the chat (no `cat .env`, tokens, passwords; key names only: `sed -n 's/=.*//p' .env`).
 
+## 0. Say what this plugin is (one screen, before any check)
+
+Lets a product person build in the real Nawy repos without being a developer: one command gives you your own running copy of the product for a story, Claude builds with you, and one command checks the work and opens the pull request for the tech lead. Claude never merges.
+
+What it can do:
+- Set up a blank Mac and the repos, and get access (GitHub, VPN, database)
+- Start a story in its own copy, build, review, open the PR
+- Test stories on staging (UAT), check releases on production
+- Find and fix bugs, map and health-check the code, audit AI costs
+
+The three Nawy plugins (all from the `nawy` marketplace, one shared settings file):
+
+| Plugin | For | Start with |
+|---|---|---|
+| `nawy-product-flow` | the product side: ideas, PRDs, stories to Jira, screen designs, reviews, roadmap, data, videos | `/nawy-product-flow:setup` |
+| `nawy-dev-flow` | building in the real repos: your own running copy, a story to a PR for the tech lead, UAT, bug fixes | `/nawy-dev-flow:setup` |
+| `nawy-design-flow` | one look without a designer: design system artifact, shared components, guardrails, page migration | `/nawy-design-flow:setup` |
+
+Then say what setup will do (a few checks, one batch of questions, about 10 minutes) and start.
+
 ## 1. The machine
 
 `sh ../../scripts/machine-check.sh`, then for each `missing` say in one line what it is and ask before installing:

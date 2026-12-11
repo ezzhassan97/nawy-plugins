@@ -10,10 +10,13 @@ Shows a one-screen menu of everything the dev-flow plugin does, with a sentence 
 - You forgot which command does what
 - You feel lost in the middle of a task
 ## Say
+- "What is this plugin for?"
 - "Help"
 - "What can you do?"
 - "Where do I start?"
 ## What you get
+- What the plugin is for, in two plain sentences, and what it can do.
+- How it fits with the other two Nawy plugins (product, dev, design) and where to start each.
 - A table in the chat: I want to… / Say / Skill
 - Links to the four help topics
 - The safety promises that always hold

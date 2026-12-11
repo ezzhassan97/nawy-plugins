@@ -13,11 +13,14 @@ Shows everything the product-flow skills can do on one screen: what you want, wh
 - You want the planning loop explained.
 
 ## Say
+- "What is this plugin for?"
 - "Help"
 - "Help planning"
 - "What's the difference between quarter plan and QBR?"
 
 ## What you get
+- What the plugin is for, in two plain sentences, and what it can do.
+- How it fits with the other two Nawy plugins (product, dev, design) and where to start each.
 - A one-screen menu in the chat: want to, say, skill.
 - An "easy to mix up" list: forward or back, which report, which document, which data.
 - A focused topic page (product, planning, analytics, design) when you ask for one.

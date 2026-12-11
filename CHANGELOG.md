@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.1 — 2026-12-11
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- Every plugin's `help` and `setup` now start by saying in plain words what the plugin is for and what it can do,
+  and show the three Nawy plugins side by side (product, dev, design) with where to start each.
+
 ## 2.4.0 — 2026-12-11
 
 Update: `/plugin marketplace update nawy`, `/plugin install nawy-design-flow@nawy`, then `/reload-plugins`.

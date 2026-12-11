@@ -22,6 +22,15 @@ The person may be a PM, a full-stack PM or an engineer. Plain words, one screen 
 
 Show the IMS numbers from `../../references/ims-case.md` in two lines as the target.
 
+The three Nawy plugins (all from the `nawy` marketplace, one shared settings file):
+
+| Plugin | For | Start with |
+|---|---|---|
+| `nawy-product-flow` | the product side: ideas, PRDs, stories to Jira, screen designs, reviews, roadmap, data, videos | `/nawy-product-flow:setup` |
+| `nawy-dev-flow` | building in the real repos: your own running copy, a story to a PR for the tech lead, UAT, bug fixes | `/nawy-dev-flow:setup` |
+| `nawy-design-flow` | one look without a designer: design system artifact, shared components, guardrails, page migration | `/nawy-design-flow:setup` |
+
+
 ## 2. Ask (multiple choice, recommendation first, one message)
 
 1. **Product**: IMS / E-realty / Listing / other (name).

@@ -1,10 +1,28 @@
 ---
 name: help
-description: Shows what the Nawy product-flow plugin can do - a one-screen menu of every skill with an example phrase, or a focused topic - help product (what each skill does and what to say), help planning (quarter plan, roadmap, QBR, grooming), help analytics (data, Metabase, Mixpanel), help design (design system, prototypes, visual specs, videos). Use when someone says help, "what can you do", "what skills do I have", "how do I…", "where do I start", "help planning", "help analytics", "help design", or seems lost. Not for setting up (setup).
+description: Explains in plain words what this plugin is for, what it can do and how it fits with the other two Nawy plugins, then shows what the Nawy product-flow plugin can do - a one-screen menu of every skill with an example phrase, or a focused topic - help product (what each skill does and what to say), help planning (quarter plan, roadmap, QBR, grooming), help analytics (data, Metabase, Mixpanel), help design (design system, prototypes, visual specs, videos). Use when someone says help, "what is this plugin", "what is this for", "what can you do", "what skills do I have", "how do I…", "where do I start", "help planning", "help analytics", "help design", or seems lost. Not for setting up (setup).
 argument-hint: "[product | planning | analytics | design]"
 ---
 
 # Help
+
+## First: what this plugin is (say it in these plain words)
+
+Does the product manager's paperwork and thinking with you: from an idea to a PRD and Jira stories, screen designs, plans and roadmaps, weekly and monthly reviews, data answers, announcements and demo videos, all in Nawy's look.
+
+What it can do:
+- Ideas, PRDs and user stories filed to Jira
+- Screen designs and clickable prototypes
+- Quarter plans, roadmaps, QBRs, standups and reviews
+- Data questions, Mixpanel audits, release notes, demo videos, publishing to the product site
+
+The three Nawy plugins (all from the `nawy` marketplace, one shared settings file):
+
+| Plugin | For | Start with |
+|---|---|---|
+| `nawy-product-flow` | the product side: ideas, PRDs, stories to Jira, screen designs, reviews, roadmap, data, videos | `/nawy-product-flow:setup` |
+| `nawy-dev-flow` | building in the real repos: your own running copy, a story to a PR for the tech lead, UAT, bug fixes | `/nawy-dev-flow:setup` |
+| `nawy-design-flow` | one look without a designer: design system artifact, shared components, guardrails, page migration | `/nawy-design-flow:setup` |
 
 Short and visual. Never more than one screen.
 

@@ -1,4 +1,4 @@
-# nawy-design-flow 2.4.0: skills
+# nawy-design-flow 2.4.1: skills
 
 For anyone building a Nawy product without a designer: PMs, full-stack PMs, engineers. The target is what IMS
 reached in IMS-2561 (`plugins/nawy-design-flow/references/ims-case.md`). Every skill reads

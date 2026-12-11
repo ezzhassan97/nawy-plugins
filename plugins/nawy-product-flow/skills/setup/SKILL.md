@@ -10,6 +10,26 @@ Plain words; you run every check yourself. Keep a visible checklist (✓ done, �
 `productFlow` block). Config already there → show it as a table, ask what to change, change only that. Never ask
 again what `nawy-dev-flow:setup` already filled.
 
+## 0. Say what this plugin is (one screen, before any check)
+
+Does the product manager's paperwork and thinking with you: from an idea to a PRD and Jira stories, screen designs, plans and roadmaps, weekly and monthly reviews, data answers, announcements and demo videos, all in Nawy's look.
+
+What it can do:
+- Ideas, PRDs and user stories filed to Jira
+- Screen designs and clickable prototypes
+- Quarter plans, roadmaps, QBRs, standups and reviews
+- Data questions, Mixpanel audits, release notes, demo videos, publishing to the product site
+
+The three Nawy plugins (all from the `nawy` marketplace, one shared settings file):
+
+| Plugin | For | Start with |
+|---|---|---|
+| `nawy-product-flow` | the product side: ideas, PRDs, stories to Jira, screen designs, reviews, roadmap, data, videos | `/nawy-product-flow:setup` |
+| `nawy-dev-flow` | building in the real repos: your own running copy, a story to a PR for the tech lead, UAT, bug fixes | `/nawy-dev-flow:setup` |
+| `nawy-design-flow` | one look without a designer: design system artifact, shared components, guardrails, page migration | `/nawy-design-flow:setup` |
+
+Then say what setup will do (a few checks, one batch of questions, about 10 minutes) and start.
+
 ## 1. Tools (check first, install only on yes)
 
 Run `git --version`, `node --version`, `python3 --version`, `gh --version`, `vercel --version` and show one table.

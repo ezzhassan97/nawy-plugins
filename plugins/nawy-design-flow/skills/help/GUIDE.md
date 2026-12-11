@@ -11,10 +11,13 @@ Shows a one-screen menu of the design flow: what you want, what to say, and whic
 - You forgot which step comes next.
 
 ## Say
+- "What is this plugin for?"
 - "Help with the design flow"
 - "What can the design plugin do?"
 
 ## What you get
+- What the plugin is for, in two plain sentences, and what it can do.
+- How it fits with the other two Nawy plugins (product, dev, design) and where to start each.
 - A table: I want to… / Say / Skill.
 - The recommended order and where the IMS example lives.
 

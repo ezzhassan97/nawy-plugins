@@ -39,6 +39,15 @@ const PLUGIN_UI = {
       ['announce', ['release-announce', 'demo-video', 'publish']],
     ],
   },
+  'nawy-design-flow': {
+    // violet ink #6D28D9 is 7:1 on white; fills keep the lighter #7C3AED
+    label: 'Design flow', accent: '#7C3AED', ink: '#6D28D9', soft: '#F3EEFF',
+    categories: ['Get started', 'Understand', 'Design', 'Build', 'Guard', 'Help'],
+    flow: [
+      ['setup', ['setup']], ['scan', ['scan']], ['system', ['system']], ['library', ['library']],
+      ['guard', ['guard']], ['migrate', ['migrate']],
+    ],
+  },
 };
 const SECTIONS = { 'What it does': 'what', 'Use it when': 'when', 'Say': 'say', 'What you get': 'get', 'Example': 'example', 'Steps': 'steps', 'Good to know': 'notes' };
 
@@ -243,7 +252,7 @@ function page(D) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nawy Plugins</title>
-<meta name="description" content="Dev flow and Product flow for Claude Code: every skill, what to say, what you get.">
+<meta name="description" content="Dev, Product and Design flow for Claude Code: every skill, what to say, what you get.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
@@ -270,8 +279,8 @@ function page(D) {
 <main id="main">
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-intro">
-      <h2 id="hero-h">Dev flow and Product flow for Claude Code</h2>
-      <p>Two plugins that take a Nawy product person from an idea to a story, a design and a pull request. Pick a skill, say the line, get the result.</p>
+      <h2 id="hero-h">Dev, Product and Design flow for Claude Code</h2>
+      <p>Three plugins that take a Nawy product person from an idea to a story, a design system and a pull request. Pick a skill, say the line, get the result.</p>
       <ul class="counts">${D.plugins.map((p) => `<li style="--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}"><b>${p.count}</b> ${esc(p.label.toLowerCase())} skills</li>`).join('')}</ul>
     </div>
     <div class="panel">

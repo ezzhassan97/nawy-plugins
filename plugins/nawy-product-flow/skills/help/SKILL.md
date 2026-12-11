@@ -22,7 +22,8 @@ Short and visual. Never more than one screen.
 | Think an idea through | "brainstorm X" | ideate |
 | Write a full spec | "PRD for X" | prd |
 | Explain a flow visually | "visual spec of the X flow" | visual-spec |
-| Design a screen | "design the X page" / "design audit" | design |
+| Design a screen | "design the X page" | design |
+| Design system, audit, component library, guardrails | "design audit" / "build our design system" | nawy-design-flow (`/nawy-design-flow:help`) |
 | Plan next quarter | "plan Q1" | quarter-plan |
 | Quarter review | "QBR for Q4" | qbr |
 | Roadmap page | "roadmap" | roadmap |

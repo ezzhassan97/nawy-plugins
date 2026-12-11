@@ -1,13 +1,15 @@
 # nawy-plugins
 
-One repo and one Claude Code marketplace (named `nawy`) holding **two plugins**: `nawy-product-flow` (stories,
-specs, designs, reviews, analytics) and `nawy-dev-flow` (from a blank Mac to building in the real repos, always
-ending in a PR). Start in 3 steps:
+One repo and one Claude Code marketplace (named `nawy`) holding **three plugins**: `nawy-product-flow` (stories,
+specs, designs, reviews, analytics), `nawy-dev-flow` (from a blank Mac to building in the real repos, always
+ending in a PR) and `nawy-design-flow` (one design system per product without a designer: design artifact,
+component library, guardrails). Start in 3 steps:
 
 ```
 /plugin marketplace add ezzhassan97/nawy-plugins
 /plugin install nawy-product-flow@nawy
 /plugin install nawy-dev-flow@nawy
+/plugin install nawy-design-flow@nawy
 ```
 Then run `/reload-plugins` (or restart Claude Code) and say **"I'm new, set me up"**. Everything else below is detail.
 
@@ -19,6 +21,7 @@ Ezz Hassan, who owns this repo and the product workspace site.
 |---|---|---|
 | `nawy-product-flow` | the product side: stories, PRDs, designs, reviews, standups, QBRs, roadmap, analytics, demo videos | [docs/skills-product-flow.md](docs/skills-product-flow.md) |
 | `nawy-dev-flow` | building: setup, access, start → review → end (PR), UAT, bug scan and fix, architecture, health, AI audit, help | [docs/skills-dev-flow.md](docs/skills-dev-flow.md) |
+| `nawy-design-flow` | one look without a designer: onboard a product, scan → design system artifact → component library → guardrails → migrate pages | [docs/skills-design-flow.md](docs/skills-design-flow.md) |
 
 Reference site: [`site/index.html`](site/index.html), every skill with what to say, what you get and an example. Open
 it in a browser; it rebuilds itself from the skills on every merge to `main`.
@@ -57,6 +60,9 @@ Lost at any point: `/nawy-dev-flow:help` or `/nawy-product-flow:help`.
 | "release check for what went live today" | `release-check`: released stories checked on production, read-only → Done or a Production Bug |
 | "map the backend" / "AI audit" / "health check" | `architecture` / `ai-audit` / `health` |
 | "standup" / "weekly review for Sunday" / "monthly review" / "QBR" / "roadmap" | the product skills |
+| "set up design flow for E-realty" / "design audit" | `nawy-design-flow:setup` / `scan` |
+| "build our design system artifact" / "build the component library" | `system` / `library` |
+| "install the design guardrails" / "migrate the units page" | `guard` / `migrate` |
 | "publish this page" | `publish` → a PR to the product workspace site; its owner deploys |
 | "remember this for everyone" | `improve-flow` → a PR to this repo |
 
@@ -73,7 +79,7 @@ change), each teammate runs, inside Claude Code:
 ```
 
 If a plugin still shows the old version in `/plugin`, run in a terminal `claude plugin update nawy-dev-flow@nawy`
-(and `nawy-product-flow@nawy`), then `/reload-plugins` or a new session.
+(and `nawy-product-flow@nawy`, `nawy-design-flow@nawy`), then `/reload-plugins` or a new session.
 
 **Auto-update (optional, recommended)**: `/plugin` → Marketplaces → `nawy` → turn on auto-update. It is off by
 default for private marketplaces. Because the repo is private, background updates only work if git can fetch without

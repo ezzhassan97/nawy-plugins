@@ -1,7 +1,7 @@
 # ~/.claude/nawy/config.json: one person's settings
 
-Shared by both plugins (`nawy-dev-flow`, `nawy-product-flow`). It lives outside the plugins, so updates never
-overwrite it. Written by either `setup` skill; each fills only its own part and keeps the rest. The person can edit
+Shared by the three plugins (`nawy-dev-flow`, `nawy-product-flow`, `nawy-design-flow`). It lives outside the plugins, so updates never
+overwrite it. Written by any `setup` skill; each fills only its own part and keeps the rest. The person can edit
 it or rerun setup any time. No secrets in it, ever: no tokens, passwords, DB logins or `.env` values.
 
 ```json
@@ -55,3 +55,29 @@ Added in 2.1:
   `jira.defaults` (due days, release, epic): `nawy-dev-flow/references/workspace-layout.md` (copy in
   `nawy-product-flow/references/workspace-layout.md`).
 - The product side's per-product settings (Mixpanel, data, channels, …): `nawy-product-flow/references/product-config.md`.
+
+Added in 2.4 (`nawy-design-flow` setup), per product:
+
+```json
+"designFlow": {
+  "erealty": {
+    "platform": "web",
+    "productUrl": "https://staging.example.nawy.com",
+    "figmaLinks": ["https://www.figma.com/design/…"],
+    "state": "live-no-system",
+    "gallery": { "enabled": true, "access": "Tech Playground, admins" },
+    "prefix": "Er"
+  }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `platform` | `web`, `mobile` or `both` |
+| `productUrl` | staging or production address to look at real screens (optional) |
+| `figmaLinks` | existing Figma files, read-only sources for `scan` and `system` |
+| `state` | `live-with-system`, `live-no-system`, `not-launched` or `revamp`: picks the path |
+| `gallery` | whether to add the in-app design-system gallery page, and who may see it |
+| `prefix` | the component prefix agreed in `library` (`Ims`, `Er`) |
+
+The frontend repo and the design artifact link stay in `productFlow.<product>.frontendRepo` and `designArtifact`.

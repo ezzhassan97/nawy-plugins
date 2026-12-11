@@ -1,6 +1,6 @@
 {
   "name": "nawy-dev-flow",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Build in any Nawy product's real repos as a product person, from a blank Mac: onboarding and access, one folder layout, start a story in its own worktree copy running locally, follow each repo's conventions, review and verify, and end in a PR for the tech lead. Plus UAT, bug scan and bug fix, architecture maps, health and AI audits, help topics and a learn loop. Never merges, never pushes to protected branches, never migrates outside local.",
   "author": { "name": "Ezz Hassan" },
   "keywords": ["nawy", "product manager", "worktree", "jira", "pull request", "uat", "onboarding", "access", "ims", "e-realty"]

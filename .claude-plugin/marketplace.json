@@ -1,42 +1,61 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "nawy",
-  "owner": { "name": "Ezz Hassan" },
+  "owner": {
+    "name": "Ezz Hassan"
+  },
   "metadata": {
-    "description": "Nawy product squad plugins: build in the real repos as a PM (dev flow) and run the product side (stories, specs, designs, reviews).",
-    "version": "2.3.0"
+    "description": "Nawy product squad plugins: build in the real repos as a PM (dev flow), run the product side (stories, specs, designs, reviews) and keep one design system without a designer (design flow).",
+    "version": "2.4.0"
   },
   "plugins": [
     {
       "name": "nawy-dev-flow",
       "source": "./plugins/nawy-dev-flow",
       "description": "Blank Mac to a PR: onboarding and access for any Nawy product, story to its own running worktree copy, review and verification, PR for the tech lead. Plus UAT, bug scan and fix, architecture, health and AI audits, help. Never merges.",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "development"
     },
     {
       "name": "nawy-product-flow",
       "source": "./plugins/nawy-product-flow",
       "description": "User stories, ideation, PRDs, designs and prototypes, weekly reviews, standups, monthly reviews and QBRs, roadmaps, demo videos, and publishing to the product workspace site.",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "productivity"
     },
     {
+      "name": "nawy-design-flow",
+      "source": "./plugins/nawy-design-flow",
+      "description": "Design without a designer: onboard a product, scan its frontend and Figma, build ONE design artifact with a Design System page, build tokens and a shared component library in the repo (raw and entity components, login, shell, home, optional gallery), install guardrails (repo skill, lint check, Stop hook) so people and agents stay on one look, and migrate pages without changing behaviour. Never merges.",
+      "version": "2.4.0",
+      "category": "design"
+    },
+    {
       "name": "ponytail",
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" },
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
       "description": "Third party (Dietrich Gebert): the smallest change that works. Used by nawy-dev-flow while coding.",
       "category": "development"
     },
     {
       "name": "mattpocock-skills",
-      "source": { "source": "url", "url": "https://github.com/mattpocock/skills.git" },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
       "description": "Third party (Matt Pocock): grilling, to-spec, TDD, code review, diagnosing bugs. Used by nawy-dev-flow start, end, health and diagnose.",
       "category": "development"
     },
     {
       "name": "impeccable",
-      "source": { "source": "git-subdir", "url": "https://github.com/pbakaus/impeccable.git", "path": "plugin" },
-      "description": "Third party (Paul Bakaus): frontend design quality (polish, audit, critique). Used by nawy-product-flow design and any UI work.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin"
+      },
+      "description": "Third party (Paul Bakaus): frontend design quality (polish, audit, critique). Used by nawy-product-flow design, nawy-design-flow system and any UI work.",
       "category": "design"
     }
   ]

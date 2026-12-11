@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/design-system-stop-hook.mjs\"",
+            "timeout": 90,
+            "statusMessage": "Design-system check"
+          }
+        ]
+      }
+    ]
+  }
+}

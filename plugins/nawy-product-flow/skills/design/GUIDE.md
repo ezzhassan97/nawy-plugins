@@ -4,23 +4,21 @@ category: Design
 who: PM
 ---
 ## What it does
-Product design without a designer. It learns the product's own design language from the real frontend, keeps one design artifact per product with the Design System as its first page, and designs new screens, flows and clickable prototypes with every state side by side. An audit mode scores how consistently the product follows its design system.
+Product design without a designer. It learns the product's own design language from its repo skill and the design artifact's Design System page, then designs new screens, flows and clickable prototypes with every state side by side, as new pages of that artifact.
 
 ## Use it when
 - You need a screen, table, drawer or pop-up mocked up before writing the story.
 - You want a clickable prototype of a flow for review.
-- You want the product's design system written down as a page.
-- You want to know how consistent the UI is and what to fix first.
+- You want a new page or flow to look like the rest of the product.
 
 ## Say
 - "Design the developers page for IMS"
 - "Make a clickable prototype of the report-an-issue flow"
-- "Run a design audit on the IMS frontend"
+- "Prototype the bulk upload drawer"
 
 ## What you get
 - A scope message first: the flow's steps, the states and the format (prototype, boards or prototype repo).
 - A new page in the product's design artifact (or `product-workspace/outputs/designs/<name>/`).
-- In audit mode: `product-workspace/outputs/designs/audit-<date>.md` with a 0-100 score and a fix list.
 
 ## Example
 ```text
@@ -49,3 +47,4 @@ Next: `story` to write it up with this design linked.
 - Your corrections are saved as design rules for next time.
 - Not `visual-spec` (how a flow works as a diagram page); `story` links the design.
 - Production code changes are for developers (nawy-dev-flow), not this skill.
+- The design system page, a design audit, the component library and guardrails: `nawy-design-flow`.

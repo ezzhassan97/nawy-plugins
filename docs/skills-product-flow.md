@@ -1,4 +1,4 @@
-# nawy-product-flow 2.1.0: skills
+# nawy-product-flow 2.4.0: skills
 
 For Nawy PMs and product owners. Every skill reads `~/.claude/nawy/config.json` (run `setup` first) and writes to
 `<product>/product-workspace/outputs/<type>/`. Nothing reaches Jira, Slack, GitHub or the site without your yes.
@@ -22,7 +22,7 @@ input** = works, but a decision from the owner would make it right.
 | `analytics` | Learns the DB, answers data questions insight-first | 1. Builds the DB reference once 2. Pins the question 3. Writes read-only SQL (runs it if direct) 4. Checks 5. Answers with 1–3 charts | Metabase or a read-only connection; the backend repo helps | new-untested |
 | `mixpanel-audit` | Event and property audit → tracking plan sheet + fix list | 1. Gets inventory (connector or Lexicon export) 2. Runs 8 checks 3. Writes the tracking-plan spreadsheet 4. Prioritized fix list 5. Offers stories | Mixpanel connector or CSV exports; key flows | new-untested, needs owner input (no Mixpanel connector seen yet) |
 | `backlog-grooming` | Cleans a Jira board | 1. Scope 2. Pulls issues and epics 3. Findings tables with proposed actions 4. Clean epic structure 5. Applies approved rows only | Board or project, period | new-untested |
-| `design` | Design system artifact, new designs, design audit | 1. Learns the design language 2. System: builds the DS page 3. Design: scope → build → check 4. Audit: scores coherence 5. Saves learned rules | Frontend repo or screenshots | ready (design); new-untested (system, audit) |
+| `design` | New screens and prototypes in the product's design system (system and audit: `nawy-design-flow`) | 1. Learns the design language (repo skill, DS page) 2. Scope 3. Build from DS boards 4. Check 5. Saves learned rules | Frontend repo or screenshots | ready |
 | `visual-spec` | Animated, interactive one-page explainer | 1. Agrees the question and views 2. Fills the template 3. Embeds extra diagrams 4. Checks at 1440/390 5. Publishes on request | PRD, story, notes or repo | new-untested |
 | `release-announce` | One release, several drafts | 1. Asks release, channels, tone 2. Pulls the Jira version 3. Drafts Slack (tracker, live, heads-up), email, WhatsApp, in-app 4. Saves; you send | Release or feature; links | new-untested |
 | `demo-video` | Walkthrough or launch film | 1. Pick mode 2. Story / beat script 3. Material (real screens) 4. Stills to check 5. Render MP4 (launch: 2 variations) | Screenshots or recording | ready (walkthrough); new-untested (launch) |

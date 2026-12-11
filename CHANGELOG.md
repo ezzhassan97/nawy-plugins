@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.4.0 — 2026-12-11
+
+Update: `/plugin marketplace update nawy`, `/plugin install nawy-design-flow@nawy`, then `/reload-plugins`.
+
+- New plugin `nawy-design-flow`: design without a designer, packaged from IMS-2561 (IMS design system unification).
+  Skills `setup` (onboarding), `help`, `scan` (read-only baseline and 0–100 score), `system` (the ONE design
+  artifact, Design System page first), `library` (tokens, theme, shared raw and entity components, login, shell,
+  home, optional gallery), `guard` (repo skill, AGENTS.md section, design check, Stop hook), `migrate` (pages onto
+  the library, behaviour unchanged). React + MUI templates in `templates/react-mui/`; other stacks in
+  `references/stacks.md`; the rules learned on IMS in `references/lessons.md`.
+- `nawy-product-flow` `design` now designs screens only; its "system" and "audit" modes moved to
+  `nawy-design-flow` (`system`, `scan`).
+- Shared config: new `designFlow.<product>` keys (platform, product URL, Figma links, state, gallery, prefix).
+
 ## 2.3.0 — 2026-12-09
 
 - New `release-check` (dev flow): after a release, checks each released story on production in the browser,

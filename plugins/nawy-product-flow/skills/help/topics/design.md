@@ -3,8 +3,7 @@
 | Skill | What you get | Say |
 |---|---|---|
 | design | screens and clickable prototypes in your product's design system | "design the bulk upload drawer" |
-| design (system) | one design artifact for your product with a Design System page: tokens, components | "make our design system page" |
-| design (audit) | a score of how well the frontend follows the design system, and what to fix first | "design audit of IMS" |
+| design system (other plugin) | the design artifact, design audit, component library and guardrails: `nawy-design-flow` | "set up design flow for IMS" |
 | visual-spec | requirements and flows as one animated page | "visual spec of the sync flow" |
 | demo-video | walkthrough or launch film from real screens | "demo video of the new filters" |
 

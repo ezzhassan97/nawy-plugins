@@ -1,14 +1,16 @@
 #!/bin/sh
-# Validate the marketplace and both plugins, check the shared files are identical in both, check every file a skill
+# Validate the marketplace and the three plugins, check the shared files are identical in all, check every file a skill
 # points to exists, self-test the scripts. Run from anywhere.
 cd "$(dirname "$0")/.." || exit 1
 fail=0
-for p in . plugins/nawy-dev-flow plugins/nawy-product-flow; do
+for p in . plugins/nawy-dev-flow plugins/nawy-product-flow plugins/nawy-design-flow; do
   echo "== $p"; claude plugin validate "$p" || fail=1
 done
 for f in references/nawy-config.md scripts/guard.mjs hooks/hooks.json; do
-  cmp -s "plugins/nawy-dev-flow/$f" "plugins/nawy-product-flow/$f" \
-    || { echo "✗ $f differs between the two plugins: keep them identical"; fail=1; }
+  for q in nawy-product-flow nawy-design-flow; do
+    cmp -s "plugins/nawy-dev-flow/$f" "plugins/$q/$f" \
+      || { echo "✗ $f differs between nawy-dev-flow and $q: keep them identical"; fail=1; }
+  done
 done
 # Files a SKILL.md points to (../../references/x.md, ../db/SKILL.md, `references/x.md`) must exist.
 for s in plugins/*/skills/*/SKILL.md; do

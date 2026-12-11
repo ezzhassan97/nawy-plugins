@@ -24,7 +24,7 @@ Ezz Hassan, who owns this repo and the product workspace site.
 | `nawy-dev-flow` | building: setup, access, start → review → end (PR), UAT, bug scan and fix, architecture, health, AI audit, help | [docs/skills-dev-flow.md](docs/skills-dev-flow.md) |
 | `nawy-design-flow` | one look without a designer: onboard a product, scan → design system artifact → component library → guardrails → migrate pages | [docs/skills-design-flow.md](docs/skills-design-flow.md) |
 
-Guide: https://nawy-product-plugins.vercel.app (built from [`site/index.html`](site/index.html)), every skill with what to say,
+Guide: https://nawy-product-plugins.vercel.app (built from [`site/`](site/): an overview and one page per plugin), every skill with what to say,
 what you get and an example. It rebuilds itself from the skills on every merge to `main`.
 
 Recommended third-party plugins, listed in the same marketplace: `ponytail` (smallest change that works),

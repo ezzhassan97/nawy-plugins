@@ -74,7 +74,7 @@ A new or changed skill updates its row in `docs/skills-dev-flow.md` or `docs/ski
 
 ## The reference site
 
-`site/index.html` is one page listing every skill (what it does, what to say, what you get, an example, steps). It is
+`site/` is the guide: an overview page and one page per plugin listing every skill (what it does, what to say, what you get, an example, steps). It is
 built from the repo, never edited by hand: each skill's `SKILL.md` frontmatter plus a `GUIDE.md` beside it. **Every
 new skill needs a `GUIDE.md`**, in this format (headings exactly as written):
 
@@ -94,6 +94,6 @@ who: PM | Developer | Everyone
 ## Good to know     bullets; `skill-name` links to that skill
 ```
 
-Rebuild with `node scripts/build-site.mjs` and commit `site/index.html` with your change (`--strict` fails on a
+Rebuild with `node scripts/build-site.mjs` and commit `site/` with your change (`--strict` fails on a
 missing or incomplete guide). `scripts/validate.sh` fails if the page is out of date, and a GitHub Action rebuilds and
 commits it on every merge to `main`.

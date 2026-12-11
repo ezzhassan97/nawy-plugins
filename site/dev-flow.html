@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dev flow · Nawy Plugins</title>
+<meta name="description" content="Product, design and dev flows for Nawy's product squad in Claude Code: every skill, what to type, what you get.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#1E4164;--blue:#015C9A;--muted:#5B6573;--line:#E6E6E6;--line-2:#D3D8DE;--soft:#F5F7FA;
+--font:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--acc:var(--navy);--ink:var(--navy)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--navy);font:400 15px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.25;text-wrap:balance}
+p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px}
+q{quotes:"\201C" "\201D"}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:8px;top:-40px;z-index:50;padding:6px 10px;background:var(--navy);color:#fff;border-radius:8px}
+.skip:focus{top:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:600}
+.logo{height:18px;width:auto;display:block}
+.brand-sep{width:1px;height:18px;background:var(--line-2)}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--navy)}
+
+main section{padding:40px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+.hero{padding-top:56px}
+h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.01em}
+h2{font-size:24px;margin-bottom:16px}
+h2.big{font-size:30px}
+.lead{color:var(--muted);font-size:16px;margin-top:12px;max-width:62ch}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.stats a{color:inherit;text-decoration:none;border-bottom:2px solid var(--acc)}
+.stats b{color:var(--navy);font-size:20px;margin-right:4px}
+
+.steps{margin:0;padding-left:20px;display:grid;gap:14px}
+.steps>li::marker{font-weight:600}
+.cmds{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cmd,.say li{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.cmd{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px}
+.cmd code{background:none;padding:0;overflow-wrap:anywhere}
+.copy{flex:none;font:500 12px var(--font);color:var(--blue);background:#fff;border:1px solid var(--line-2);border-radius:6px;padding:3px 10px;cursor:pointer}
+.copy:hover{border-color:var(--blue)}
+.box{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.box h3{font-size:15px}
+
+.plugin{padding:32px 0 8px;border:0}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:3px solid var(--acc);padding-top:16px}
+.num{font:500 13px var(--mono);color:var(--muted)}
+.ph h2{margin:0;font-size:24px;color:var(--ink)}
+.ver{margin-left:auto;font-size:13px;color:var(--muted)}
+.pdesc{color:var(--muted);margin-top:8px}
+.start{margin-top:10px;font-size:14px}
+.flow{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.flow a{color:var(--ink);background:var(--soft);border-radius:999px;padding:2px 10px;text-decoration:none}
+.plugin h3{margin:28px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+.sk{border-bottom:1px solid var(--line)}
+.sk summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;position:relative}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary::after{content:"→";grid-column:2;grid-row:1/4;align-self:center;color:var(--muted);transition:transform .15s}
+.sk[open] summary::after{transform:rotate(90deg)}
+.sk summary:hover .sk-title{color:var(--blue)}
+.sk-cmd{font-size:13px;color:var(--muted)}
+.sk-cmd code{background:none;padding:0;color:var(--ink)}
+.hint{font-family:var(--mono);font-size:12px}
+.sk-title{font-weight:600;font-size:16px}
+.sk-one{color:var(--muted);font-size:14px}
+.sk-body{padding:4px 0 20px;display:grid;gap:8px;font-size:14px}
+.sk-body h4{font-size:13px;margin-top:8px;color:var(--ink)}
+.sk-body ul,.sk-body ol{margin:0;padding-left:20px}
+.sk-body pre{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font:12px/1.5 var(--mono)}
+.sk-body pre code{background:none;padding:0}
+.say{list-style:none;padding:0!important;display:grid;gap:6px}
+.say q{font-style:italic}
+.who{color:var(--muted);font-size:13px}
+
+.rules,.built{margin:0;padding-left:20px;display:grid;gap:8px}
+.change{padding:12px 0;border-top:1px solid var(--line);font-size:14px;display:grid;gap:6px}
+.change h3{font-size:15px}
+.change ul{margin:0;padding-left:20px}
+.foot{padding:32px 24px 48px;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:-4px}
+.tabs a{flex:none;padding:8px 12px 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--navy)}
+.tabs a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--acc,var(--navy))}
+.cards{display:grid;gap:12px}
+.card{display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;color:var(--navy);text-decoration:none}
+.card:hover{border-color:var(--acc);background:var(--soft)}
+.card h3{font-size:20px;color:var(--ink)}
+.card p{color:var(--muted);font-size:14px}
+.card .meta{font-size:13px;color:var(--muted)}
+.kicker{font-size:13px;color:var(--muted);margin-bottom:8px}
+.plugin-hero h1{color:var(--ink)}
+.narrow{max-width:520px;margin-top:20px}
+h2.cat{display:flex;align-items:baseline;gap:10px;margin:32px 0 4px;font-size:18px;color:var(--ink)}
+h2.cat:first-child{margin-top:8px}
+@media (max-width:560px){.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body style="--acc:#015C9A;--ink:#015C9A;--soft:#E8F0F7">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="index.html" aria-label="Nawy Plugins, overview"><svg class="logo" role="img" aria-label="Nawy" focusable="false" width="158" height="42" viewBox="0 0 158 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.6093 1.0247C39.9163 1.0247 40.1795 0.980936 40.4427 0.980936C42.5044 0.980936 44.6099 0.980936 46.6715 0.980936C47.2417 0.980936 47.5926 1.15599 47.8997 1.63739C51.6282 7.4142 55.3567 13.1472 59.0851 18.8803C59.2606 19.1429 59.4799 19.4054 59.6554 19.7118C59.7431 19.668 59.8308 19.668 59.8747 19.6243C59.8747 19.3179 59.8747 19.0116 59.8747 18.7052C59.8747 13.1035 59.8747 7.45796 59.8747 1.85621C59.8747 1.15599 60.094 0.937172 60.7959 0.980936C63.0768 1.0247 65.3578 0.980936 67.7264 0.980936C67.7264 11.4842 67.7264 21.9437 67.7264 32.4908C67.4633 32.4908 67.2001 32.5345 66.893 32.5345C64.8314 32.5345 62.7259 32.5345 60.6643 32.5345C60.094 32.5345 59.7431 32.3595 59.4361 31.8781C55.7076 26.1013 51.9352 20.3245 48.1629 14.5477C48.0313 14.3289 47.8558 14.11 47.6804 13.8912C47.5926 13.935 47.5488 13.935 47.461 13.9787C47.461 20.1494 47.461 26.3201 47.461 32.5783C44.7853 32.5783 42.1973 32.5783 39.5654 32.5783C39.6093 22.0313 39.6093 11.5717 39.6093 1.0247Z" fill="#1E4164"/>
+<path d="M133.743 9.51508C132.821 12.0534 131.944 14.5041 131.067 16.9549C129.268 21.9002 127.426 26.8893 125.628 31.8783C125.408 32.4472 125.189 32.6223 124.575 32.6223C122.776 32.5785 120.978 32.5785 119.136 32.6223C118.478 32.6223 118.215 32.4472 117.995 31.8346C116.723 28.1146 115.407 24.3947 114.091 20.6748C114.004 20.3685 113.872 20.1059 113.696 19.5807C113.477 20.1497 113.346 20.4998 113.258 20.8061C111.986 24.4823 110.67 28.1584 109.442 31.8346C109.266 32.4035 109.003 32.6661 108.389 32.6223C106.547 32.5785 104.66 32.5785 102.818 32.6223C102.379 32.6223 102.072 32.5348 101.897 32.0534C99.1335 24.6135 96.4577 17.305 93.782 9.95272C93.7381 9.82143 93.6943 9.69013 93.6504 9.47132C93.9574 9.42755 94.1768 9.42755 94.44 9.42755C96.4139 9.42755 98.4316 9.47132 100.406 9.42755C101.02 9.42755 101.283 9.64637 101.458 10.2153C102.686 14.1978 103.915 18.1803 105.187 22.119C105.318 22.4691 105.406 22.8192 105.582 23.3444C105.713 23.0381 105.801 22.863 105.845 22.6879C107.205 18.4866 108.564 14.3291 109.88 10.1278C110.056 9.55884 110.319 9.38379 110.889 9.38379C112.688 9.42755 114.486 9.42755 116.328 9.38379C116.942 9.38379 117.206 9.60261 117.381 10.1715C118.653 14.2853 120.013 18.3553 121.329 22.4254C121.417 22.6442 121.504 22.9068 121.68 23.3444C122.338 21.2 122.952 19.3181 123.566 17.3925C124.356 14.9418 125.101 12.491 125.891 10.0402C126.022 9.64637 126.11 9.38379 126.637 9.38379C128.83 9.42755 131.067 9.38379 133.26 9.38379C133.436 9.42755 133.523 9.47132 133.743 9.51508Z" fill="#1E4164"/>
+<path d="M94.2205 32.4907C91.6325 32.4907 89.1322 32.4907 86.5442 32.4907C86.5442 31.8343 86.5442 31.1778 86.5442 30.5651C86.4126 30.5214 86.3249 30.5214 86.3249 30.5214C82.421 34.4163 74.9201 33.4973 71.2794 28.6395C67.8141 24.0443 68.165 16.3419 72.1128 12.2281C75.5342 8.68329 81.2805 7.85178 85.1406 10.3901C85.5792 10.6964 85.974 11.0465 86.5003 11.4404C86.5003 10.7402 86.5003 10.0837 86.5003 9.38351C89.1322 9.38351 91.6764 9.38351 94.2644 9.38351C94.2205 17.1734 94.2205 24.7883 94.2205 32.4907ZM76.4992 20.9371C76.4992 23.9568 78.6486 26.145 81.5875 26.145C84.5703 26.145 86.6758 24.0006 86.6758 20.9371C86.6758 17.8737 84.5703 15.7292 81.5875 15.7292C78.6486 15.773 76.4992 17.9612 76.4992 20.9371Z" fill="#1E4164"/>
+<path d="M144.753 23.5193C145.718 21.0685 146.551 18.8365 147.428 16.6046C148.262 14.4164 149.095 12.1845 150.016 9.99628C150.104 9.7337 150.499 9.47112 150.718 9.42735C152.999 9.38359 155.28 9.38359 157.605 9.42735C157.693 9.42735 157.824 9.47112 158 9.51488C157.912 9.82123 157.824 10.0838 157.693 10.3464C153.526 20.2807 149.315 30.2589 145.147 40.1932C144.884 40.8059 144.577 41.0247 143.919 41.0247C141.726 40.981 139.577 41.0247 137.252 41.0247C137.559 40.2807 137.822 39.6681 138.085 39.0116C138.963 36.9985 139.884 35.0291 140.673 33.016C140.849 32.6221 140.849 32.0532 140.673 31.6593C137.691 24.5258 134.708 17.3923 131.681 10.2589C131.593 10.04 131.506 9.82123 131.374 9.47112C131.725 9.42735 131.988 9.42735 132.251 9.42735C134.269 9.42735 136.287 9.47112 138.305 9.42735C139.006 9.42735 139.314 9.64617 139.533 10.2589C141.068 14.3289 142.691 18.4427 144.27 22.5127C144.446 22.7315 144.533 22.9941 144.753 23.5193Z" fill="#1E4164"/>
+<path d="M19.3004 13.2785V1.33105H0C0 1.41858 0 1.50611 0 1.59364C0 6.01377 1.53526 10.0838 4.03554 13.2785H12.3698H19.3004Z" fill="#7DCBC1"/>
+<path d="M19.3877 13.2783V28.2455C22.6775 30.9151 26.8447 32.5343 31.4066 32.5343C31.4943 32.5343 31.582 32.5343 31.6698 32.5343V13.2783H19.3877Z" fill="#FF5E00"/>
+<path d="M13.4227 19.7116C9.65036 18.5737 6.40438 16.298 4.0357 13.2783H0.0878906C0.0878906 13.3658 0.0878906 13.4534 0.0878906 13.5409C0.0878906 24.0442 8.59761 32.5343 19.1251 32.5343C19.2128 32.5343 19.3006 32.5343 19.3883 32.5343V28.2893C16.6687 26.0573 14.5632 23.1251 13.4227 19.7116Z" fill="#015C9A"/>
+<path d="M13.4222 19.7116C12.7642 17.786 12.3694 15.6853 12.3694 13.5409C12.3694 13.4534 12.3694 13.3658 12.3694 13.2783H4.03516C6.40384 16.298 9.64981 18.5737 13.4222 19.7116Z" fill="#00BDCF"/>
+<path d="M26.4498 10.2151C28.9063 10.2151 30.8802 8.24572 30.8802 5.79495V1.33105H26.4498C23.9934 1.33105 22.0195 3.30042 22.0195 5.75119C22.0195 8.20195 23.9934 10.2151 26.4498 10.2151Z" fill="#7DCBC1"/>
+<path d="M19.3007 13.2783H12.3701C12.3701 13.3658 12.3701 13.4534 12.3701 13.5409C12.3701 15.6853 12.721 17.786 13.4229 19.7116C14.6072 23.0814 16.6688 26.0573 19.3884 28.2455V13.2783H19.3007Z" fill="#FF3A00"/>
+</svg><span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
+  <span class="chip">v2.5.0</span>
+</div>
+<nav class="tabs wrap" aria-label="Pages"><a href="index.html">Overview</a><a href="product-flow.html" style="--acc:#2F8F84">Product flow</a><a href="design-flow.html" style="--acc:#7C3AED">Design flow</a><a href="dev-flow.html" aria-current="page" style="--acc:#015C9A">Dev flow</a></nav>
+</header>
+<main class="wrap" id="main">
+
+  <section class="hero plugin-hero">
+    <p class="kicker">v2.5.0 · 23 skills</p>
+    <h1>Dev flow</h1>
+    <p class="lead">Blank Mac to a PR: onboarding and access for any Nawy product, story to its own running worktree copy, review and verification, PR for the tech lead. Plus UAT, bug scan and fix, architecture, health and AI audits, help. Never merges.</p>
+    <ol class="cmds narrow"><li class="cmd"><code>/plugin install nawy-dev-flow@nawy</code><button type="button" class="copy" data-copy="/plugin install nawy-dev-flow@nawy" aria-label="Copy /plugin install nawy-dev-flow@nawy">Copy</button></li></ol>
+    <p class="start">Start with <code>/nawy-dev-flow:setup</code> · lost? <code>/nawy-dev-flow:help</code></p>
+    <p class="flow" aria-label="The usual order"><a href="#nawy-dev-flow/setup">setup</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/access">access</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/start">start</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/conventions">build</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/review">review</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/end">end (PR)</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/uat-start">uat</a><span aria-hidden="true">→</span><a href="#nawy-dev-flow/release-check">release check</a></p>
+  </section>
+  <section class="plugin" aria-label="Skills">
+    
+    <h2 class="cat"><span class="num">01</span>Get started</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/setup">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:setup</code></span>
+          <span class="sk-title">Set up to build</span><span class="sk-one">Takes a Mac from zero to building in Nawy&#39;s real code.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Takes a Mac from zero to building in Nawy&#39;s real code. It checks and installs the tools (with your OK), asks a few multiple-choice questions about your product, clones the repos, walks you through access and proves it all works with a test run.</p><h4>Use it when</h4><ul><li>It is your first day building with Claude in a Nawy product</li><li>Another dev-flow command says it can&#39;t find your setup</li><li>You want to change a setting: a repo, a PR branch, the reviewer, the database</li><li>You moved to a new laptop</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Set me up to build in IMS</q><button type="button" class="copy" data-copy="Set me up to build in IMS" aria-label="Copy Set me up to build in IMS">Copy</button></li><li><q>Change the reviewer for the backend to none</q><button type="button" class="copy" data-copy="Change the reviewer for the backend to none" aria-label="Copy Change the reviewer for the backend to none">Copy</button></li><li><q>I&#39;m new and want to code in E-realty</q><button type="button" class="copy" data-copy="I&#39;m new and want to code in E-realty" aria-label="Copy I&#39;m new and want to code in E-realty">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>The tools installed and GitHub signed in (on your Mac)</li><li>The repos cloned into <code>~/nawy/&lt;product&gt;/repos/</code> with the folder layout around them</li><li>Your settings saved in <code>~/.claude/nawy/config.json</code> and <code>repos/dev-flow.json</code></li><li>A passing test run and a 5-minute tour; optional shortcuts like <code>/jd-start</code></li></ul><h4>Example</h4><pre class="term"><code>You: set me up to build in IMS
+
+Claude: Machine check
+  ✓ git  ✓ Node 20  – gh (talks to GitHub)  – jq   → install gh and jq with Homebrew? (yes/no)
+...
+Repos for IMS — please confirm
+| Repo     | New branches from | PRs go into | Reviewer   |
+| frontend | main              | staging     | lead-login |
+| backend  | main              | staging     | lead-login |
+Database for local work: (1) local copy, recommended  (2) staging tunnel  (3) decide later
+...
+Test run: database ✓  backend ✓ (health 200)  frontend ✓  data ✓
+Next: try &quot;/nawy-dev-flow:start filters IMS-2561&quot;</code></pre>
+          <h4>Steps</h4><ol><li>Checks the machine and installs what is missing, each only after your yes.</li><li>Signs you in to GitHub (you type passwords in the browser, never in the chat).</li><li>Asks one batch of questions: product, Jira board, repos, branches, reviewer, database, shortcuts.</li><li>Creates the folders, clones the repos, and walks you through access (<a class="skref" href="dev-flow.html#nawy-dev-flow/access"><code>access</code></a>, <a class="skref" href="dev-flow.html#nawy-dev-flow/db"><code>db</code></a>).</li><li>Writes your config and runs a test copy end to end, then removes it.</li><li>Gives a short tour of where things are and how the loop works.</li></ol>
+          <h4>Good to know</h4><ul><li>Already set up? It shows your settings and changes only what you ask.</li><li>Secrets (passwords, <code>.env</code> values) never appear in the chat; you paste them into the file it names.</li><li>No built-in profile for your product? It discovers the repos and can offer <a class="skref" href="dev-flow.html#nawy-dev-flow/improve-flow"><code>improve-flow</code></a> to share the profile.</li><li>Related: <a class="skref" href="dev-flow.html#nawy-dev-flow/access"><code>access</code></a>, <a class="skref" href="dev-flow.html#nawy-dev-flow/db"><code>db</code></a>, <a class="skref" href="dev-flow.html#nawy-dev-flow/workspace"><code>workspace</code></a>, <a class="skref" href="dev-flow.html#nawy-dev-flow/help"><code>help</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/workspace">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:workspace</code> <span class="hint">[setup|tidy|where &lt;type&gt;] [product]</span></span>
+          <span class="sk-title">Organize your folders</span><span class="sk-one">Decides where everything lives on your Mac: one folder per product, with repos/ for the code and product-workspace/outputs/ for every file the…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Decides where everything lives on your Mac: one folder per product, with <code>repos/</code> for the code and <code>product-workspace/outputs/</code> for every file the plugins make, sorted by type. It tells any skill where to save, and tidies duplicates like <code>-v2</code> or <code>final</code> copies after you say yes.</p><h4>Use it when</h4><ul><li>You can&#39;t find a bug report or story Claude made last week</li><li>Your outputs folder is full of <code>-v2</code>, <code>final</code> and <code>copy</code> files</li><li>You are setting up for the first time (setup calls it for you)</li><li>You moved from an old folder layout like <code>~/dev/ims</code></li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Tidy my workspace</q><button type="button" class="copy" data-copy="Tidy my workspace" aria-label="Copy Tidy my workspace">Copy</button></li><li><q>Where do my bug reports go?</q><button type="button" class="copy" data-copy="Where do my bug reports go?" aria-label="Copy Where do my bug reports go?">Copy</button></li><li><q>Set up my folders for IMS and Listing</q><button type="button" class="copy" data-copy="Set up my folders for IMS and Listing" aria-label="Copy Set up my folders for IMS and Listing">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>The folder tree <code>~/nawy/&lt;product&gt;/repos</code> and <code>~/nawy/&lt;product&gt;/product-workspace/outputs/&lt;type&gt;/</code></li><li>A short <code>AGENTS.md</code> in each main folder explaining what goes there</li><li>For tidy: a numbered table of merge / move / delete proposals, done only on your yes</li></ul><h4>Example</h4><pre class="term"><code>You: tidy my IMS workspace
+
+Claude: Found 3 things to tidy in ~/nawy/ims/product-workspace
+| # | Files                                                | Action | Result                                  |
+| 1 | stories/IMS-2561-filters.md + IMS-2561-filters-v2.md | merge  | stories/2026-12-02-IMS-2561-filters.md  |
+| 2 | repos/bug-notes.md (a report, not code)              | move   | outputs/bugs/2026-12-01-bug-notes.md    |
+| 3 | health/old copy.md (same content as 2026-11-20 one)  | delete | moved to the Trash                      |
+Do all, some (e.g. &quot;1 and 2&quot;), or none?</code></pre>
+          <h4>Steps</h4><ol><li>Reads the layout and your config (root folder, products).</li><li>Setup: creates any missing folders and <code>AGENTS.md</code> files, never touching what exists.</li><li>Where: answers with the exact folder and file name pattern for a type of output.</li><li>Tidy: scans for versions of one thing, misplaced files and empty folders.</li><li>Shows a numbered table of proposals and waits for your yes.</li><li>Does only the ones you picked and reports before → after.</li></ol>
+          <h4>Good to know</h4><ul><li>Deleting means moving to the Trash, never a permanent delete, and only exact duplicates.</li><li>It never touches code, <code>.env</code> files, <code>.worktrees/</code> copies or git history.</li><li>Old clones stay where they are (moving them breaks the copies); only outputs move.</li><li>Related: <a class="skref" href="dev-flow.html#nawy-dev-flow/setup"><code>setup</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">02</span>Build</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/end">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:end</code> <span class="hint">&lt;folder&gt;</span></span>
+          <span class="sk-title">Ship as a PR</span><span class="sk-one">Finishes the work in a copy and sends it for review.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Finishes the work in a copy and sends it for review. It runs the repo&#39;s checks and a full review, completes the Jira story, then, after your yes, pushes the branch and opens one small pull request (PR, a request for the owners to take your change) per repo, moves the story to Code Review and messages the reviewer.</p><h4>Use it when</h4><ul><li>The story works in your copy and you want it reviewed</li><li>You were told &quot;open the PR&quot; or &quot;send it for review&quot;</li><li>You fixed review comments and want the PR description refreshed</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>/nawy-dev-flow:end filters</q><button type="button" class="copy" data-copy="/nawy-dev-flow:end filters" aria-label="Copy /nawy-dev-flow:end filters">Copy</button></li><li><q>Ship it</q><button type="button" class="copy" data-copy="Ship it" aria-label="Copy Ship it">Copy</button></li><li><q>Open the PRs for my filters work</q><button type="button" class="copy" data-copy="Open the PRs for my filters work" aria-label="Copy Open the PRs for my filters work">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A summary to approve before anything leaves your laptop</li><li>One PR per repo on GitHub, into that repo&#39;s own PR branch, with test steps for the tester</li><li>The Jira story completed and moved to Code Review; a Slack DM to the reviewer</li><li>The copies removed (the branch stays, so you can resume)</li></ul><h4>Example</h4><pre class="term"><code>You: /nawy-dev-flow:end filters
+
+Claude: Review: ready ✓ (checks ✓ · app ✓ · acceptance 4/4 ✓)
+Before anything leaves your computer:
+| Repo     | Branch                 | PR into | Reviewer   |
+| backend  | IMS-2561-Unit-Filters  | staging | lead-login |
+| frontend | IMS-2561-Unit-Filters  | staging | lead-login |
+Story IMS-2561 → Code Review · Slack DM to the reviewer
+Go ahead? (yes / change something)
+
+You: yes
+Claude: PRs: nawy-inventory-backend#812, nawy-inventory-frontend#1430 (linked to each other)
+Story → Code Review ✓ · reviewer messaged ✓ · copies removed, branch kept</code></pre>
+          <h4>Steps</h4><ol><li>Lists what changed in each copy against its base branch.</li><li>Commits leftovers, runs the repo checks and the <a class="skref" href="dev-flow.html#nawy-dev-flow/review"><code>review</code></a> skill; fixes what is real.</li><li>Completes the Jira story from what was really built; takes screenshots of changed screens.</li><li>Shows one summary and waits for your yes.</li><li>Pushes, opens the PRs, links them, moves the story, messages the reviewer.</li><li>Removes the copies and reports the links.</li></ol>
+          <h4>Good to know</h4><ul><li>Never merges, approves, force-pushes or pushes to staging, testing, main or prod.</li><li>Conflicts with the PR branch are listed for the reviewer, never resolved by merging it in.</li><li>Over ~400 changed lines in a repo → it offers to split into smaller PRs.</li><li>How the PR looks and where it goes → <a class="skref" href="dev-flow.html#nawy-dev-flow/help-pr"><code>help-pr</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/start">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:start</code> <span class="hint">&lt;folder&gt; &lt;story or title&gt;</span></span>
+          <span class="sk-title">Start a story</span><span class="sk-one">Gives a story its own private, running copy of the product&#39;s code to build in.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Gives a story its own private, running copy of the product&#39;s code to build in. It reads (or drafts) the Jira story, names a branch after it, copies every repo from the latest base branch, starts the apps and proves real data shows before saying &quot;ready&quot;. Your main folders are never switched, so several stories can run side by side.</p><h4>Use it when</h4><ul><li>You are about to build a story, like a new filter or a fix</li><li>You want to pick up yesterday&#39;s work on the same story</li><li>You have an idea with no ticket yet and want it drafted and started</li><li>You need a second story running next to the first</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>/nawy-dev-flow:start filters IMS-2561</q><button type="button" class="copy" data-copy="/nawy-dev-flow:start filters IMS-2561" aria-label="Copy /nawy-dev-flow:start filters IMS-2561">Copy</button></li><li><q>Resume my filters work</q><button type="button" class="copy" data-copy="Resume my filters work" aria-label="Copy Resume my filters work">Copy</button></li><li><q>Start a copy for bulk unit upload, there&#39;s no ticket yet</q><button type="button" class="copy" data-copy="Start a copy for bulk unit upload, there&#39;s no ticket yet" aria-label="Copy Start a copy for bulk unit upload, there&#39;s no ticket yet">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>The Jira story read or drafted (created only on your yes) and moved to its start status</li><li>A branch like <code>IMS-2561-Unit-Filters</code> and copies in <code>repos/.worktrees/filters-frontend</code>, <code>-backend</code></li><li>The apps running on free ports, with preview buttons, and a report of which database they use</li><li>The repo&#39;s rules loaded (<a class="skref" href="dev-flow.html#nawy-dev-flow/conventions"><code>conventions</code></a>) before any code is written</li></ul><h4>Example</h4><pre class="term"><code>You: /nawy-dev-flow:start filters IMS-2561
+
+Claude: Story IMS-2561 &quot;Unit filters by delivery date&quot; → moved to Development Started
+Branch IMS-2561-Unit-Filters (new)
+| Repo     | From → PR into   | Reviewer   | Address               |
+| frontend | main → staging   | lead-login | http://localhost:9001 |
+| backend  | main → staging   | lead-login | http://localhost:3001 |
+Pruned: old copy &quot;units-export&quot; (its PRs are merged)
+Database: local MySQL on 3307
+Checks: database ✓ backend ✓ frontend ✓ data ✓ — ready. Tell me what to build.</code></pre>
+          <h4>Steps</h4><ol><li>Reads your setup and the story (or drafts one and waits for your yes).</li><li>Picks or reuses the branch named after the story.</li><li>Makes a copy of each repo from the latest base branch, on free ports.</li><li>Opens the tunnels or local database and runs the safety guards.</li><li>Starts the backend and frontend and checks a list page returns data.</li><li>Reports, loads the repo&#39;s rules, and you start building in plain words.</li></ol>
+          <h4>Good to know</h4><ul><li>It never says &quot;ready&quot; until database, backend, frontend and data all pass; otherwise it shows ✓/✗ and the next step.</li><li>Branches and PR targets come only from your setup, never guessed.</li><li>A database structure change needs the owner&#39;s yes first; it never deploys or touches staging data.</li><li>Done building → <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>. How it all works → <a class="skref" href="dev-flow.html#nawy-dev-flow/help-dev"><code>help-dev</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">03</span>Test and fix</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/bug-fix">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:bug-fix</code> <span class="hint">&lt;KEY-n …&gt; [folder]</span></span>
+          <span class="sk-title">Fix reported bugs</span><span class="sk-one">Fixes Jira bugs end to end.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Fixes Jira bugs end to end. It reads each bug, reproduces it, finds the root cause with <a class="skref" href="dev-flow.html#nawy-dev-flow/diagnose"><code>diagnose</code></a>, writes a failing test first where the repo has tests, makes the smallest fix in its own copy, verifies it, and opens the PR through <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>.</p><h4>Use it when</h4><ul><li>UAT or a bug scan filed bugs on your story</li><li>A bug ticket is assigned to you</li><li>A few small bugs sit in the same area</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Fix IMS-2590</q><button type="button" class="copy" data-copy="Fix IMS-2590" aria-label="Copy Fix IMS-2590">Copy</button></li><li><q>Fix the bugs from UAT on IMS-2561</q><button type="button" class="copy" data-copy="Fix the bugs from UAT on IMS-2561" aria-label="Copy Fix the bugs from UAT on IMS-2561">Copy</button></li><li><q>Fix these bugs: IMS-2590, IMS-2591</q><button type="button" class="copy" data-copy="Fix these bugs: IMS-2590, IMS-2591" aria-label="Copy Fix these bugs: IMS-2590, IMS-2591">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A diagnosis per bug to approve before any fix</li><li>The fix and a test on a branch, in a copy under <code>repos/.worktrees/</code></li><li>The bug ticket moved to code review with a comment (on your yes)</li><li>A PR through <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>, with the bug&#39;s steps as &quot;How to test&quot;</li></ul><h4>Example</h4><pre class="term"><code>You: fix IMS-2590
+
+Claude: IMS-2590 belongs to IMS-2561, whose branch is still open → fixing there (copy &quot;filters&quot;)
+Reproduced locally ✓. Cause: units.service.ts:142 uses &quot;from&quot; twice.
+Fix: use &quot;to&quot; (1 line) + a test that fails today. Go ahead? (yes/no)
+You: yes
+Claude: Test fails before ✓ passes after ✓ · walked the bug&#39;s steps: only units in range ✓
+Also checked: units export now correct too
+Next: move IMS-2590 to Code Review and run end for the PR? (yes/no)
+| Bug      | Cause                     | Test added | PR    | Status      |
+| IMS-2590 | wrong date in the query   | yes        | #815  | Code Review |</code></pre>
+          <h4>Steps</h4><ol><li>Reads each bug and its story; groups bugs in the same area (you confirm).</li><li>Starts a copy: the story&#39;s open branch, or a new branch named after the bug.</li><li>Reproduces and diagnoses each bug; stops if it can&#39;t reproduce.</li><li>On your yes: failing test, smallest fix, re-walks the bug&#39;s steps.</li><li>Moves the ticket and opens the PR through <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>, both on your yes.</li></ol>
+          <h4>Good to know</h4><ul><li>Never merges and never targets main or prod; a production hotfix waits for the tech lead.</li><li>Stops and asks if the fix grows past the bug or needs a database change.</li><li>No refactors on the side.</li><li>Only want the cause? Use <a class="skref" href="dev-flow.html#nawy-dev-flow/diagnose"><code>diagnose</code></a>. Looking for new bugs? <a class="skref" href="dev-flow.html#nawy-dev-flow/bug-scan"><code>bug-scan</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/bug-scan">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:bug-scan</code> <span class="hint">[KEY-n … | feature words] [local|staging]</span></span>
+          <span class="sk-title">Hunt for bugs</span><span class="sk-one">Tests a feature or a set of stories for bugs, on staging (what testers see) or in a local copy.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Tests a feature or a set of stories for bugs, on staging (what testers see) or in a local copy. It checks the screens, the API calls behind them and the data, writes a bug report, and files Jira bugs only for the findings you approve.</p><h4>Use it when</h4><ul><li>A feature is on staging and you want it shaken out before UAT</li><li>You suspect a story is broken somewhere</li><li>You want reported bugs re-tested</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Bug scan IMS-2561 on staging</q><button type="button" class="copy" data-copy="Bug scan IMS-2561 on staging" aria-label="Copy Bug scan IMS-2561 on staging">Copy</button></li><li><q>Find bugs in the units export</q><button type="button" class="copy" data-copy="Find bugs in the units export" aria-label="Copy Find bugs in the units export">Copy</button></li><li><q>Is IMS-2440 broken anywhere?</q><button type="button" class="copy" data-copy="Is IMS-2440 broken anywhere?" aria-label="Copy Is IMS-2440 broken anywhere?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A test plan to approve first, then a numbered findings list with severity</li><li>The report at <code>outputs/bugs/&lt;date&gt;-bug-scan-&lt;slug&gt;.md</code>, screenshots next to it</li><li>Jira bugs (only on your yes), each linked to its story and labelled <code>prod</code> or <code>non-prod</code></li></ul><h4>Example</h4><pre class="term"><code>You: bug scan IMS-2561 on staging
+
+Claude: Bug scan: IMS-2561 on staging @ 9c1e2b7 — 2026-12-09
+Passed: 1, 2, 4–9
+1. [High] Units list: delivery-date filter ignores the end date
+   Env: non-prod: staging · Story: IMS-2561 · Steps: Units → Filters → pick a range → Apply
+   Expected: only units in range · Actual: units after the end date show · Cause: units.service.ts:142
+2. [Low] Filters: Arabic project names overflow the chip
+Which are real, and their priority? I&#39;ll file only those.</code></pre>
+          <h4>Steps</h4><ol><li>Reads the stories (or finds the feature&#39;s screens in the code) and picks staging or local.</li><li>Shows a numbered test plan: each requirement, then edge cases.</li><li>Tests each check on screen, in the network calls and in the data.</li><li>Reports the findings and saves the report.</li><li>You pick the real ones; it shows each Jira draft and files it on yes.</li></ol>
+          <h4>Good to know</h4><ul><li>Never changes code. Test records on staging are named <code>BUGSCAN-TEST …</code>.</li><li>Production is only looked at in the browser, read-only, when you say the bug is there.</li><li>You sign in to staging yourself.</li><li>Next: <a class="skref" href="dev-flow.html#nawy-dev-flow/bug-fix"><code>bug-fix</code></a> to fix the filed bugs; the formal story test is <a class="skref" href="dev-flow.html#nawy-dev-flow/uat-start"><code>uat-start</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/diagnose">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:diagnose</code> <span class="hint">[KEY-n or description]</span></span>
+          <span class="sk-title">Find a bug&#39;s cause</span><span class="sk-one">Finds the real reason a bug happens before anyone fixes it.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Finds the real reason a bug happens before anyone fixes it. It reproduces the bug (on staging read-only, or in a local copy), follows it from the screen through the API and code to the data, and writes a short diagnosis with the exact line at fault and the smallest fix.</p><h4>Use it when</h4><ul><li>A screen shows wrong data and nobody knows why</li><li>You got a bug ticket and want to understand it first</li><li>You need to tell the tech lead how big a fix is</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Why does the units page show 0 available?</q><button type="button" class="copy" data-copy="Why does the units page show 0 available?" aria-label="Copy Why does the units page show 0 available?">Copy</button></li><li><q>Diagnose IMS-2590</q><button type="button" class="copy" data-copy="Diagnose IMS-2590" aria-label="Copy Diagnose IMS-2590">Copy</button></li><li><q>Investigate this error on the reservations page</q><button type="button" class="copy" data-copy="Investigate this error on the reservations page" aria-label="Copy Investigate this error on the reservations page">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A diagnosis in the chat: cause at file:line, why it shows up, since when, fix options</li><li>Other screens affected by the same cause</li><li>Saved to <code>outputs/bugs/&lt;date&gt;-&lt;slug&gt;.md</code> if you want it kept</li></ul><h4>Example</h4><pre class="term"><code>You: diagnose IMS-2590
+
+Claude: End date ignored in the delivery-date filter
+Cause: the query uses &quot;from&quot; twice instead of &quot;to&quot; — ims-backend/src/units/units.service.ts:142
+Why it shows up as: units delivered after the end date stay in the list
+Since: PR #812 (IMS-2561)
+Fix options:
+1. use the &quot;to&quot; value in the query (recommended) — 1 line + a test
+2. filter again on the frontend — hides it, leaves the API wrong
+Also affected: the units export uses the same query
+Test after the fix: Units → Filters → pick a range → only units in range
+What next: a bug story, you fix it (start), or send to the tech lead?</code></pre>
+          <h4>Steps</h4><ol><li>Pins down where, steps, expected and actual (asks once if something is missing).</li><li>Reproduces it on staging or in a local copy.</li><li>Traces the failing call to the line at fault and checks every caller.</li><li>Writes the diagnosis with the smallest fix first.</li><li>You choose: a bug story, fix it yourself, or hand to the tech lead.</li></ol>
+          <h4>Good to know</h4><ul><li>Read-only until you pick a fix: no code, data or ticket changes.</li><li>Can&#39;t reproduce → it says what it tried and asks for a record id or recording.</li><li>Production is looked at only in the browser, read-only.</li><li>To fix it end to end → <a class="skref" href="dev-flow.html#nawy-dev-flow/bug-fix"><code>bug-fix</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/release-check">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:release-check</code> <span class="hint">[KEY-n … | fix version | today]</span></span>
+          <span class="sk-title">Check the release</span><span class="sk-one">After a release, it opens each released story on the live production app and checks its acceptance criteria on screen, without changing any data.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>After a release, it opens each released story on the live production app and checks its acceptance criteria on screen, without changing any data. Stories that pass move to Done; a story that fails gets a Production Bug filed on it.</p><h4>Use it when</h4><ul><li>A release just went out and you want proof it works live</li><li>A story is in Released and should not go to Done unchecked</li><li>Someone asks &quot;is it working on production?&quot;</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Release check for what went live today</q><button type="button" class="copy" data-copy="Release check for what went live today" aria-label="Copy Release check for what went live today">Copy</button></li><li><q>Check IMS-2561 on production</q><button type="button" class="copy" data-copy="Check IMS-2561 on production" aria-label="Copy Check IMS-2561 on production">Copy</button></li><li><q>Verify release 4.12 on prod</q><button type="button" class="copy" data-copy="Verify release 4.12 on prod" aria-label="Copy Verify release 4.12 on prod">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A check plan to approve first, then a pass / fail table per story</li><li>The report at <code>outputs/bugs/&lt;date&gt;-release-check-&lt;slug&gt;.md</code>, screenshots next to it</li><li>On your yes: passed stories moved to Done with a comment; a Production Bug per failure, linked to its story</li></ul><h4>Example</h4><pre class="term"><code>You: release check for what went live today
+
+Claude: 3 stories are in Released since yesterday. Plan: 13 checks, 2 need a write (skipped unless you say yes).
+... after your yes ...
+Release check on production — 2026-12-09
+| Story    | Checks | Result                                   | Next                 |
+| IMS-2561 | 5/5    | Passed                                   | move to Done?        |
+| IMS-2570 | 3/4    | Failed: export ignores the date filter   | file Production Bug? |
+| IMS-2574 | 2/4    | Incomplete: 2 checks need a write        | you check them       |
+Move IMS-2561 to Done and file the bug on IMS-2570?</code></pre>
+          <h4>Steps</h4><ol><li>Finds the released stories (keys, a fix version, or the last 3 days) and confirms they are really on prod.</li><li>Shows the check plan: one row per acceptance criterion, marked read-only or needs a write.</li><li>You sign in to production; it walks each check in the browser and reads the calls and console.</li><li>Reports pass / fail / not checked per story and saves the report.</li><li>On your yes: moves passed stories to Done and files a Production Bug for each failure.</li></ol>
+          <h4>Good to know</h4><ul><li>Production is read-only: it never creates, edits, deletes or submits anything unless you approve that exact check.</li><li>A story with a failed or unchecked item is never moved to Done.</li><li>Customer names, phones and emails are masked in the report.</li><li>Testing before release is <a class="skref" href="dev-flow.html#nawy-dev-flow/uat-start"><code>uat-start</code></a> and <a class="skref" href="dev-flow.html#nawy-dev-flow/bug-scan"><code>bug-scan</code></a>; fixing the bug is <a class="skref" href="dev-flow.html#nawy-dev-flow/bug-fix"><code>bug-fix</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/uat-end">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:uat-end</code> <span class="hint">[name]</span></span>
+          <span class="sk-title">Close a UAT</span><span class="sk-one">Finishes a UAT session.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Finishes a UAT session. Each tested story with open bugs goes back for fixes, and each clean story passes, both only after you confirm. It comments the result on each story and removes the read-only staging copies.</p><h4>Use it when</h4><ul><li>You finished testing with <a class="skref" href="dev-flow.html#nawy-dev-flow/uat-start"><code>uat-start</code></a></li><li>A re-test is done and you want to pass or return the story</li><li>You want to clean up leftover UAT copies</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>UAT is done</q><button type="button" class="copy" data-copy="UAT is done" aria-label="Copy UAT is done">Copy</button></li><li><q>Pass IMS-2561</q><button type="button" class="copy" data-copy="Pass IMS-2561" aria-label="Copy Pass IMS-2561">Copy</button></li><li><q>Return IMS-2561 for fixes and clean up</q><button type="button" class="copy" data-copy="Return IMS-2561 for fixes and clean up" aria-label="Copy Return IMS-2561 for fixes and clean up">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>Each story moved to its passed or returned status in Jira (on your yes)</li><li>A short result comment on each story</li><li>The UAT copies removed and a report of new statuses and bug links</li></ul><h4>Example</h4><pre class="term"><code>You: UAT is done
+
+Claude: IMS-2561 has open bugs (IMS-2590) — move it back to Returned for Fix? (yes/no)
+You: yes
+Claude: Commented on IMS-2561:
+  UAT on staging (backend 9c1e2b7, frontend 1d0aa42): 10 of 11 checks passed.
+  Bugs: IMS-2590.
+UAT copies for &quot;2561&quot; removed.
+| Story    | New status         | Bugs     |
+| IMS-2561 | Returned for Fix   | IMS-2590 |</code></pre>
+          <h4>Steps</h4><ol><li>Finds the session (or lists the UAT copies and asks which).</li><li>Per story, checks for open bugs and asks to return or pass it.</li><li>Moves the story on your yes and comments the result.</li><li>Removes the UAT copies.</li><li>Reports each story&#39;s new status and its bug links.</li></ol>
+          <h4>Good to know</h4><ul><li>Never changes code, pushes or opens PRs.</li><li>If a file in a UAT copy changed, it refuses and shows you first.</li><li><code>UAT-TEST</code> records stay on staging so developers can reproduce.</li><li>Starts after <a class="skref" href="dev-flow.html#nawy-dev-flow/uat-start"><code>uat-start</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/uat-start">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:uat-start</code> <span class="hint">[KEY-n …]</span></span>
+          <span class="sk-title">Run UAT on staging</span><span class="sk-one">Runs user acceptance testing (UAT: checking a story does what was asked) on the deployed staging app.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Runs user acceptance testing (UAT: checking a story does what was asked) on the deployed staging app. It confirms the story is really deployed, tests every requirement in the browser, the API calls and the data, reports findings, and files the bugs you approve as Jira sub-tasks with screenshots.</p><h4>Use it when</h4><ul><li>Stories are waiting in the product-testing status</li><li>A story came back from fixes and needs a re-test</li><li>You want to test a specific story on staging</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>UAT IMS-2561</q><button type="button" class="copy" data-copy="UAT IMS-2561" aria-label="Copy UAT IMS-2561">Copy</button></li><li><q>Test the stories waiting for product testing</q><button type="button" class="copy" data-copy="Test the stories waiting for product testing" aria-label="Copy Test the stories waiting for product testing">Copy</button></li><li><q>Re-test IMS-2561 on staging</q><button type="button" class="copy" data-copy="Re-test IMS-2561 on staging" aria-label="Copy Re-test IMS-2561 on staging">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A test plan to approve first</li><li>Findings in the chat, numbered, with steps, expected, actual and the cause when visible</li><li>Jira <code>[Bug]</code> sub-tasks under the story, only for findings you approve</li><li>Kept as a file in <code>outputs/uat/</code> only if you ask</li></ul><h4>Example</h4><pre class="term"><code>You: UAT IMS-2561
+
+Claude: IMS-2561 is on staging (PR #812 merged, deployed at 9c1e2b7) ✓
+Test plan
+1. Filter by delivery date → only units in range (API /units?deliveryFrom=…)
+2. Clear filters → full list, page 1
+3. Arabic project name in a filter chip
+… (11 checks) — add or cut anything?
+
+You: go
+Claude: 1. [High] Units list: end date ignored
+   Req 2.1 · Steps: Units → Filters → range → Apply · Expected: in range · Actual: later units shown · Cause: units.service.ts:142
+Passed: 2–11. Which are real bugs, and their priority?</code></pre>
+          <h4>Steps</h4><ol><li>Checks staging answers and opens it; you sign in.</li><li>Picks the stories (given, or the ones waiting for UAT).</li><li>Makes read-only copies of the staging code and confirms each story is deployed.</li><li>Reads the story and what was built; shows a test plan.</li><li>Tests each check; test data is named <code>UAT-TEST …</code>.</li><li>Reports; files the approved bugs as sub-tasks.</li></ol>
+          <h4>Good to know</h4><ul><li>Never changes code, not one character; the copies are read-only.</li><li>Not merged or not deployed → the story is skipped, with the reason.</li><li>Nothing is filed before you say which findings are real.</li><li>Finish with <a class="skref" href="dev-flow.html#nawy-dev-flow/uat-end"><code>uat-end</code></a>. One known bug&#39;s cause → <a class="skref" href="dev-flow.html#nawy-dev-flow/diagnose"><code>diagnose</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">04</span>Review and quality</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/ai-audit">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:ai-audit</code> <span class="hint">[repo]</span></span>
+          <span class="sk-title">Audit our AI</span><span class="sk-one">Finds every place a repo uses AI (model calls, prompts, embeddings), estimates what each costs per month from prices checked live, and flags waste…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Finds every place a repo uses AI (model calls, prompts, embeddings), estimates what each costs per month from prices checked live, and flags waste and risk like no caching or an oversized model. It also suggests cheaper or newer models and up to 5 places where AI would clearly help.</p><h4>Use it when</h4><ul><li>You want to know where the product uses AI and what it costs</li><li>Someone asks &quot;are we on the right model?&quot;</li><li>You are looking for the next AI feature to build</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>AI audit of the IMS backend</q><button type="button" class="copy" data-copy="AI audit of the IMS backend" aria-label="Copy AI audit of the IMS backend">Copy</button></li><li><q>How much does our AI cost?</q><button type="button" class="copy" data-copy="How much does our AI cost?" aria-label="Copy How much does our AI cost?">Copy</button></li><li><q>Where could we add AI in Listing?</q><button type="button" class="copy" data-copy="Where could we add AI in Listing?" aria-label="Copy Where could we add AI in Listing?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A report at <code>outputs/ai-audit/&lt;date&gt;-&lt;repo&gt;.md</code></li><li>&quot;In one minute&quot; and a &quot;Do next&quot; table in the chat</li><li>Every cost with its assumptions, marked &quot;≈&quot; when estimated</li></ul><h4>Example</h4><pre class="term"><code>You: AI audit of the brochure extractor
+
+Claude: In one minute
+- Spend ≈ $410/month, almost all on brochure extraction
+- Biggest saving: cache the 6k-token system prompt (≈ $150/month)
+- Biggest risk: no limit on pages per brochure (one big PDF can cost $8)
+Do next
+| # | What                         | Why                  | Saving/value  | Effort | Type  |
+| 1 | turn on prompt caching       | same prompt each call| ≈ $150/month  | S      | fix   |
+| 2 | test a smaller model on 20 real brochures | simple extraction | ≈ $120/month | S | model |
+Prices read 2026-12-09 from OpenRouter. Report: outputs/ai-audit/2026-12-09-ims-ai.md</code></pre>
+          <h4>Steps</h4><ol><li>Searches the code for AI SDKs, model names, prompts and vector stores.</li><li>Builds one row per AI feature: what it does, model, input, trigger, volume.</li><li>Fetches live prices and estimates cost per call and per month.</li><li>Flags smells and suggests 1–2 alternative models each.</li><li>Lists up to 5 AI opportunities, then writes the report.</li></ol>
+          <h4>Good to know</h4><ul><li>Read-only: no code changes, no paid AI calls, no keys read (key names only).</li><li>Never uses remembered prices; if a price can&#39;t be checked, it says so.</li><li>Never switch models blindly: test on 20 real examples first.</li><li>A row becomes work through <a class="skref" href="dev-flow.html#nawy-dev-flow/start"><code>start</code></a>, on your yes.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/architecture">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:architecture</code> <span class="hint">[repo or module path]</span></span>
+          <span class="sk-title">Map the code</span><span class="sk-one">Explains how a repo or one module is built, in plain language: the parts, how a request flows from the screen to the database, and the riskiest spots.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Explains how a repo or one module is built, in plain language: the parts, how a request flows from the screen to the database, and the riskiest spots. If you want a refactor, it plans it as a ladder of small, safe PRs that each ship on their own, never a big rewrite.</p><h4>Use it when</h4><ul><li>You are about to build a big feature that touches shared code</li><li>The squad says &quot;this module is a mess&quot; and you want a plan</li><li>You want to understand how a screen gets its data</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Map the IMS backend</q><button type="button" class="copy" data-copy="Map the IMS backend" aria-label="Copy Map the IMS backend">Copy</button></li><li><q>How is the units module structured?</q><button type="button" class="copy" data-copy="How is the units module structured?" aria-label="Copy How is the units module structured?">Copy</button></li><li><q>Plan a refactor of the listing import</q><button type="button" class="copy" data-copy="Plan a refactor of the listing import" aria-label="Copy Plan a refactor of the listing import">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A short map in the chat: parts, one traced flow with file:line, the 3 riskiest spots</li><li>A refactor ladder table (PR, what changes, risk, proof it&#39;s safe, size)</li><li>Saved to <code>outputs/architecture/&lt;date&gt;-&lt;repo&gt;-&lt;module&gt;.md</code>; an optional diagram</li></ul><h4>Example</h4><pre class="term"><code>You: map how a unit gets saved in IMS
+
+Claude: Flow: Unit form (UnitForm.tsx:120) → PUT /units/:id → units.controller.ts:45
+        → units.service.ts:210 → units table (MySQL)
+Riskiest: units.service.ts (changed 38 times in 90 days, used by 14 files)
+Plan
+| # | PR                                   | Changes    | Risk | Proof            | Size |
+| 1 | add tests around unit save           | tests only | none | pass on main     | S    |
+| 2 | move price rules out of the service  | internal   | low  | same tests pass  | S    |
+Saved: outputs/architecture/2026-12-09-ims-backend-units.md. Pick a step to turn into a story?</code></pre>
+          <h4>Steps</h4><ol><li>Reads the repo&#39;s rules, folder tree, entry points and data layer.</li><li>Traces one real flow end to end with file and line at each hop.</li><li>Names the problems and what they cost the squad, with evidence.</li><li>Plans the top 1–3 problems as a ladder of small PRs.</li><li>Saves the map and plan; a step you pick becomes a story through <a class="skref" href="dev-flow.html#nawy-dev-flow/start"><code>start</code></a>.</li></ol>
+          <h4>Good to know</h4><ul><li>Read-only; it never starts a step, files tickets or opens PRs without your yes.</li><li>A database change is always its own step and needs the owner&#39;s yes.</li><li>The tech lead sees the whole ladder before step 1.</li><li>A quick health or dead-code report is <a class="skref" href="dev-flow.html#nawy-dev-flow/health"><code>health</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/conventions">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:conventions</code> <span class="hint">[repo or path]</span></span>
+          <span class="sk-title">Read the repo&#39;s rules</span><span class="sk-one">Before any code is written or reviewed, it reads the repo&#39;s own rules (its AGENTS.md, rule files, lint setup, the closest existing feature and the…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Before any code is written or reviewed, it reads the repo&#39;s own rules (its AGENTS.md, rule files, lint setup, the closest existing feature and the design system) and turns them into a short checklist. The change is built to that checklist and checked against it again before the PR.</p><h4>Use it when</h4><ul><li>You start building in a repo (start runs it for you)</li><li>You want to know &quot;how is code written here?&quot;</li><li>A reviewer said the PR &quot;doesn&#39;t look like our code&quot;</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>What are the rules of this repo?</q><button type="button" class="copy" data-copy="What are the rules of this repo?" aria-label="Copy What are the rules of this repo?">Copy</button></li><li><q>How is code written in the IMS backend?</q><button type="button" class="copy" data-copy="How is code written in the IMS backend?" aria-label="Copy How is code written in the IMS backend?">Copy</button></li><li><q>Load the conventions for ims-frontend</q><button type="button" class="copy" data-copy="Load the conventions for ims-frontend" aria-label="Copy Load the conventions for ims-frontend">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A checklist of at most ~12 lines in the chat, pointing to the rule files</li><li>The components and patterns new work must reuse</li><li>The checks to run before a PR (lint, type-check, test, build)</li></ul><h4>Example</h4><pre class="term"><code>You: what are the rules of the IMS backend?
+
+Claude: ims-backend conventions (read: AGENTS.md, CODE-STANDARDS.md, eslint, the units module)
+1. Structure: new endpoints in src/modules/&lt;feature&gt;/, controller + service + dto
+2. Data: DTOs validated with class-validator; errors via the shared exception filter
+3. UI: n/a
+4. Checks before the PR: npx tsc --noEmit · yarn lint · yarn test
+5. Repo rules for this change: R7 every list query has a limit; no update pipelines on DocumentDB
+6. Don&#39;ts: format only changed files; no new dependency without asking</code></pre>
+          <h4>Steps</h4><ol><li>Reads AGENTS.md / CLAUDE.md and the repo&#39;s rule files.</li><li>Reads the product profile&#39;s rules and your setup&#39;s rules.</li><li>Reads the lint, format and test setup.</li><li>Studies the closest existing feature and the design system.</li><li>Writes the short checklist and builds to it.</li></ol>
+          <h4>Good to know</h4><ul><li>Read-only: it changes nothing.</li><li>A rule that blocks the feature → it stops and asks instead of bending the rule.</li><li>No rule files at all → the closest feature and the lint config are the rules.</li><li>Used by <a class="skref" href="dev-flow.html#nawy-dev-flow/start"><code>start</code></a>, <a class="skref" href="dev-flow.html#nawy-dev-flow/review"><code>review</code></a> and <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/health">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:health</code> <span class="hint">[repo]</span></span>
+          <span class="sk-title">Code health check</span><span class="sk-one">A read-only check-up of a product&#39;s repos: where the structure is tangled, likely bugs in recently changed code, refactors worth doing and dead…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>A read-only check-up of a product&#39;s repos: where the structure is tangled, likely bugs in recently changed code, refactors worth doing and dead code (unused files and dependencies). It writes one plain-language report per repo with a short &quot;do next&quot; list.</p><h4>Use it when</h4><ul><li>You are planning a cleanup or tech-debt sprint</li><li>You want to know &quot;how healthy is the backend?&quot;</li><li>Bugs keep coming from the same area</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Health check of the IMS backend</q><button type="button" class="copy" data-copy="Health check of the IMS backend" aria-label="Copy Health check of the IMS backend">Copy</button></li><li><q>What dead code do we have?</q><button type="button" class="copy" data-copy="What dead code do we have?" aria-label="Copy What dead code do we have?">Copy</button></li><li><q>Give me a tech debt list for E-realty</q><button type="button" class="copy" data-copy="Give me a tech debt list for E-realty" aria-label="Copy Give me a tech debt list for E-realty">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>One report per repo at <code>outputs/health/&lt;date&gt;-&lt;repo&gt;.md</code></li><li>&quot;In one minute&quot; bullets and a &quot;Do next&quot; table (at most 8 rows) in the chat</li><li>Each finding with what it means for the product, then the file</li></ul><h4>Example</h4><pre class="term"><code>You: health check of the IMS backend
+
+Claude: ims-backend health — 2026-12-09 (read at main @ 4f2a9c1, nothing changed)
+In one minute
+- Units and reservations change most and break most
+- 2 likely bugs in recently changed code
+- 14 unused files, 3 unused dependencies (safe to delete after a check)
+Do next
+| # | What                                  | Why it matters             | Size | Type    |
+| 1 | add a limit to the reservations query | slow page on big projects  | S    | bug     |
+| 2 | delete 9 unused export files          | less to read and maintain  | S    | cleanup |
+Report: outputs/health/2026-12-09-ims-backend.md</code></pre>
+          <h4>Steps</h4><ol><li>Reads the repo at the latest base branch (your own branch is never switched).</li><li>Surveys the structure for tangled or shallow modules.</li><li>Reviews the most-changed files for real bugs; unproven ones are marked &quot;to check&quot;.</li><li>Lists dead code (after your OK to download the tool) and refactor candidates.</li><li>Writes the report and shows the &quot;do next&quot; table.</li></ol>
+          <h4>Good to know</h4><ul><li>Read-only: never edits, formats, commits or files anything.</li><li>A row becomes work only when you pick it (a story through <a class="skref" href="dev-flow.html#nawy-dev-flow/start"><code>start</code></a>).</li><li>Planning a refactor in detail is <a class="skref" href="dev-flow.html#nawy-dev-flow/architecture"><code>architecture</code></a>; testing a feature is <a class="skref" href="dev-flow.html#nawy-dev-flow/bug-scan"><code>bug-scan</code></a>.</li></ul>
+          <p class="who">For: PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/review">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:review</code> <span class="hint">[folder or path]</span></span>
+          <span class="sk-title">Review before the PR</span><span class="sk-one">Checks a change the way a careful reviewer would, before it ships: the repo&#39;s rules, a bug-focused code review, a check against the Jira story, a…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Checks a change the way a careful reviewer would, before it ships: the repo&#39;s rules, a bug-focused code review, a check against the Jira story, a simplification pass, a security pass when it matters, and a real run proving the feature works with data. It ends with a short verdict and what must be fixed.</p><h4>Use it when</h4><ul><li>You think the story is done and want a second pair of eyes</li><li>Before opening a PR (end runs it for you)</li><li>You fixed something and want to know it&#39;s ready</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Review my change</q><button type="button" class="copy" data-copy="Review my change" aria-label="Copy Review my change">Copy</button></li><li><q>Is my filters work ready?</q><button type="button" class="copy" data-copy="Is my filters work ready?" aria-label="Copy Is my filters work ready?">Copy</button></li><li><q>Check before I open the PR</q><button type="button" class="copy" data-copy="Check before I open the PR" aria-label="Copy Check before I open the PR">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A verdict in the chat: ready, or ready after the listed fixes</li><li>Must-fix items with file and line and why they matter to users</li><li>Proof: checks passed, app runs, acceptance criteria walked, screenshots</li><li>Saved to <code>outputs/code-reviews/</code> only if you ask</li></ul><h4>Example</h4><pre class="term"><code>You: review my filters work
+
+Claude: Review: filters (backend main…IMS-2561-Unit-Filters, 6 files)
+Ready: after fixes
+Must fix: 1. units.service.ts:88 the date filter has no limit — big lists will slow the page
+Should fix: 1. a duplicated date helper; the repo already has one in utils/date.ts
+Left as is: the old export button styling — outside this story
+Verified: checks ✓ · app ✓ · acceptance 3/4 (criterion 4 waits on fix 1) · screenshots: scratchpad
+Ran: conventions, /code-review, /simplify (no security pass: no login or user data touched)
+Fix the must-fix now? (yes/no)</code></pre>
+          <h4>Steps</h4><ol><li>Says in two lines what changed and against which story.</li><li>Checks the diff against the repo&#39;s conventions checklist.</li><li>Runs the reviews that are installed: correctness, spec, simpler, security when needed.</li><li>Runs the checks, starts the app and walks the acceptance criteria with data.</li><li>Gives the verdict; fixes must-fix items on your yes and verifies again.</li></ol>
+          <h4>Good to know</h4><ul><li>Never pushes or opens a PR; that is <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>.</li><li>Never says &quot;ready&quot; without the real run; if it can&#39;t run, the verdict says &quot;not verified&quot; and why.</li><li>A whole-repo check is <a class="skref" href="dev-flow.html#nawy-dev-flow/health"><code>health</code></a>, not this.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">05</span>Access and data</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/access">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:access</code> <span class="hint">[what: github | aws | vpn | ssh | db | env | expired]</span></span>
+          <span class="sk-title">Get access</span><span class="sk-one">Walks you through every access you need to run a Nawy repo on your laptop: GitHub, AWS, VPN, the SSH key, the database user and the .env files.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Walks you through every access you need to run a Nawy repo on your laptop: GitHub, AWS, VPN, the SSH key, the database user and the <code>.env</code> files. It first checks what you already have, then tells you exactly what to type and where, one step at a time.</p><h4>Use it when</h4><ul><li>You can&#39;t clone a repo (&quot;Repository not found&quot;, 403)</li><li>Your database password expired (it does every 7 days)</li><li>The VPN connects and then times out</li><li>Setup or start stopped on missing access</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Walk me through access</q><button type="button" class="copy" data-copy="Walk me through access" aria-label="Copy Walk me through access">Copy</button></li><li><q>My DB password expired</q><button type="button" class="copy" data-copy="My DB password expired" aria-label="Copy My DB password expired">Copy</button></li><li><q>Which bot command gets me VPN access?</q><button type="button" class="copy" data-copy="Which bot command gets me VPN access?" aria-label="Copy Which bot command gets me VPN access?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A checklist in the chat: done ✓ / to do – / can&#39;t tell ?</li><li>The exact SRE Bot command or Slack message for each missing item</li><li>After each step, a re-check that it now works</li></ul><h4>Example</h4><pre class="term"><code>You: walk me through access for IMS
+
+Claude: Your access today
+| # | Access               | Status |
+| 1 | GitHub login         | ✓      |
+| 2 | NawyRE repo access   | ✓      |
+| 4 | VPN client + profile | –      |
+| 6 | Database user        | – (expired: &quot;password has expired&quot;) |
+| 7 | .env files           | ✓      |
+Next, the database user: open SRE Bot in Slack and type /db-access
+→ pick the system, the non-prod environment, Editor, a reason.
+Paste the new password into the backend&#39;s .env (key DB_PASSWORD), then tell me &quot;done&quot;.</code></pre>
+          <h4>Steps</h4><ol><li>Runs read-only checks and shows the checklist.</li><li>Picks the next missing item and says in one line why you need it.</li><li>Tells you exactly what to type and where (usually the SRE Bot in Slack).</li><li>Waits while you do it, then checks again.</li><li>Repeats until everything needed is ✓, then runs the setup doctor.</li></ol>
+          <h4>Good to know</h4><ul><li>Claude never sends the bot commands or messages for you, and never sees passwords.</li><li>Not sure your product needs AWS or the VPN? Ask your tech lead; the rest is marked &quot;not needed&quot;.</li><li>The one-page summary is <a class="skref" href="dev-flow.html#nawy-dev-flow/help-access"><code>help-access</code></a>; database mechanics are in <a class="skref" href="dev-flow.html#nawy-dev-flow/db"><code>db</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/db">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:db</code></span>
+          <span class="sk-title">Connect to data</span><span class="sk-one">The app you run on your laptop needs data to show.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>The app you run on your laptop needs data to show. This connects it either to a local copy of the database on your Mac (safe to play with) or to staging&#39;s shared database through a secure tunnel (look, don&#39;t change). It also fixes &quot;no data&quot; errors and runs database structure changes, but only on your local copy.</p><h4>Use it when</h4><ul><li>Your local app shows no data or &quot;connection refused&quot;</li><li>You want a safe local copy to experiment on</li><li>You want to switch your copy between local and staging data</li><li>A story needs a database structure change (a migration)</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Why is there no data in my copy?</q><button type="button" class="copy" data-copy="Why is there no data in my copy?" aria-label="Copy Why is there no data in my copy?">Copy</button></li><li><q>Switch my filters copy to the local database</q><button type="button" class="copy" data-copy="Switch my filters copy to the local database" aria-label="Copy Switch my filters copy to the local database">Copy</button></li><li><q>Set up a local copy of the database</q><button type="button" class="copy" data-copy="Set up a local copy of the database" aria-label="Copy Set up a local copy of the database">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A one-line answer like <code>Database: local MySQL on 3307 ✓</code></li><li>A fix for the error you hit, from a short troubleshooting table</li><li>Read-only data checks as small tables, with personal data masked</li></ul><h4>Example</h4><pre class="term"><code>You: my IMS copy shows no units, ECONNREFUSED
+
+Claude: Checking (without connecting through the tunnel, to avoid locking it):
+  doctor: ✗ tunnel 3308 (staging MySQL) — not listening
+  tunnels: FAILED — connect the VPN
+Please connect OpenVPN (nawy-non-prod), then say &quot;done&quot;.
+...
+  tunnels: tunnel 3308 (staging MySQL): up via VPN
+  backend health 200 · units list returns rows ✓
+Database: staging (tunnel 3308) ✓, read-only</code></pre>
+          <h4>Steps</h4><ol><li>Reads your setup to see which database your copy uses.</li><li>Runs the safe checks: the setup doctor, the local listener, the tunnels.</li><li>Fixes what it can (starts the local database, reopens a tunnel) or tells you the one step you need.</li><li>Proves it: the backend answers and a list page returns rows.</li><li>Tells you in one line which database you are on now.</li></ol>
+          <h4>Good to know</h4><ul><li>Staging is read-only by default; production is never touched.</li><li>Migrations run only on your local copy, and only with the owner&#39;s yes each time.</li><li>It never tests a tunnel by connecting through it (that can lock everyone out).</li><li>Expired password or missing access → <a class="skref" href="dev-flow.html#nawy-dev-flow/access"><code>access</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">06</span>Help</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/help">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:help</code></span>
+          <span class="sk-title">What can it do</span><span class="sk-one">Shows a one-screen menu of everything the dev-flow plugin does, with a sentence you can say for each.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Shows a one-screen menu of everything the dev-flow plugin does, with a sentence you can say for each. It then points you to the right focused help page or skill.</p><h4>Use it when</h4><ul><li>You are new and don&#39;t know where to start</li><li>You forgot which command does what</li><li>You feel lost in the middle of a task</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>What is this plugin for?</q><button type="button" class="copy" data-copy="What is this plugin for?" aria-label="Copy What is this plugin for?">Copy</button></li><li><q>Help</q><button type="button" class="copy" data-copy="Help" aria-label="Copy Help">Copy</button></li><li><q>What can you do?</q><button type="button" class="copy" data-copy="What can you do?" aria-label="Copy What can you do?">Copy</button></li><li><q>Where do I start?</q><button type="button" class="copy" data-copy="Where do I start?" aria-label="Copy Where do I start?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>What the plugin is for, in two plain sentences, and what it can do.</li><li>How it fits with the other two Nawy plugins (product, dev, design) and where to start each.</li><li>A table in the chat: I want to… / Say / Skill</li><li>Links to the four help topics</li><li>The safety promises that always hold</li></ul><h4>Example</h4><pre class="term"><code>You: help
+
+Claude:
+| I want to…                     | Say                                   | Skill        |
+| Set up my laptop and the repos | &quot;set me up to build&quot;                  | setup        |
+| Start work on a story          | /nawy-dev-flow:start filters IMS-2561 | start        |
+| Finish and open the PR         | /nawy-dev-flow:end filters            | end          |
+| Find why a bug happens         | &quot;why does the units page show 0?&quot;     | diagnose     |
+| …                              |                                       |              |
+Topics: help-dev · help-pr · help-access · help-claude
+Which one do you want?</code></pre>
+          <h4>Steps</h4><ol><li>Shows the menu table.</li><li>Lists the focused help topics.</li><li>Asks which topic or task you want.</li><li>Hands you to that skill.</li></ol>
+          <h4>Good to know</h4><ul><li>It explains; it doesn&#39;t run anything.</li><li>A specific error goes straight to <a class="skref" href="dev-flow.html#nawy-dev-flow/access"><code>access</code></a>, <a class="skref" href="dev-flow.html#nawy-dev-flow/db"><code>db</code></a> or <a class="skref" href="dev-flow.html#nawy-dev-flow/diagnose"><code>diagnose</code></a>.</li><li>Always true: work ends in a PR, Claude never merges, and asks before anything leaves your computer.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/help-access">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:help-access</code></span>
+          <span class="sk-title">Access in one page</span><span class="sk-one">A one-page summary of the access you need to build locally (GitHub, AWS, VPN, SSH key, database user, .env files): why each one, where you get it…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>A one-page summary of the access you need to build locally (GitHub, AWS, VPN, SSH key, database user, <code>.env</code> files): why each one, where you get it and how long it lasts. For a guided walk-through with checks, it points you to <a class="skref" href="dev-flow.html#nawy-dev-flow/access"><code>access</code></a>.</p><h4>Use it when</h4><ul><li>You want to know what access to ask for before day one</li><li>You wonder what the SRE Bot is</li><li>Your access &quot;keeps expiring&quot;</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>What access do I need?</q><button type="button" class="copy" data-copy="What access do I need?" aria-label="Copy What access do I need?">Copy</button></li><li><q>What is the SRE Bot?</q><button type="button" class="copy" data-copy="What is the SRE Bot?" aria-label="Copy What is the SRE Bot?">Copy</button></li><li><q>Why does my access keep expiring?</q><button type="button" class="copy" data-copy="Why does my access keep expiring?" aria-label="Copy Why does my access keep expiring?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>One table in the chat: what, why, where, how long it lasts</li><li>Quick fixes for the common &quot;expired&quot; cases</li></ul><h4>Example</h4><pre class="term"><code>You: why does my access keep expiring?
+
+Claude:
+| What          | Where you get it                 | Lasts      |
+| Database user | SRE Bot /db-access               | 7 days     |
+| AWS keys      | AWS access portal                | hours      |
+| VPN           | SRE Bot /add-vpn-user            | until reset|
+&quot;Password expired&quot; → /db-access again. VPN times out → allow OpenVPN in Login Items.
+Want me to walk you through it with checks? Say &quot;walk me through access&quot;.</code></pre>
+          <h4>Steps</h4><ol><li>Shows the access table.</li><li>Explains the SRE Bot (a Slack app) in one line.</li><li>Lists the fixes for expired access.</li><li>Offers the guided <a class="skref" href="dev-flow.html#nawy-dev-flow/access"><code>access</code></a> skill.</li></ol>
+          <h4>Good to know</h4><ul><li>Secrets never go in the chat; you paste them into the file Claude names.</li><li>Not sure what your product needs → ask your tech lead.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/help-claude">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:help-claude</code></span>
+          <span class="sk-title">Claude Code basics</span><span class="sk-one">A one-screen cheat sheet of the 20 Claude Code commands and habits that matter most for the product squad: plan mode, starting fresh, pointing at…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>A one-screen cheat sheet of the 20 Claude Code commands and habits that matter most for the product squad: plan mode, starting fresh, pointing at files, reviewing, updating the plugins and more.</p><h4>Use it when</h4><ul><li>You are new to Claude Code</li><li>You forgot how to update the Nawy plugins</li><li>A session feels slow or confused</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Claude basics</q><button type="button" class="copy" data-copy="Claude basics" aria-label="Copy Claude basics">Copy</button></li><li><q>What is plan mode?</q><button type="button" class="copy" data-copy="What is plan mode?" aria-label="Copy What is plan mode?">Copy</button></li><li><q>How do I update the plugins?</q><button type="button" class="copy" data-copy="How do I update the plugins?" aria-label="Copy How do I update the plugins?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A 20-row table in the chat: do / how / when</li><li>Six habits that make sessions go well</li></ul><h4>Example</h4><pre class="term"><code>You: how do I update the plugins?
+
+Claude:
+| # | Do                  | How                                               | When                      |
+| 13 | Update Nawy plugins | /plugin marketplace update nawy, then /reload-plugins | the changelog says there&#39;s something new |
+| 12 | See plugins         | /plugin                                           | install, update, auto-update |
+Habit: one task per session; say the goal, not the steps.</code></pre>
+          <h4>Steps</h4><ol><li>Shows the table.</li><li>Highlights the row for your question.</li><li>Adds the habits.</li></ol>
+          <h4>Good to know</h4><ul><li>It only explains; nothing is run.</li><li>The plugin menu is <a class="skref" href="dev-flow.html#nawy-dev-flow/help"><code>help</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/help-dev">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:help-dev</code></span>
+          <span class="sk-title">How building works</span><span class="sk-one">Explains, on one screen with a small diagram, how building works: start gives you a private copy, you build with Claude in plain words, end…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Explains, on one screen with a small diagram, how building works: <a class="skref" href="dev-flow.html#nawy-dev-flow/start"><code>start</code></a> gives you a private copy, you build with Claude in plain words, <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a> reviews it and opens the PR, and the reviewer merges. It then answers your question.</p><h4>Use it when</h4><ul><li>You want to understand the loop before your first story</li><li>You wonder what a &quot;worktree copy&quot; is</li><li>You&#39;re not sure what happens after the PR</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>How does start and end work?</q><button type="button" class="copy" data-copy="How does start and end work?" aria-label="Copy How does start and end work?">Copy</button></li><li><q>What is a worktree copy?</q><button type="button" class="copy" data-copy="What is a worktree copy?" aria-label="Copy What is a worktree copy?">Copy</button></li><li><q>What happens when I start a story?</q><button type="button" class="copy" data-copy="What happens when I start a story?" aria-label="Copy What happens when I start a story?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A one-line diagram of the flow from Jira story to merged PR</li><li>Four short steps: start, build, end, after</li><li>Example phrases to try</li></ul><h4>Example</h4><pre class="term"><code>You: what happens when I start a story?
+
+Claude:
+ Jira story ──► start ──► your own copy ──► build with Claude ──► end ──► PR ──► reviewer merges
+ (IMS-2561)     branch     .worktrees/filters-…  small commits      review
+start reads the story, names a branch IMS-2561-Unit-Filters, copies each repo from main,
+starts the apps and proves data shows. Your main folders are never switched.
+Try: &quot;start a copy for IMS-2561&quot;</code></pre>
+          <h4>Steps</h4><ol><li>Shows the diagram.</li><li>Explains start, build, end and after in one short paragraph each.</li><li>Says where settings and outputs live.</li><li>Answers your question.</li></ol>
+          <h4>Good to know</h4><ul><li>It only explains; to do it, use <a class="skref" href="dev-flow.html#nawy-dev-flow/start"><code>start</code></a> and <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>.</li><li>How the PR itself looks → <a class="skref" href="dev-flow.html#nawy-dev-flow/help-pr"><code>help-pr</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-dev-flow/help-pr">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:help-pr</code></span>
+          <span class="sk-title">How the PR works</span><span class="sk-one">Explains what a pull request (PR, a request for the repo&#39;s owners to take your change) is and how end opens one: which branch it goes into, who…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Explains what a pull request (PR, a request for the repo&#39;s owners to take your change) is and how <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a> opens one: which branch it goes into, who reviews it, what the description holds, and what happens after.</p><h4>Use it when</h4><ul><li>You wonder where your PR goes</li><li>You want to know what the reviewer and tester will see</li><li>You asked &quot;why can&#39;t I merge it myself?&quot;</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Where does my PR go?</q><button type="button" class="copy" data-copy="Where does my PR go?" aria-label="Copy Where does my PR go?">Copy</button></li><li><q>Who reviews my PR?</q><button type="button" class="copy" data-copy="Who reviews my PR?" aria-label="Copy Who reviews my PR?">Copy</button></li><li><q>Why can&#39;t I merge?</q><button type="button" class="copy" data-copy="Why can&#39;t I merge?" aria-label="Copy Why can&#39;t I merge?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>Seven short points in the chat, from target branch to after-merge tweaks</li><li>Your own repos&#39; PR branches when you ask &quot;show my repos&#39; PR branches&quot;</li></ul><h4>Example</h4><pre class="term"><code>You: where does my PR go?
+
+Claude: Each repo has its own PR branch in your setup. Today:
+| Repo                       | PR into  |
+| IMS frontend / backend     | staging  |
+| ims-ai                     | testing  |
+| E-realty                   | test     |
+One PR per repo, small. A database change gets its own PR that merges first.
+Claude shows you the summary and waits for your yes before anything is pushed.
+You never merge; the reviewer does.</code></pre>
+          <h4>Steps</h4><ol><li>Says what a PR is in one line.</li><li>Explains where it goes, who reviews, and what the description holds.</li><li>Explains what happens in Jira and after review comments.</li><li>Answers your specific question.</li></ol>
+          <h4>Good to know</h4><ul><li>Never: merge, approve, or push to staging, testing, main or prod (a safety hook blocks it too).</li><li>To open one, use <a class="skref" href="dev-flow.html#nawy-dev-flow/end"><code>end</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">07</span>Improve</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-dev-flow/improve-flow">
+        <summary><span class="sk-cmd"><code>/nawy-dev-flow:improve-flow</code> <span class="hint">[what was learned]</span></span>
+          <span class="sk-title">Improve the plugin</span><span class="sk-one">Turns something learned in a session (a repo rule, a gotcha, a changed access step, a better way to do a step) into one small edit to the shared…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Turns something learned in a session (a repo rule, a gotcha, a changed access step, a better way to do a step) into one small edit to the shared dev-flow plugin. After your yes it opens a pull request to the plugins repo for the owner to review, so everyone gets it.</p><h4>Use it when</h4><ul><li>A skill got something wrong and you know the right way</li><li>The tech lead told you a rule every builder should follow</li><li>An SRE Bot command or access step changed</li><li>Your product has no built-in profile yet</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Remember this for everyone</q><button type="button" class="copy" data-copy="Remember this for everyone" aria-label="Copy Remember this for everyone">Copy</button></li><li><q>The plugin got this wrong: ims-ai PRs go into testing</q><button type="button" class="copy" data-copy="The plugin got this wrong: ims-ai PRs go into testing" aria-label="Copy The plugin got this wrong: ims-ai PRs go into testing">Copy</button></li><li><q>Add this to the plugin</q><button type="button" class="copy" data-copy="Add this to the plugin" aria-label="Copy Add this to the plugin">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>The lesson in one sentence and the one file it belongs in</li><li>The diff and PR text shown in the chat before anything is pushed</li><li>A PR on the plugins repo (only on your yes), or a <code>.patch</code> in <code>outputs/improve-flow/</code> if you lack access</li></ul><h4>Example</h4><pre class="term"><code>You: remember this for everyone: the IMS backend needs redis running before start
+
+Claude: Lesson: IMS backend copies fail to start without redis; start it first (seen today: ECONNREFUSED 6379).
+Where: plugins/nawy-dev-flow/profiles/ims.json (a product fact)
+Diff: + &quot;notes&quot;: &quot;Start redis (brew services start redis) before the backend.&quot;
+Also: patch version bump, one CHANGELOG line, validate.sh ✓
+PR title: improve: IMS backend needs redis before start — open it? (yes/no)
+You: yes
+Claude: PR opened on the plugins repo for the owner to review. I&#39;ll follow the rule for the rest of this session.</code></pre>
+          <h4>Steps</h4><ol><li>Names the lesson in one sentence and how we know it.</li><li>Finds the smallest place it belongs (profile, skill, reference).</li><li>Makes the edit on a new branch, bumps the version, runs the checks.</li><li>Shows you the diff and PR text.</li><li>On your yes, pushes and opens the PR; gives you the link.</li></ol>
+          <h4>Good to know</h4><ul><li>Never merges; the owner reviews. Teammates get it after the merge and a plugin update.</li><li>Never writes secrets (passwords, tokens, account IDs, <code>.env</code> values).</li><li>Personal preferences go to your settings (<a class="skref" href="dev-flow.html#nawy-dev-flow/setup"><code>setup</code></a>), not the plugin.</li><li>Product-flow lessons (stories, designs) use the product plugin&#39;s <a class="skref" href="dev-flow.html#nawy-dev-flow/improve-flow"><code>improve-flow</code></a>.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot wrap"><a href="https://github.com/ezzhassan97/nawy-plugins" target="_blank" rel="noopener">github.com/ezzhassan97/nawy-plugins</a> · owner Ezz Hassan</footer>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
+  setTimeout(() => (b.textContent = 'Copy'), 1500);
+});
+const openHash = () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+addEventListener('hashchange', openHash); openHash();
+</script>
+</body>
+</html>

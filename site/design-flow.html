@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design flow · Nawy Plugins</title>
+<meta name="description" content="Product, design and dev flows for Nawy's product squad in Claude Code: every skill, what to type, what you get.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#1E4164;--blue:#015C9A;--muted:#5B6573;--line:#E6E6E6;--line-2:#D3D8DE;--soft:#F5F7FA;
+--font:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--acc:var(--navy);--ink:var(--navy)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--navy);font:400 15px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.25;text-wrap:balance}
+p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px}
+q{quotes:"\201C" "\201D"}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:8px;top:-40px;z-index:50;padding:6px 10px;background:var(--navy);color:#fff;border-radius:8px}
+.skip:focus{top:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:600}
+.logo{height:18px;width:auto;display:block}
+.brand-sep{width:1px;height:18px;background:var(--line-2)}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--navy)}
+
+main section{padding:40px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+.hero{padding-top:56px}
+h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.01em}
+h2{font-size:24px;margin-bottom:16px}
+h2.big{font-size:30px}
+.lead{color:var(--muted);font-size:16px;margin-top:12px;max-width:62ch}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.stats a{color:inherit;text-decoration:none;border-bottom:2px solid var(--acc)}
+.stats b{color:var(--navy);font-size:20px;margin-right:4px}
+
+.steps{margin:0;padding-left:20px;display:grid;gap:14px}
+.steps>li::marker{font-weight:600}
+.cmds{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cmd,.say li{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.cmd{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px}
+.cmd code{background:none;padding:0;overflow-wrap:anywhere}
+.copy{flex:none;font:500 12px var(--font);color:var(--blue);background:#fff;border:1px solid var(--line-2);border-radius:6px;padding:3px 10px;cursor:pointer}
+.copy:hover{border-color:var(--blue)}
+.box{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.box h3{font-size:15px}
+
+.plugin{padding:32px 0 8px;border:0}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:3px solid var(--acc);padding-top:16px}
+.num{font:500 13px var(--mono);color:var(--muted)}
+.ph h2{margin:0;font-size:24px;color:var(--ink)}
+.ver{margin-left:auto;font-size:13px;color:var(--muted)}
+.pdesc{color:var(--muted);margin-top:8px}
+.start{margin-top:10px;font-size:14px}
+.flow{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.flow a{color:var(--ink);background:var(--soft);border-radius:999px;padding:2px 10px;text-decoration:none}
+.plugin h3{margin:28px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+.sk{border-bottom:1px solid var(--line)}
+.sk summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;position:relative}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary::after{content:"→";grid-column:2;grid-row:1/4;align-self:center;color:var(--muted);transition:transform .15s}
+.sk[open] summary::after{transform:rotate(90deg)}
+.sk summary:hover .sk-title{color:var(--blue)}
+.sk-cmd{font-size:13px;color:var(--muted)}
+.sk-cmd code{background:none;padding:0;color:var(--ink)}
+.hint{font-family:var(--mono);font-size:12px}
+.sk-title{font-weight:600;font-size:16px}
+.sk-one{color:var(--muted);font-size:14px}
+.sk-body{padding:4px 0 20px;display:grid;gap:8px;font-size:14px}
+.sk-body h4{font-size:13px;margin-top:8px;color:var(--ink)}
+.sk-body ul,.sk-body ol{margin:0;padding-left:20px}
+.sk-body pre{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font:12px/1.5 var(--mono)}
+.sk-body pre code{background:none;padding:0}
+.say{list-style:none;padding:0!important;display:grid;gap:6px}
+.say q{font-style:italic}
+.who{color:var(--muted);font-size:13px}
+
+.rules,.built{margin:0;padding-left:20px;display:grid;gap:8px}
+.change{padding:12px 0;border-top:1px solid var(--line);font-size:14px;display:grid;gap:6px}
+.change h3{font-size:15px}
+.change ul{margin:0;padding-left:20px}
+.foot{padding:32px 24px 48px;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:-4px}
+.tabs a{flex:none;padding:8px 12px 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--navy)}
+.tabs a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--acc,var(--navy))}
+.cards{display:grid;gap:12px}
+.card{display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;color:var(--navy);text-decoration:none}
+.card:hover{border-color:var(--acc);background:var(--soft)}
+.card h3{font-size:20px;color:var(--ink)}
+.card p{color:var(--muted);font-size:14px}
+.card .meta{font-size:13px;color:var(--muted)}
+.kicker{font-size:13px;color:var(--muted);margin-bottom:8px}
+.plugin-hero h1{color:var(--ink)}
+.narrow{max-width:520px;margin-top:20px}
+h2.cat{display:flex;align-items:baseline;gap:10px;margin:32px 0 4px;font-size:18px;color:var(--ink)}
+h2.cat:first-child{margin-top:8px}
+@media (max-width:560px){.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body style="--acc:#7C3AED;--ink:#6D28D9;--soft:#F3EEFF">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="index.html" aria-label="Nawy Plugins, overview"><svg class="logo" role="img" aria-label="Nawy" focusable="false" width="158" height="42" viewBox="0 0 158 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.6093 1.0247C39.9163 1.0247 40.1795 0.980936 40.4427 0.980936C42.5044 0.980936 44.6099 0.980936 46.6715 0.980936C47.2417 0.980936 47.5926 1.15599 47.8997 1.63739C51.6282 7.4142 55.3567 13.1472 59.0851 18.8803C59.2606 19.1429 59.4799 19.4054 59.6554 19.7118C59.7431 19.668 59.8308 19.668 59.8747 19.6243C59.8747 19.3179 59.8747 19.0116 59.8747 18.7052C59.8747 13.1035 59.8747 7.45796 59.8747 1.85621C59.8747 1.15599 60.094 0.937172 60.7959 0.980936C63.0768 1.0247 65.3578 0.980936 67.7264 0.980936C67.7264 11.4842 67.7264 21.9437 67.7264 32.4908C67.4633 32.4908 67.2001 32.5345 66.893 32.5345C64.8314 32.5345 62.7259 32.5345 60.6643 32.5345C60.094 32.5345 59.7431 32.3595 59.4361 31.8781C55.7076 26.1013 51.9352 20.3245 48.1629 14.5477C48.0313 14.3289 47.8558 14.11 47.6804 13.8912C47.5926 13.935 47.5488 13.935 47.461 13.9787C47.461 20.1494 47.461 26.3201 47.461 32.5783C44.7853 32.5783 42.1973 32.5783 39.5654 32.5783C39.6093 22.0313 39.6093 11.5717 39.6093 1.0247Z" fill="#1E4164"/>
+<path d="M133.743 9.51508C132.821 12.0534 131.944 14.5041 131.067 16.9549C129.268 21.9002 127.426 26.8893 125.628 31.8783C125.408 32.4472 125.189 32.6223 124.575 32.6223C122.776 32.5785 120.978 32.5785 119.136 32.6223C118.478 32.6223 118.215 32.4472 117.995 31.8346C116.723 28.1146 115.407 24.3947 114.091 20.6748C114.004 20.3685 113.872 20.1059 113.696 19.5807C113.477 20.1497 113.346 20.4998 113.258 20.8061C111.986 24.4823 110.67 28.1584 109.442 31.8346C109.266 32.4035 109.003 32.6661 108.389 32.6223C106.547 32.5785 104.66 32.5785 102.818 32.6223C102.379 32.6223 102.072 32.5348 101.897 32.0534C99.1335 24.6135 96.4577 17.305 93.782 9.95272C93.7381 9.82143 93.6943 9.69013 93.6504 9.47132C93.9574 9.42755 94.1768 9.42755 94.44 9.42755C96.4139 9.42755 98.4316 9.47132 100.406 9.42755C101.02 9.42755 101.283 9.64637 101.458 10.2153C102.686 14.1978 103.915 18.1803 105.187 22.119C105.318 22.4691 105.406 22.8192 105.582 23.3444C105.713 23.0381 105.801 22.863 105.845 22.6879C107.205 18.4866 108.564 14.3291 109.88 10.1278C110.056 9.55884 110.319 9.38379 110.889 9.38379C112.688 9.42755 114.486 9.42755 116.328 9.38379C116.942 9.38379 117.206 9.60261 117.381 10.1715C118.653 14.2853 120.013 18.3553 121.329 22.4254C121.417 22.6442 121.504 22.9068 121.68 23.3444C122.338 21.2 122.952 19.3181 123.566 17.3925C124.356 14.9418 125.101 12.491 125.891 10.0402C126.022 9.64637 126.11 9.38379 126.637 9.38379C128.83 9.42755 131.067 9.38379 133.26 9.38379C133.436 9.42755 133.523 9.47132 133.743 9.51508Z" fill="#1E4164"/>
+<path d="M94.2205 32.4907C91.6325 32.4907 89.1322 32.4907 86.5442 32.4907C86.5442 31.8343 86.5442 31.1778 86.5442 30.5651C86.4126 30.5214 86.3249 30.5214 86.3249 30.5214C82.421 34.4163 74.9201 33.4973 71.2794 28.6395C67.8141 24.0443 68.165 16.3419 72.1128 12.2281C75.5342 8.68329 81.2805 7.85178 85.1406 10.3901C85.5792 10.6964 85.974 11.0465 86.5003 11.4404C86.5003 10.7402 86.5003 10.0837 86.5003 9.38351C89.1322 9.38351 91.6764 9.38351 94.2644 9.38351C94.2205 17.1734 94.2205 24.7883 94.2205 32.4907ZM76.4992 20.9371C76.4992 23.9568 78.6486 26.145 81.5875 26.145C84.5703 26.145 86.6758 24.0006 86.6758 20.9371C86.6758 17.8737 84.5703 15.7292 81.5875 15.7292C78.6486 15.773 76.4992 17.9612 76.4992 20.9371Z" fill="#1E4164"/>
+<path d="M144.753 23.5193C145.718 21.0685 146.551 18.8365 147.428 16.6046C148.262 14.4164 149.095 12.1845 150.016 9.99628C150.104 9.7337 150.499 9.47112 150.718 9.42735C152.999 9.38359 155.28 9.38359 157.605 9.42735C157.693 9.42735 157.824 9.47112 158 9.51488C157.912 9.82123 157.824 10.0838 157.693 10.3464C153.526 20.2807 149.315 30.2589 145.147 40.1932C144.884 40.8059 144.577 41.0247 143.919 41.0247C141.726 40.981 139.577 41.0247 137.252 41.0247C137.559 40.2807 137.822 39.6681 138.085 39.0116C138.963 36.9985 139.884 35.0291 140.673 33.016C140.849 32.6221 140.849 32.0532 140.673 31.6593C137.691 24.5258 134.708 17.3923 131.681 10.2589C131.593 10.04 131.506 9.82123 131.374 9.47112C131.725 9.42735 131.988 9.42735 132.251 9.42735C134.269 9.42735 136.287 9.47112 138.305 9.42735C139.006 9.42735 139.314 9.64617 139.533 10.2589C141.068 14.3289 142.691 18.4427 144.27 22.5127C144.446 22.7315 144.533 22.9941 144.753 23.5193Z" fill="#1E4164"/>
+<path d="M19.3004 13.2785V1.33105H0C0 1.41858 0 1.50611 0 1.59364C0 6.01377 1.53526 10.0838 4.03554 13.2785H12.3698H19.3004Z" fill="#7DCBC1"/>
+<path d="M19.3877 13.2783V28.2455C22.6775 30.9151 26.8447 32.5343 31.4066 32.5343C31.4943 32.5343 31.582 32.5343 31.6698 32.5343V13.2783H19.3877Z" fill="#FF5E00"/>
+<path d="M13.4227 19.7116C9.65036 18.5737 6.40438 16.298 4.0357 13.2783H0.0878906C0.0878906 13.3658 0.0878906 13.4534 0.0878906 13.5409C0.0878906 24.0442 8.59761 32.5343 19.1251 32.5343C19.2128 32.5343 19.3006 32.5343 19.3883 32.5343V28.2893C16.6687 26.0573 14.5632 23.1251 13.4227 19.7116Z" fill="#015C9A"/>
+<path d="M13.4222 19.7116C12.7642 17.786 12.3694 15.6853 12.3694 13.5409C12.3694 13.4534 12.3694 13.3658 12.3694 13.2783H4.03516C6.40384 16.298 9.64981 18.5737 13.4222 19.7116Z" fill="#00BDCF"/>
+<path d="M26.4498 10.2151C28.9063 10.2151 30.8802 8.24572 30.8802 5.79495V1.33105H26.4498C23.9934 1.33105 22.0195 3.30042 22.0195 5.75119C22.0195 8.20195 23.9934 10.2151 26.4498 10.2151Z" fill="#7DCBC1"/>
+<path d="M19.3007 13.2783H12.3701C12.3701 13.3658 12.3701 13.4534 12.3701 13.5409C12.3701 15.6853 12.721 17.786 13.4229 19.7116C14.6072 23.0814 16.6688 26.0573 19.3884 28.2455V13.2783H19.3007Z" fill="#FF3A00"/>
+</svg><span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
+  <span class="chip">v2.5.0</span>
+</div>
+<nav class="tabs wrap" aria-label="Pages"><a href="index.html">Overview</a><a href="product-flow.html" style="--acc:#2F8F84">Product flow</a><a href="design-flow.html" aria-current="page" style="--acc:#7C3AED">Design flow</a><a href="dev-flow.html" style="--acc:#015C9A">Dev flow</a></nav>
+</header>
+<main class="wrap" id="main">
+
+  <section class="hero plugin-hero">
+    <p class="kicker">v2.5.0 · 7 skills</p>
+    <h1>Design flow</h1>
+    <p class="lead">Design without a designer: onboard a product, scan its frontend and Figma, build ONE design artifact with a Design System page, build tokens and a shared component library in the repo (raw and entity components, login, shell, home, optional gallery), install guardrails (repo skill, lint check, Stop hook) so people and agents stay on one look, and migrate pages without changing behaviour. Never merges.</p>
+    <ol class="cmds narrow"><li class="cmd"><code>/plugin install nawy-design-flow@nawy</code><button type="button" class="copy" data-copy="/plugin install nawy-design-flow@nawy" aria-label="Copy /plugin install nawy-design-flow@nawy">Copy</button></li></ol>
+    <p class="start">Start with <code>/nawy-design-flow:setup</code> · lost? <code>/nawy-design-flow:help</code></p>
+    <p class="flow" aria-label="The usual order"><a href="#nawy-design-flow/setup">setup</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/scan">scan</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/system">system</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/library">library</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/guard">guard</a><span aria-hidden="true">→</span><a href="#nawy-design-flow/migrate">migrate</a></p>
+  </section>
+  <section class="plugin" aria-label="Skills">
+    
+    <h2 class="cat"><span class="num">01</span>Get started</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-design-flow/setup">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:setup</code> <span class="hint">[product]</span></span>
+          <span class="sk-title">Onboard a product</span><span class="sk-one">Explains the design flow in one screen and asks seven multiple-choice questions about your product: platform, frontend repo, URL, existing Figma…</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Explains the design flow in one screen and asks seven multiple-choice questions about your product: platform, frontend repo, URL, existing Figma or designs, its state, and whether to add an in-app gallery. It then saves the answers and shows the path for your case.</p><h4>Use it when</h4><ul><li>You just installed the plugin.</li><li>Your product has no designer and you want one consistent look.</li><li>You are starting a new product or a revamp and want a design system from day one.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Set up design flow for E-realty</q><button type="button" class="copy" data-copy="Set up design flow for E-realty" aria-label="Copy Set up design flow for E-realty">Copy</button></li><li><q>What can the design plugin do?</q><button type="button" class="copy" data-copy="What can the design plugin do?" aria-label="Copy What can the design plugin do?">Copy</button></li><li><q>Start a design system for Listing</q><button type="button" class="copy" data-copy="Start a design system for Listing" aria-label="Copy Start a design system for Listing">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>The five steps (scan, system, library, guard, migrate) with what each leaves you.</li><li>Your answers saved in <code>~/.claude/nawy/config.json</code> under <code>designFlow.&lt;product&gt;</code>.</li><li>The recommended path for your product&#39;s state, and an offer to start step 1.</li></ul><h4>Example</h4><pre class="term"><code>You: Set up design flow for E-realty.
+
+Claude: (the 5 steps, IMS as the target: 2,294 plain controls → 6)
+1. Platform? [web] mobile both
+2. Frontend repo? ~/nawy/erealty/3d-model-building
+…
+6. State? live, no design system (most common)
+7. Gallery page in the app? yes, admins only
+
+Saved. Your path: scan → system → library → guard → migrate. Start the scan now?</code></pre>
+          <h4>Steps</h4><ol><li>Shows what the plugin does and the IMS target.</li><li>Asks the seven questions in one message.</li><li>Saves the answers to your config.</li><li>Recommends the path and offers to start.</li></ol>
+          <h4>Good to know</h4><ul><li>Running it again shows your answers and changes only what you pick.</li><li>No secrets are saved, ever.</li><li>For one new screen in your current look, use <a class="skref" href="product-flow.html#nawy-product-flow/design"><code>nawy-product-flow:design</code></a>.</li></ul>
+          <p class="who">For: PM, Engineer</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">02</span>Understand</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-design-flow/scan">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:scan</code> <span class="hint">[product]</span></span>
+          <span class="sk-title">Scan the frontend</span><span class="sk-one">Reads your frontend repo (never edits it) and any Figma links or design artifacts, then measures how consistent the UI is.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Reads your frontend repo (never edits it) and any Figma links or design artifacts, then measures how consistent the UI is. It counts plain controls and raw colours in pages against uses of the shared library, gives a 0–100 score, and lists the fixes that matter most.</p><h4>Use it when</h4><ul><li>Before building a design system, to get a baseline.</li><li>You want to know how far the product has drifted.</li><li>After a migration, to see the numbers move.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Scan the E-realty frontend</q><button type="button" class="copy" data-copy="Scan the E-realty frontend" aria-label="Copy Scan the E-realty frontend">Copy</button></li><li><q>Design audit of IMS</q><button type="button" class="copy" data-copy="Design audit of IMS" aria-label="Copy Design audit of IMS">Copy</button></li><li><q>How consistent is our UI?</q><button type="button" class="copy" data-copy="How consistent is our UI?" aria-label="Copy How consistent is our UI?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li><code>outputs/designs/design-scan-&lt;date&gt;.md</code>: stack, where things live, screens by menu item, Figma links found.</li><li>The score and its parts, compared with the last scan.</li><li>Numbers: plain imports, raw hex, files on the library; the worst 5 areas; a fix list by impact ÷ effort.</li></ul><h4>Example</h4><pre class="term"><code>You: Scan the E-realty frontend.
+
+Claude: Next.js + MUI, 41 screens, 2 Figma links found in the README.
+Score 48 (two design languages).
+- 1,120 plain MUI controls in pages, 3,410 raw hex, 0 files on a shared library
+- Worst: pages/units (212), pages/compounds (180), components/forms (150)
+Fixes: tokens file (S), shared Button + Dialog (M), one unit card (M).
+Report: product-workspace/outputs/designs/design-scan-2026-12-11.md. Next: `system`.</code></pre>
+          <h4>Steps</h4><ol><li>Finds the stack, tokens, shared folders, routes, Figma links and artifacts.</li><li>Counts plain controls, raw colours, sizes and library uses.</li><li>Scores and compares with the last scan.</li><li>Writes the report and recommends the next step.</li></ol>
+          <h4>Good to know</h4><ul><li>Read-only: it never writes inside the repo.</li><li>Counts are approximate (±5%).</li><li>If the repo already has a design check, its numbers are used.</li></ul>
+          <p class="who">For: PM, Engineer</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">03</span>Design</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-design-flow/system">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:system</code> <span class="hint">[product] [from-code | new | revamp]</span></span>
+          <span class="sk-title">Design system artifact</span><span class="sk-one">Builds your product&#39;s one design artifact, the Figma replacement.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Builds your product&#39;s one design artifact, the Figma replacement. Page 1 is the Design System: colour, type, sizes, raw components and entity cards with their variants. Then come login, shell and home, then one page per menu item. It learns from your code, Figma or screenshots; for a new or revamped product it first offers 2–3 directions to pick from.</p><h4>Use it when</h4><ul><li>Your team designs without a designer and needs one reference.</li><li>You want the look written down before building the library.</li><li>A product is launching or getting a new look.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Build the design system artifact for E-realty</q><button type="button" class="copy" data-copy="Build the design system artifact for E-realty" aria-label="Copy Build the design system artifact for E-realty">Copy</button></li><li><q>Make our Figma as a Claude artifact</q><button type="button" class="copy" data-copy="Make our Figma as a Claude artifact" aria-label="Copy Make our Figma as a Claude artifact">Copy</button></li><li><q>Revamp the Listing look: give me directions</q><button type="button" class="copy" data-copy="Revamp the Listing look: give me directions" aria-label="Copy Revamp the Listing look: give me directions">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>One Claude artifact (link saved to your config) with DS-* boards and screen pages.</li><li>Every board names its code component, so design and code match.</li><li>A &quot;missing&quot; list that feeds <a class="skref" href="design-flow.html#nawy-design-flow/library"><code>library</code></a>.</li></ul><h4>Example</h4><pre class="term"><code>You: Build the design system artifact for E-realty.
+
+Claude: From the code (scan of 11 Dec) + 2 Figma files.
+Page 1 Design system: 16 DS boards (colour, type, buttons, inputs, tags, tables, dialogs, drawers, unit card…).
+Page 2 Login, shell, home: check these three before I do more pages.
+Missing in code: count tag, empty state, one unit card (3 versions today).
+Link: claude.ai/artifact/… Next: `library`.</code></pre>
+          <h4>Steps</h4><ol><li>Picks the source: code, Figma, or 2–3 directions for new looks.</li><li>Builds the Design system page (DS-* boards).</li><li>Builds login, shell and home and waits for your OK.</li><li>Adds one page per menu item from the DS boards only.</li><li>Publishes and saves the link.</li></ol>
+          <h4>Good to know</h4><ul><li>One artifact per product; updates are new versions, never copies.</li><li>Boards stay lean: components and a few one-line rules.</li><li>One new screen later: <a class="skref" href="product-flow.html#nawy-product-flow/design"><code>nawy-product-flow:design</code></a> adds it to this artifact.</li></ul>
+          <p class="who">For: PM, Engineer</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">04</span>Build</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-design-flow/library">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:library</code> <span class="hint">[product] [tokens | components | entities | shell | gallery]</span></span>
+          <span class="sk-title">Build the component library</span><span class="sk-one">Builds the design system in your frontend repo, on a branch.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Builds the design system in your frontend repo, on a branch. It creates one tokens file, a theme that reads it, and a shared component folder with one import point. The folder holds raw components (buttons, fields, dialogs, drawers, tags, cards, tabs, empty and loading states) and entity components (one card and one drawer per record, variants by prop). It also puts login, shell and home on the library, and adds an optional gallery page behind a permission.</p><h4>Use it when</h4><ul><li>The design system artifact exists and the code has no shared library yet.</li><li>Different screens draw the same thing in different ways.</li><li>You want a gallery page engineers can open in the app.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Build the component library for E-realty</q><button type="button" class="copy" data-copy="Build the component library for E-realty" aria-label="Copy Build the component library for E-realty">Copy</button></li><li><q>Add design tokens and a theme</q><button type="button" class="copy" data-copy="Add design tokens and a theme" aria-label="Copy Add design tokens and a theme">Copy</button></li><li><q>Make one unit card with variants</q><button type="button" class="copy" data-copy="Make one unit card with variants" aria-label="Copy Make one unit card with variants">Copy</button></li><li><q>Add the design system gallery page for admins</q><button type="button" class="copy" data-copy="Add the design system gallery page for admins" aria-label="Copy Add the design system gallery page for admins">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li><code>src/themes/&lt;product&gt;-tokens.ts</code>, the theme reading it, <code>src/ui-component/design-system/</code> with <code>index.ts</code>.</li><li>Entity cards and drawers moved into the library; old names kept as thin wrappers.</li><li>Login, shell and home on the library; the gallery page if you asked.</li><li>A branch with the work, screenshots, and a table of what replaces what.</li></ul><h4>Example</h4><pre class="term"><code>You: Build the component library for E-realty. Prefix &quot;Er&quot;.
+
+Claude: Branch ER-412-Design-System-Library.
+1. Tokens + theme: done (list, details, form checked: look shifted, nothing broke)
+2. 18 raw components: ErButton, ErTextField, ErDialog, ErDrawer, ErTag, ErStatusPill…
+3. ErUnitCard: 3 versions merged; compact and picker are variants
+4. Login, shell, home on the library (screenshots)
+5. Gallery: /internal/design-system, admins only
+Next: `guard`.</code></pre>
+          <h4>Steps</h4><ol><li>Agrees the prefix and the branch.</li><li>Tokens, then the theme; checks three busy pages.</li><li>Raw components in order of need, reusing good existing ones.</li><li>One card and one drawer per record, variants by prop.</li><li>Login, shell and home; then the gallery if wanted.</li></ol>
+          <h4>Good to know</h4><ul><li>React + MUI from ready templates; Next.js/Tailwind and Flutter follow the same layers.</li><li>Never commits to main or merges; ends in a PR.</li><li>A value the design system doesn&#39;t have is asked, not invented.</li></ul>
+          <p class="who">For: Engineer, PM</p>
+        </div>
+      </details>
+      <details class="sk" id="nawy-design-flow/migrate">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:migrate</code> <span class="hint">[product] [page or folder | all]</span></span>
+          <span class="sk-title">Migrate pages</span><span class="sk-one">Moves existing screens onto the shared library one at a time.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Moves existing screens onto the shared library one at a time. Plain controls, raw colours and sizes, and hand-made record cards are swapped for library components and tokens. Layout and behaviour stay the same. Each screen is checked live before it is ticked, and the end is a PR write-up with before/after and the numbers.</p><h4>Use it when</h4><ul><li>The library and guardrails are in place and the backlog is long.</li><li>A page looks different from the rest of the product.</li><li>You are preparing the big &quot;one design system&quot; PR.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Migrate the units page to the design system</q><button type="button" class="copy" data-copy="Migrate the units page to the design system" aria-label="Copy Migrate the units page to the design system">Copy</button></li><li><q>Clear the design-check backlog in pages/compounds</q><button type="button" class="copy" data-copy="Clear the design-check backlog in pages/compounds" aria-label="Copy Clear the design-check backlog in pages/compounds">Copy</button></li><li><q>Move everything onto the shared components</q><button type="button" class="copy" data-copy="Move everything onto the shared components" aria-label="Copy Move everything onto the shared components">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>A checklist in <code>outputs/designs/migration-&lt;product&gt;.md</code>, one row per screen.</li><li>Each screen swapped and checked at 1440 and 1280 px, with data, empty, loading and error states.</li><li>Before/after numbers and a write-up (login, shell, home before/after) for the PR and the product site.</li></ul><h4>Example</h4><pre class="term"><code>You: Migrate the units page to the design system.
+
+Claude: Units page: list + 2 tabs + 3 drawers + 2 pop-ups.
+Swapped: 41 controls, 66 colours → tokens, 3 unit cards → ErUnitCard (compact variant).
+Missing: a range filter. Propose ErRangeFilter in the library. OK?
+(after OK) Checked live at 1440 and 1280; nothing behaves differently. Ticked.
+Backlog: 1,840 → 1,612.</code></pre>
+          <h4>Steps</h4><ol><li>Plans the order from the backlog and how often screens are used.</li><li>Per screen: before shots, like-for-like swap, a missing piece goes into the library first.</li><li>Checks types, lint, the design check and the screen live.</li><li>Ticks it only when every tab, drawer and pop-up is done.</li><li>Finishes with a full review, numbers and the PR write-up.</li></ol>
+          <h4>Good to know</h4><ul><li>Never a redesign: layout, copy and behaviour stay.</li><li>Stops and asks before adding anything to the library.</li><li>Ends in a PR for the tech lead; never merges.</li></ul>
+          <p class="who">For: Engineer, PM</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">05</span>Guard</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-design-flow/guard">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:guard</code> <span class="hint">[product]</span></span>
+          <span class="sk-title">Install the guardrails</span><span class="sk-one">Makes the design system stick.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Makes the design system stick. It adds a repo skill that every agent (Claude, Codex, Cursor) reads before touching UI, and an AGENTS.md section pointing to it. It also adds a lint check that flags plain controls and raw colours on changed lines, and a Claude Code hook that runs that check at the end of every turn.</p><h4>Use it when</h4><ul><li>The library exists and you want people and agents to use it.</li><li>Several squads write code in the same product.</li><li>You want new drift caught before review, not after.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>Install the design guardrails in E-realty</q><button type="button" class="copy" data-copy="Install the design guardrails in E-realty" aria-label="Copy Install the design guardrails in E-realty">Copy</button></li><li><q>Make agents follow our design system</q><button type="button" class="copy" data-copy="Make agents follow our design system" aria-label="Copy Make agents follow our design system">Copy</button></li><li><q>Add the design check</q><button type="button" class="copy" data-copy="Add the design check" aria-label="Copy Add the design check">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li><code>.agents/skills/&lt;product&gt;-design-system/SKILL.md</code> (+ <code>.claude/skills</code> link), the AGENTS.md section.</li><li><code>eslint.design-system.config.mjs</code>, <code>scripts/check-design-system.mjs</code>, <code>yarn check:design-system</code>.</li><li><code>.claude/settings.json</code> Stop hook with <code>scripts/design-system-stop-hook.mjs</code>.</li><li>The backlog count from <code>--all</code>, which becomes the migration list.</li></ul><h4>Example</h4><pre class="term"><code>You: Install the design guardrails in E-realty.
+
+Claude: 4 commits on ER-412:
+1. Repo skill er-design-system (rules, which component, records)
+2. AGENTS.md section
+3. Design check: passes on the branch; backlog 1,840 lines in 96 files
+4. Stop hook: tested (a raw #FF0000 was flagged with the token to use)
+New session test: &quot;add a button&quot; used ErButton. Next: `migrate`.</code></pre>
+          <h4>Steps</h4><ol><li>Writes the repo skill from the real library.</li><li>Adds the AGENTS.md section.</li><li>Adds the check and its script.</li><li>Adds the Stop hook and tests it.</li></ol>
+          <h4>Good to know</h4><ul><li>Only changed lines are checked, so old code doesn&#39;t block anyone.</li><li>No new packages without asking.</li><li>The tech lead can run the same script in CI later.</li></ul>
+          <p class="who">For: Engineer, PM</p>
+        </div>
+      </details>
+    </div>
+    <h2 class="cat"><span class="num">06</span>Help</h2>
+    <div class="rows">
+      <details class="sk" id="nawy-design-flow/help">
+        <summary><span class="sk-cmd"><code>/nawy-design-flow:help</code></span>
+          <span class="sk-title">What can it do</span><span class="sk-one">Shows a one-screen menu of the design flow: what you want, what to say, and which skill does it.</span></summary>
+        <div class="sk-body">
+          
+          <h4>What it does</h4><p>Shows a one-screen menu of the design flow: what you want, what to say, and which skill does it. It also says the order to run them in.</p><h4>Use it when</h4><ul><li>You are new to the design flow.</li><li>You forgot which step comes next.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>What is this plugin for?</q><button type="button" class="copy" data-copy="What is this plugin for?" aria-label="Copy What is this plugin for?">Copy</button></li><li><q>Help with the design flow</q><button type="button" class="copy" data-copy="Help with the design flow" aria-label="Copy Help with the design flow">Copy</button></li><li><q>What can the design plugin do?</q><button type="button" class="copy" data-copy="What can the design plugin do?" aria-label="Copy What can the design plugin do?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>What the plugin is for, in two plain sentences, and what it can do.</li><li>How it fits with the other two Nawy plugins (product, dev, design) and where to start each.</li><li>A table: I want to… / Say / Skill.</li><li>The recommended order and where the IMS example lives.</li></ul><h4>Example</h4><pre class="term"><code>You: what can the design plugin do?
+
+Claude:
+| I want to…                          | Say                               | Skill   |
+| Know how consistent our UI is       | &quot;scan the E-realty frontend&quot;      | scan    |
+| A design file with a DS page        | &quot;build the design system artifact&quot;| system  |
+| Tokens and shared components        | &quot;build the component library&quot;     | library |
+…</code></pre>
+          <h4>Steps</h4><ol><li>Shows the menu.</li><li>Asks what you want to do.</li><li>Hands you to that skill.</li></ol>
+          <h4>Good to know</h4><ul><li>It explains; it runs nothing.</li><li>Nothing is pushed or merged without your yes.</li></ul>
+          <p class="who">For: Everyone</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot wrap"><a href="https://github.com/ezzhassan97/nawy-plugins" target="_blank" rel="noopener">github.com/ezzhassan97/nawy-plugins</a> · owner Ezz Hassan</footer>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
+  setTimeout(() => (b.textContent = 'Copy'), 1500);
+});
+const openHash = () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+addEventListener('hashchange', openHash); openHash();
+</script>
+</body>
+</html>

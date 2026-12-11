@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Builds site/index.html, the guide for the nawy plugins (organised like a skills catalogue), from the repo itself:
+// Builds site/ (index.html + one page per plugin), the guide for the nawy plugins (organised like a skills catalogue), from the repo itself:
 // .claude-plugin/marketplace.json, each plugin's plugin.json, and each skill's SKILL.md frontmatter + GUIDE.md.
 // Zero dependencies, deterministic (no timestamps). One self-contained file; only the Poppins font is external.
-//   node scripts/build-site.mjs            write site/index.html (warns about skills with no or invalid GUIDE.md)
-//   node scripts/build-site.mjs --check    exit 1 if site/index.html is out of date (validate.sh runs this)
+//   node scripts/build-site.mjs            write site/ (warns about skills with no or invalid GUIDE.md)
+//   node scripts/build-site.mjs --check    exit 1 if site/ is out of date (validate.sh runs this)
 //   node scripts/build-site.mjs --strict   missing or invalid GUIDE.md is an error
 import fs from 'node:fs';
 import path from 'node:path';
@@ -93,7 +93,7 @@ function inline(s, plugin) {
   return s.split(/(`[^`]+`)/).map((part) => {
     if (/^`[^`]+`$/.test(part)) {
       const code = part.slice(1, -1), ref = skillRef(code, plugin);
-      return ref ? `<a class="skref" href="#${ref}"><code>${esc(code)}</code></a>` : `<code>${esc(code)}</code>`;
+      return ref ? `<a class="skref" href="${pageFile(ref.split('/')[0])}#${ref}"><code>${esc(code)}</code></a>` : `<code>${esc(code)}</code>`;
     }
     return esc(part)
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -228,90 +228,105 @@ const changes = exists('CHANGELOG.md') ? read('CHANGELOG.md').split(/^## +/m).sl
   return { title: c.slice(0, nl).trim(), html: md(c.slice(nl + 1).replace(/^Update:.*$/m, '').trim(), '') };
 }) : [];
 const data = { version: market.metadata?.version || '', repo: REPO, owner: market.owner?.name || 'the owner', marketplace: market.name, plugins, skills, thirdParty, changes };
-const html = page(data);
-
+const files = pages(data);
+const SITE = path.dirname(OUT);
+const n = `${skills.length} skills, ${skills.filter((s) => s.guide).length} with a guide`;
 if (CHECK) {
-  const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-  if (current !== html) {
-    console.error('✗ site/index.html is out of date: run `node scripts/build-site.mjs` and commit site/index.html');
+  const stale = Object.entries(files).filter(([f, html]) => !fs.existsSync(path.join(SITE, f)) || fs.readFileSync(path.join(SITE, f), 'utf8') !== html).map(([f]) => f);
+  const extra = fs.existsSync(SITE) ? fs.readdirSync(SITE).filter((f) => f.endsWith('.html') && !files[f]) : [];
+  if (stale.length || extra.length) {
+    console.error(`✗ site/ is out of date (${[...stale, ...extra].join(', ')}): run \`node scripts/build-site.mjs\` and commit site/`);
     process.exit(1);
   }
-  console.log(`✓ site/index.html is up to date (${skills.length} skills, ${skills.filter((s) => s.guide).length} with a guide)`);
+  console.log(`✓ site/ is up to date (${Object.keys(files).length} pages, ${n})`);
 } else {
-  fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, html);
-  console.log(`✓ wrote site/index.html (${skills.length} skills, ${skills.filter((s) => s.guide).length} with a guide)`);
+  fs.mkdirSync(SITE, { recursive: true });
+  for (const f of fs.readdirSync(SITE)) if (f.endsWith('.html') && !files[f]) fs.rmSync(path.join(SITE, f));
+  for (const [f, html] of Object.entries(files)) fs.writeFileSync(path.join(SITE, f), html);
+  console.log(`✓ wrote site/ (${Object.keys(files).join(', ')}; ${n})`);
 }
 
 }
 
 // ======================================================================================================================
-// One simple page, organised like a skills catalogue: intro, install, then each plugin as a numbered group of skills,
-// each skill a row that opens in place (native <details>, no framework). The only script: copy buttons and opening the
-// row a link points at.
-function page(D) {
+// The guide: an overview page (intro, install, the three plugins, rules, changes) and one page per plugin, with tabs
+// across the top. Organised like a skills catalogue; each skill is a row that opens in place (native <details>).
+// The only script: copy buttons and opening the row a link points at.
+const pageFile = (plugin) => `${plugin.replace(/^nawy-/, '')}.html`; // nawy-product-flow → product-flow.html
+
+function pages(D) {
+  const out = { 'index.html': shell(D, 'index', 'Nawy Plugins for Claude Code', overview(D)) };
+  for (const p of D.plugins) out[pageFile(p.name)] = shell(D, p.name, `${p.label} · Nawy Plugins`, pluginPage(D, p), p);
+  return out;
+}
+
+const copyBtn = (c) => `<button type="button" class="copy" data-copy="${esc(c)}" aria-label="Copy ${esc(c)}">Copy</button>`;
+const cmdLi = (c) => `<li class="cmd"><code>${esc(c)}</code>${copyBtn(c)}</li>`;
+
+function shell(D, active, title, body, p) {
   const logo = LOGO.replace(/^<svg /, '<svg class="logo" role="img" aria-label="Nawy" focusable="false" ');
-  const mp = D.marketplace;
-  const install = [`/plugin marketplace add ${D.repo}`, ...D.plugins.map((p) => `/plugin install ${p.name}@${mp}`), '/reload-plugins'];
-  const update = [`/plugin marketplace update ${mp}`, '/reload-plugins'];
-  const copyBtn = (c) => `<button type="button" class="copy" data-copy="${esc(c)}" aria-label="Copy ${esc(c)}">Copy</button>`;
-  const cmd = (c) => `<li class="cmd"><code>${esc(c)}</code>${copyBtn(c)}</li>`;
-  const total = D.skills.length;
-  const sec = (h, html) => (html ? `<h4>${h}</h4>${html}` : '');
-  const row = (s) => `
-      <details class="sk" id="${esc(s.plugin)}/${esc(s.name)}">
-        <summary><span class="sk-cmd"><code>${esc(s.cmd)}</code>${s.hint ? ` <span class="hint">${esc(s.hint)}</span>` : ''}</span>
-          <span class="sk-title">${esc(s.title)}</span><span class="sk-one">${esc(s.oneLine)}</span></summary>
-        <div class="sk-body">
-          ${s.guide ? '' : `<p>${esc(s.desc)}</p>`}
-          ${sec('What it does', s.what)}${sec('Use it when', s.when)}
-          ${s.say.length ? `<h4>Say</h4><ul class="say">${s.say.map((x) => `<li><q>${esc(x)}</q>${copyBtn(x)}</li>`).join('')}</ul>` : ''}
-          ${sec('What you get', s.get)}${sec('Example', s.example)}
-          ${s.steps.length ? `<h4>Steps</h4><ol>${s.steps.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}
-          ${sec('Good to know', s.notes)}
-          ${s.who.length ? `<p class="who">For: ${s.who.map(esc).join(', ')}</p>` : ''}
-        </div>
-      </details>`;
-  const group = (p, i) => {
-    const mine = D.skills.filter((s) => s.plugin === p.name);
-    return `
-  <section class="plugin" id="${esc(p.name)}" style="--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}" aria-labelledby="h-${esc(p.name)}">
-    <div class="ph"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2 id="h-${esc(p.name)}">${esc(p.label)}</h2><span class="ver">v${esc(p.version)} · ${p.count} skills</span></div>
-    <p class="pdesc">${esc(p.description)}</p>
-    <p class="start">Start with <code>/${esc(p.name)}:setup</code>, lost? <code>/${esc(p.name)}:help</code></p>
-    ${p.flow.length ? `<p class="flow" aria-label="The usual order">${p.flow.map((f) => `<a href="#${esc(p.name)}/${esc(f.skills[0])}">${esc(f.label)}</a>`).join('<span aria-hidden="true">→</span>')}</p>` : ''}
-    ${p.categories.map((c) => `
-    <h3>${esc(c)}</h3>
-    <div class="rows">${mine.filter((s) => s.category === c).map(row).join('')}
-    </div>`).join('')}
-  </section>`;
-  };
+  const tab = (href, label, key, acc) =>
+    `<a href="${href}"${key === active ? ' aria-current="page"' : ''}${acc ? ` style="--acc:${acc}"` : ''}>${esc(label)}</a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Nawy Plugins for Claude Code</title>
+<title>${esc(title)}</title>
 <meta name="description" content="Product, design and dev flows for Nawy's product squad in Claude Code: every skill, what to type, what you get.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 <style>${STYLE}</style>
 </head>
-<body>
-<a class="skip" href="#skills">Skip to skills</a>
+<body${p ? ` style="--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}"` : ''}>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-in">
-  <a class="brand" href="#" aria-label="Nawy Plugins, top">${logo}<span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
+  <a class="brand" href="index.html" aria-label="Nawy Plugins, overview">${logo}<span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
   <span class="chip">v${esc(D.version)}</span>
-  <nav aria-label="Sections"><a href="#install">Install</a><a href="#skills">Skills</a><a href="#rules">Rules</a><a href="#changes">Changes</a></nav>
-</div></header>
+</div>
+<nav class="tabs wrap" aria-label="Pages">${tab('index.html', 'Overview', 'index')}${D.plugins.map((x) => tab(pageFile(x.name), x.label, x.name, x.accent)).join('')}</nav>
+</header>
+<main class="wrap" id="main">
+${body}
+</main>
+<footer class="foot wrap"><a href="https://github.com/${esc(D.repo)}" target="_blank" rel="noopener">github.com/${esc(D.repo)}</a> · owner ${esc(D.owner)}</footer>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
+  setTimeout(() => (b.textContent = 'Copy'), 1500);
+});
+const openHash = () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+addEventListener('hashchange', openHash); openHash();
+</script>
+</body>
+</html>
+`;
+}
 
-<main class="wrap">
+function overview(D) {
+  const mp = D.marketplace;
+  const install = [`/plugin marketplace add ${D.repo}`, ...D.plugins.map((p) => `/plugin install ${p.name}@${mp}`), '/reload-plugins'];
+  const update = [`/plugin marketplace update ${mp}`, '/reload-plugins'];
+  return `
   <section class="hero">
     <h1>Nawy Plugins for Claude Code</h1>
     <p class="lead">Three plugins for Nawy's product squad: run the product side, keep one design system without a designer, and build in the real repos up to a pull request. Install once, then type a slash command or just say what you need.</p>
-    <ul class="stats">${D.plugins.map((p) => `<li style="--acc:${p.accent}"><a href="#${esc(p.name)}"><b>${p.count}</b> ${esc(p.label.toLowerCase())}</a></li>`).join('')}<li><b>${total}</b> skills in all</li></ul>
+  </section>
+
+  <section aria-labelledby="plugins-h">
+    <h2 id="plugins-h">The three plugins</h2>
+    <div class="cards">${D.plugins.map((p, i) => `
+      <a class="card" href="${pageFile(p.name)}" style="--acc:${p.accent};--ink:${p.ink};--soft:${p.soft}">
+        <span class="num">${String(i + 1).padStart(2, '0')}</span>
+        <h3>${esc(p.label)}</h3>
+        <p>${esc(p.description)}</p>
+        <span class="meta">${p.count} skills · start with <code>/${esc(p.name)}:setup</code></span>
+      </a>`).join('')}
+    </div>
   </section>
 
   <section id="install" aria-labelledby="install-h">
@@ -320,16 +335,11 @@ function page(D) {
       <li><b>Get access.</b> The repo <a href="https://github.com/${esc(D.repo)}" target="_blank" rel="noopener">${esc(D.repo)}</a> is private: send ${esc(D.owner)} your GitHub username and accept the invite.</li>
       <li><b>Have Claude Code.</b> The desktop app (Code tab) or the <code>claude</code> terminal app, signed in.</li>
       <li><b>Inside Claude Code, run these</b> (install all three; each is small):
-        <ol class="cmds">${install.map(cmd).join('')}</ol></li>
+        <ol class="cmds">${install.map(cmdLi).join('')}</ol></li>
       <li><b>Set up once.</b> Run <code>/nawy-product-flow:setup</code>. It asks your product, Jira board, GitHub account and how you like to work, checks your Mac's tools, and offers the dev and design setups when you need them.</li>
+      <li><b>Lost?</b> <code>/nawy-product-flow:help</code> shows every command.</li>
     </ol>
-    <div class="box"><h3>Update when a new version ships</h3><ol class="cmds">${update.map(cmd).join('')}</ol></div>
-  </section>
-
-  <section id="skills" aria-labelledby="skills-h">
-    <h2 id="skills-h" class="big">Skills</h2>
-    <p class="lead">Grouped by plugin, then by when you reach for them. Open a row for what it does, what to say and what you get.</p>
-    ${D.plugins.map(group).join('')}
+    <div class="box"><h3>Update when a new version ships</h3><ol class="cmds">${update.map(cmdLi).join('')}</ol></div>
   </section>
 
   <section id="rules" aria-labelledby="rules-h">
@@ -352,7 +362,7 @@ function page(D) {
     <ul class="rules">
       <li><b>Just say it</b> in any session: <q>remember this for everyone</q>. The <code>improve-flow</code> skill writes the change and opens a pull request to the repo.</li>
       <li><b>Or edit it</b>: change a skill's <code>SKILL.md</code> and <code>GUIDE.md</code>, run <code>sh scripts/validate.sh</code>, open a pull request. The owner reviews and merges.</li>
-      <li><b>This page</b> rebuilds from the repo on every merge to <code>main</code>.</li>
+      <li><b>These pages</b> rebuild from the repo on every merge to <code>main</code>.</li>
     </ul>
   </section>
 
@@ -360,23 +370,41 @@ function page(D) {
     <h2 id="changes-h">Changes</h2>
     ${D.changes.map((c) => `<article class="change"><h3>${esc(c.title)}</h3>${c.html}</article>`).join('')}
     <p><a href="https://github.com/${esc(D.repo)}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog</a></p>
-  </section>
-</main>
-<footer class="foot wrap"><a href="https://github.com/${esc(D.repo)}" target="_blank" rel="noopener">github.com/${esc(D.repo)}</a> · owner ${esc(D.owner)}</footer>
+  </section>`;
+}
 
-<script>
-document.addEventListener('click', async (e) => {
-  const b = e.target.closest('.copy'); if (!b) return;
-  e.preventDefault();
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
-  setTimeout(() => (b.textContent = 'Copy'), 1500);
-});
-const openHash = () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
-addEventListener('hashchange', openHash); openHash();
-</script>
-</body>
-</html>
-`;
+function pluginPage(D, p) {
+  const mine = D.skills.filter((s) => s.plugin === p.name);
+  const sec = (h, html) => (html ? `<h4>${h}</h4>${html}` : '');
+  const row = (s) => `
+      <details class="sk" id="${esc(s.plugin)}/${esc(s.name)}">
+        <summary><span class="sk-cmd"><code>${esc(s.cmd)}</code>${s.hint ? ` <span class="hint">${esc(s.hint)}</span>` : ''}</span>
+          <span class="sk-title">${esc(s.title)}</span><span class="sk-one">${esc(s.oneLine)}</span></summary>
+        <div class="sk-body">
+          ${s.guide ? '' : `<p>${esc(s.desc)}</p>`}
+          ${sec('What it does', s.what)}${sec('Use it when', s.when)}
+          ${s.say.length ? `<h4>Say</h4><ul class="say">${s.say.map((x) => `<li><q>${esc(x)}</q>${copyBtn(x)}</li>`).join('')}</ul>` : ''}
+          ${sec('What you get', s.get)}${sec('Example', s.example)}
+          ${s.steps.length ? `<h4>Steps</h4><ol>${s.steps.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}
+          ${sec('Good to know', s.notes)}
+          ${s.who.length ? `<p class="who">For: ${s.who.map(esc).join(', ')}</p>` : ''}
+        </div>
+      </details>`;
+  return `
+  <section class="hero plugin-hero">
+    <p class="kicker">v${esc(p.version)} · ${p.count} skills</p>
+    <h1>${esc(p.label)}</h1>
+    <p class="lead">${esc(p.description)}</p>
+    <ol class="cmds narrow">${cmdLi(`/plugin install ${p.name}@${D.marketplace}`)}</ol>
+    <p class="start">Start with <code>/${esc(p.name)}:setup</code> · lost? <code>/${esc(p.name)}:help</code></p>
+    ${p.flow.length ? `<p class="flow" aria-label="The usual order">${p.flow.map((f) => `<a href="#${esc(p.name)}/${esc(f.skills[0])}">${esc(f.label)}</a>`).join('<span aria-hidden="true">→</span>')}</p>` : ''}
+  </section>
+  <section class="plugin" aria-label="Skills">
+    ${p.categories.map((c, i) => `
+    <h2 class="cat"><span class="num">${String(i + 1).padStart(2, '0')}</span>${esc(c)}</h2>
+    <div class="rows">${mine.filter((s) => s.category === c).map(row).join('')}
+    </div>`).join('')}
+  </section>`;
 }
 
 // The Nawy wordmark (from the product workspace site's assets), inlined so the page is one file.
@@ -480,7 +508,22 @@ h2.big{font-size:30px}
 .change h3{font-size:15px}
 .change ul{margin:0;padding-left:20px}
 .foot{padding:32px 24px 48px;color:var(--muted);font-size:13px}
-@media (max-width:560px){.top nav{display:none}.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:-4px}
+.tabs a{flex:none;padding:8px 12px 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--navy)}
+.tabs a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--acc,var(--navy))}
+.cards{display:grid;gap:12px}
+.card{display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;color:var(--navy);text-decoration:none}
+.card:hover{border-color:var(--acc);background:var(--soft)}
+.card h3{font-size:20px;color:var(--ink)}
+.card p{color:var(--muted);font-size:14px}
+.card .meta{font-size:13px;color:var(--muted)}
+.kicker{font-size:13px;color:var(--muted);margin-bottom:8px}
+.plugin-hero h1{color:var(--ink)}
+.narrow{max-width:520px;margin-top:20px}
+h2.cat{display:flex;align-items:baseline;gap:10px;margin:32px 0 4px;font-size:18px;color:var(--ink)}
+h2.cat:first-child{margin-top:8px}
+@media (max-width:560px){.sk summary{grid-template-columns:1fr}.sk summary::after{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 

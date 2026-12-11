@@ -11,7 +11,8 @@ In Claude Code load them with ToolSearch; connector off for the session → `set
 |---|---|
 | cloudId | `0017b80f-36c4-4d72-b6b0-86e2ec8403f6` (or `jira.cloudId` in the config) |
 | Projects | IMS `IMS` (id 10041, board 1197), E-realty `ER` (board 1365), Listing `NLP` (boards 3, 800; shared with other teams) |
-| IMS issue types | Story `10009`, Task `10012`, Bug `10014`, Epic `10000` |
+| IMS issue types | Story `10009`, Task `10012`, Bug `10014`, Production Bug `10556` (bugs seen on production), Epic `10000`; `createJiraIssue` takes the type by name |
+| IMS board | 1197 is Kanban (no sprints): the squad plans by monthly release (`fixVersions`, e.g. "December Release") |
 | Fields | Epic = `parent` (legacy `customfield_10014`); Code Reviewer `customfield_10095`; `duedate`; `fixVersions`; Testing Environment `customfield_10531` (Staging `10475`, Testing `10474`); Tester `customfield_10094`; Development (branches/PRs) `customfield_10000` |
 | People | never hard-coded: `executeRead lookupJiraAccountId` {query: name or email}; the person's own id is `you.jira` |
 | IMS Open → To Do | transition "Ready for Dev" (id 2): needs a description and an epic first |
@@ -34,8 +35,9 @@ recommended first (or a fixed name / key). Ask all choices in one message, alway
 3. **Release**: the project's versions, take the last created: unreleased → use it; released → "Draft Version" if it
    exists and is unreleased; neither → propose one named after the month ("December 2026"), create on yes.
 4. **Create**: `createJiraIssue` type Story (Task/Bug when it clearly is one), summary = title, assignee, parent =
-   epic, priority Medium, `contentFormat: "html"`, the description below, and `additional_fields`
-   `{"customfield_10095": {"accountId": "<reviewer>"}, "duedate": "<today + dueDays>", "fixVersions": [{"id": "<id>"}]}`.
+   epic, priority Medium, `contentFormat: "html"`, the description below, and `fields`
+   `[{"id": "customfield_10095", "value": {"id": "<reviewer accountId>"}}, {"id": "duedate", "value": "<today + dueDays>"},
+   {"id": "fixVersions", "value": [{"id": "<id>"}]}]`.
    A rejected create says what's missing: fix and retry.
 5. **To Do**: by transition name (IMS "Ready for Dev").
 6. **Screenshots** under References (files only): `executeWrite uploadAttachmentToJiraIssue` {issueIdOrKey,

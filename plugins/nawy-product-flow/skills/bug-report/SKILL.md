@@ -6,7 +6,8 @@ argument-hint: "[what is wrong]"
 
 # Bug report
 
-Product: from the config's `products` (first one) unless named. One bug per ticket.
+Product: the one named, else the first in the config's `products` (`../../references/nawy-config.md`); no config →
+ask the product (IMS, E-realty or Listing) and go on, and suggest `setup` once at the end. One bug per ticket.
 
 ## 1. Understand
 
@@ -16,8 +17,9 @@ is affected and how often. Ask once, in one message, only what is missing for so
 
 ## 2. Already filed?
 
-`searchJiraIssuesUsingJql`: `project = <KEY> AND issuetype = Bug AND statusCategory != Done AND text ~ "<2-3 key
-words>"`. A likely match → show it and ask: comment on it instead / it is different, file new.
+`searchJiraIssuesUsingJql`: `project = <KEY> AND issuetype in (Bug, "Production Bug") AND statusCategory != Done
+AND (text ~ "<word 1>" OR text ~ "<word 2>" OR text ~ "<word 3>")` (one clause per word: a single `text ~ "a b c"`
+needs all of them and misses near matches). A likely match → show it and ask: comment on it instead / it is different, file new.
 
 ## 3. Write
 
@@ -27,10 +29,10 @@ Title: `<Page or area>: <what goes wrong>` ("Units table: filter resets after pa
   browser or app version, account type, never passwords) · **Severity**: Blocker (no workaround, many users) /
   High / Medium / Low, with one line why · **Evidence**: the screenshot or frames.
 
-Save to `<productWorkspace>/outputs/bugs/<YYYY-MM-DD>-<slug>.md` and show it.
+Save to `<workspace>/outputs/bugs/<YYYY-MM-DD>-<slug>.md` and show it.
 
 ## 4. File on yes
 
-`../../references/jira.md`: type Bug, priority from severity, assignee as the person says (or unassigned for
+`../../references/jira.md`: type Production Bug when seen on production (IMS), else Bug; priority from severity, assignee as the person says (or unassigned for
 triage), the screenshots embedded the same way stories do. Report the link. Production bug that blocks users →
 suggest telling the squad channel; draft the message, send only on yes.

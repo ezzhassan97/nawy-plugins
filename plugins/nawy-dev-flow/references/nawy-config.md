@@ -22,8 +22,8 @@ it or rerun setup any time. No secrets in it, ever: no tokens, passwords, DB log
     "ims": { "github": ["mazenfayez"], "jira": "<account id>", "slack": { "userId": "U…", "name": "Mazen Fayez" } }
   },
   "db": "local",
-  "workspaces": { "ims": "~/dev/ims" },
-  "productWorkspace": "~/dev/product-workspace",
+  "workspaces": { "ims": "~/nawy/ims/repos" },
+  "productWorkspace": "~/nawy/ims/product-workspace",
   "site": {
     "url": "https://ims-product-workspace.vercel.app",
     "repo": "ezzhassan97/ims-product-workspace",
@@ -44,7 +44,7 @@ it or rerun setup any time. No secrets in it, ever: no tokens, passwords, DB log
 | `reviewer.<product>` | dev end, story | who reviews their PRs: GitHub logins, Jira account id (Code Reviewer field), Slack user for the review message |
 | `db` | dev | `local` (a local database copy, recommended) or `staging-tunnel` (read-only by default) |
 | `workspaces.<product>` | dev | the folder holding that product's clones, `.worktrees/`, `scripts/dev-flow.mjs` and `dev-flow.json` |
-| `productWorkspace` | product | where product outputs go: `outputs/stories`, `ideation/`, `specs/`, `designs/`, `reviews/`, `briefs/` |
+| `productWorkspace` | product | where product outputs go: `outputs/stories`, `ideation/`, `prds/`, `designs/`, `reviews/`, `briefs/` |
 | `site.*` | publish, review | the shared product workspace site (default the owner's), its repo, and who deploys it |
 | `video.renderer` | demo-video | `swift` (Mac) or `node` (any computer) |
 | `thirdParty` | setup | the recommended plugins installed from the `nawy` marketplace |

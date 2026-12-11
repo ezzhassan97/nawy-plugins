@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.5.1 — 2026-12-11
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+Fixes from running the five new skills on real IMS cases (read-only):
+- `sprint-plan` checks the board first: IMS's board is Kanban, so it plans the next monthly release instead of a
+  sprint, counts tickets done per 2 weeks when there are no points, skips the Friday–Saturday weekend, and moves
+  tickets with the right Jira action.
+- `bug-report` files production bugs as IMS's "Production Bug" type and its duplicate search no longer misses near
+  matches.
+- Filing to Jira uses the connector's current `fields` format (Code Reviewer, due date, release); the old format is
+  refused.
+- `meeting-notes` turns "by Sunday" into a real date, asks when a name matches several people, and fills the Jira
+  column after filing. `status-update` judges by the epic's tickets, not the epic's status, trusts a PR already in
+  production over a stale Jira status, defines on track / at risk / late, and writes WhatsApp-ready bold.
+- `research`: clear strength and ranking rules, "signals" for small samples, deeper competitor pages, blocked sites
+  marked "not verified".
+- `analytics` also answers usage questions (who opened, clicked or used a feature) from Mixpanel.
+- All new skills work before `setup` (they ask the product), and save into the same product-workspace folders.
+
 ## 2.5.0 — 2026-12-11
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

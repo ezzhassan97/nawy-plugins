@@ -9,6 +9,7 @@ Turns a product question into a read-only SQL query for Metabase (or runs it, wh
 ## Use it when
 - You need a number: how many, how much, a trend, a breakdown, a funnel.
 - You want to know if a released feature is working.
+- You want usage: how many users opened, clicked or used something (from Mixpanel).
 - You need numbers for a review deck or QBR.
 - Nobody has written down how the product's database fits together yet.
 
@@ -16,9 +17,11 @@ Turns a product question into a read-only SQL query for Metabase (or runs it, wh
 - "How many listings got floor plans last month?"
 - "Write me a query for leads per compound in Q4"
 - "Learn the IMS database"
+- "How many brokers used the delivery-date filter this week?"
 
 ## What you get
 - The SQL in one block, with steps to run it in Metabase (or the result, in direct mode).
+- For usage questions: the Mixpanel report to build, step by step (or the result, with the Mixpanel connector).
 - An answer in one line with the number, 2-3 bullets and 1-3 charts, each number tagged Verified or Assumed.
 - A database reference in `product-workspace/references/db/` that grows each time.
 - On request, an analysis page in `product-workspace/outputs/analytics/<topic>/`.

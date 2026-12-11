@@ -134,14 +134,14 @@ h2.cat:first-child{margin-top:8px}
 <path d="M26.4498 10.2151C28.9063 10.2151 30.8802 8.24572 30.8802 5.79495V1.33105H26.4498C23.9934 1.33105 22.0195 3.30042 22.0195 5.75119C22.0195 8.20195 23.9934 10.2151 26.4498 10.2151Z" fill="#7DCBC1"/>
 <path d="M19.3007 13.2783H12.3701C12.3701 13.3658 12.3701 13.4534 12.3701 13.5409C12.3701 15.6853 12.721 17.786 13.4229 19.7116C14.6072 23.0814 16.6688 26.0573 19.3884 28.2455V13.2783H19.3007Z" fill="#FF3A00"/>
 </svg><span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
-  <span class="chip">v2.5.0</span>
+  <span class="chip">v2.5.1</span>
 </div>
 <nav class="tabs wrap" aria-label="Pages"><a href="index.html">Overview</a><a href="product-flow.html" aria-current="page" style="--acc:#2F8F84">Product flow</a><a href="design-flow.html" style="--acc:#7C3AED">Design flow</a><a href="dev-flow.html" style="--acc:#015C9A">Dev flow</a></nav>
 </header>
 <main class="wrap" id="main">
 
   <section class="hero plugin-hero">
-    <p class="kicker">v2.5.0 · 26 skills</p>
+    <p class="kicker">v2.5.1 · 26 skills</p>
     <h1>Product flow</h1>
     <p class="lead">User stories, ideation, PRDs, designs and prototypes, weekly reviews, standups, monthly reviews and QBRs, roadmaps, demo videos, and publishing to the product workspace site.</p>
     <div class="pair">
@@ -568,9 +568,9 @@ Claude: Covers 29 Nov to 13 Dec (Week 6).
           <span class="sk-title">Answer a data question</span><span class="sk-one">Turns a product question into a read-only SQL query for Metabase (or runs it, when read-only database access is set up), checks the result and…</span></summary>
         <div class="sk-body">
           
-          <h4>What it does</h4><p>Turns a product question into a read-only SQL query for Metabase (or runs it, when read-only database access is set up), checks the result and answers insight first with 1-3 charts. The first time, it learns the product&#39;s database into a reusable reference.</p><h4>Use it when</h4><ul><li>You need a number: how many, how much, a trend, a breakdown, a funnel.</li><li>You want to know if a released feature is working.</li><li>You need numbers for a review deck or QBR.</li><li>Nobody has written down how the product&#39;s database fits together yet.</li></ul>
-          <h4>Say</h4><ul class="say"><li><q>How many listings got floor plans last month?</q><button type="button" class="copy" data-copy="How many listings got floor plans last month?" aria-label="Copy How many listings got floor plans last month?">Copy</button></li><li><q>Write me a query for leads per compound in Q4</q><button type="button" class="copy" data-copy="Write me a query for leads per compound in Q4" aria-label="Copy Write me a query for leads per compound in Q4">Copy</button></li><li><q>Learn the IMS database</q><button type="button" class="copy" data-copy="Learn the IMS database" aria-label="Copy Learn the IMS database">Copy</button></li></ul>
-          <h4>What you get</h4><ul><li>The SQL in one block, with steps to run it in Metabase (or the result, in direct mode).</li><li>An answer in one line with the number, 2-3 bullets and 1-3 charts, each number tagged Verified or Assumed.</li><li>A database reference in <code>product-workspace/references/db/</code> that grows each time.</li><li>On request, an analysis page in <code>product-workspace/outputs/analytics/&lt;topic&gt;/</code>.</li></ul><h4>Example</h4><pre class="term"><code>You: Is the floor plan library working?
+          <h4>What it does</h4><p>Turns a product question into a read-only SQL query for Metabase (or runs it, when read-only database access is set up), checks the result and answers insight first with 1-3 charts. The first time, it learns the product&#39;s database into a reusable reference.</p><h4>Use it when</h4><ul><li>You need a number: how many, how much, a trend, a breakdown, a funnel.</li><li>You want to know if a released feature is working.</li><li>You want usage: how many users opened, clicked or used something (from Mixpanel).</li><li>You need numbers for a review deck or QBR.</li><li>Nobody has written down how the product&#39;s database fits together yet.</li></ul>
+          <h4>Say</h4><ul class="say"><li><q>How many listings got floor plans last month?</q><button type="button" class="copy" data-copy="How many listings got floor plans last month?" aria-label="Copy How many listings got floor plans last month?">Copy</button></li><li><q>Write me a query for leads per compound in Q4</q><button type="button" class="copy" data-copy="Write me a query for leads per compound in Q4" aria-label="Copy Write me a query for leads per compound in Q4">Copy</button></li><li><q>Learn the IMS database</q><button type="button" class="copy" data-copy="Learn the IMS database" aria-label="Copy Learn the IMS database">Copy</button></li><li><q>How many brokers used the delivery-date filter this week?</q><button type="button" class="copy" data-copy="How many brokers used the delivery-date filter this week?" aria-label="Copy How many brokers used the delivery-date filter this week?">Copy</button></li></ul>
+          <h4>What you get</h4><ul><li>The SQL in one block, with steps to run it in Metabase (or the result, in direct mode).</li><li>For usage questions: the Mixpanel report to build, step by step (or the result, with the Mixpanel connector).</li><li>An answer in one line with the number, 2-3 bullets and 1-3 charts, each number tagged Verified or Assumed.</li><li>A database reference in <code>product-workspace/references/db/</code> that grows each time.</li><li>On request, an analysis page in <code>product-workspace/outputs/analytics/&lt;topic&gt;/</code>.</li></ul><h4>Example</h4><pre class="term"><code>You: Is the floor plan library working?
 
 Claude: Metric: share of active listings with a floor plan, before vs after 14 Oct.
 -- SQL (run in Metabase → New → SQL query → paste → Download CSV)

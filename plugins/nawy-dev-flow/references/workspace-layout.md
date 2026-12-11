@@ -34,11 +34,12 @@ Paths in the config always win (older setups such as `~/dev/ims` keep working).
 |---|---|
 | `stories/`, `ideation/`, `prds/` | product story, ideate, prd; dev `start` story drafts → `stories/` |
 | `designs/`, `prototypes/`, `visual-specs/` | product design, visual-spec |
-| `reviews/`, `standups/`, `monthly/`, `qbr/`, `quarter-plans/`, `roadmap/` | product review, standup, monthly-review, qbr, quarter-plan, roadmap |
+| `reviews/`, `standups/`, `monthly/`, `qbr/`, `quarter-plans/`, `roadmap/` | product weekly-review, standup, monthly-review, qbr, quarter-plan, roadmap |
 | `analytics/`, `mixpanel/`, `backlog/` | product analytics, mixpanel-audit, backlog-grooming |
 | `announcements/`, `videos/`, `ai/`, `improve-flow/` | product release-announce, demo-video, ai-opportunities, improve-flow (both plugins) |
+| `meetings/`, `sprints/`, `updates/`, `research/` | product meeting-notes, sprint-plan, status-update, research |
 | `briefs/` | one-pagers that fit nowhere else |
-| `bugs/` | dev diagnose, bug-scan, bug-fix |
+| `bugs/` | product bug-report; dev diagnose, bug-scan, bug-fix |
 | `uat/` | dev uat-start (when kept) |
 | `code-reviews/` | dev review (when kept) |
 | `health/`, `architecture/`, `ai-audit/` | dev health, architecture, ai-audit |

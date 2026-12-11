@@ -291,6 +291,7 @@ function page(D) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Nawy Plugins for Claude Code</title>
 <meta name="description" content="Product, design and dev flows for Nawy's product squad in Claude Code: every skill, what to type, what you get.">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -36,7 +36,7 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       },
-      "description": "Third party (Dietrich Gebert): the smallest change that works. Used by nawy-dev-flow while coding.",
+      "description": "Third party (Dietrich Gebert): the smallest change that works. Used by nawy-dev-flow: start, bug-fix and architecture while coding (ponytail) · review (ponytail-review).",
       "category": "development"
     },
     {
@@ -45,7 +45,7 @@
         "source": "url",
         "url": "https://github.com/mattpocock/skills.git"
       },
-      "description": "Third party (Matt Pocock): grilling, to-spec, TDD, code review, diagnosing bugs. Used by nawy-dev-flow start, end, health and diagnose.",
+      "description": "Third party (Matt Pocock): grilling, to-spec, TDD, code review, diagnosing bugs, codebase design. Used by nawy-dev-flow: start (grill-with-docs and to-spec for a bigger story with open questions, tdd when the repo has tests) · review (code-review against the story) · bug-fix (tdd: the failing test first) · diagnose and health (diagnosing-bugs) · health and architecture (codebase-design, improve-codebase-architecture, which you type yourself) · architecture (domain-modeling). Each step falls back to a built-in when it is not installed.",
       "category": "development"
     },
     {
@@ -55,7 +55,7 @@
         "url": "https://github.com/pbakaus/impeccable.git",
         "path": "plugin"
       },
-      "description": "Third party (Paul Bakaus): frontend design quality (polish, audit, critique). Used by nawy-product-flow design, nawy-design-flow system and any UI work.",
+      "description": "Third party (Paul Bakaus): frontend design quality (polish, audit, critique). Used by nawy-product-flow design · nawy-design-flow system · nawy-dev-flow start and review for any UI change.",
       "category": "design"
     }
   ]

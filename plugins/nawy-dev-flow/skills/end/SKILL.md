@@ -111,5 +111,10 @@ Slack single asterisks for bold. No Slack connector → give them the message to
 1. The story's Development field (`jira.developmentField`) should list the branch and PRs (can lag a minute).
 2. `node scripts/dev-flow.mjs end <folder>`: stops the apps and removes the copies; refuses with anything unsaved or
    unpushed. Never work around a refusal. The branch stays: `start <folder> <branch>` resumes.
+   Before it, ask once: remove the copies (recommended) / keep them so Claude can answer review comments (tip below).
 3. Report: PR links, story link, reviewer messaged, anything waiting on them (conflicts, migration first, untested
    parts). Last line: copies removed, or kept with the reason.
+4. Optional tip, one line, never run it for them: "Want Claude to handle the tech lead's comments and failed checks
+   while you wait? Open a new session in the copy's folder (`<copy path>`; removed copies come back with
+   `/nawy-dev-flow:start <folder> <branch>`) and type `/steward leave conflicts with <pr branch> and product questions
+   to me`. It never merges." Only a person can start `/steward`.

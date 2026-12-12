@@ -134,14 +134,14 @@ h2.cat:first-child{margin-top:8px}
 <path d="M26.4498 10.2151C28.9063 10.2151 30.8802 8.24572 30.8802 5.79495V1.33105H26.4498C23.9934 1.33105 22.0195 3.30042 22.0195 5.75119C22.0195 8.20195 23.9934 10.2151 26.4498 10.2151Z" fill="#7DCBC1"/>
 <path d="M19.3007 13.2783H12.3701C12.3701 13.3658 12.3701 13.4534 12.3701 13.5409C12.3701 15.6853 12.721 17.786 13.4229 19.7116C14.6072 23.0814 16.6688 26.0573 19.3884 28.2455V13.2783H19.3007Z" fill="#FF3A00"/>
 </svg><span class="brand-sep" aria-hidden="true"></span><span>Plugins</span></a>
-  <span class="chip">v2.5.2</span>
+  <span class="chip">v2.5.3</span>
 </div>
 <nav class="tabs wrap" aria-label="Pages"><a href="index.html">Overview</a><a href="product-flow.html" style="--acc:#2F8F84">Product flow</a><a href="design-flow.html" style="--acc:#7C3AED">Design flow</a><a href="dev-flow.html" aria-current="page" style="--acc:#015C9A">Dev flow</a></nav>
 </header>
 <main class="wrap" id="main">
 
   <section class="hero plugin-hero">
-    <p class="kicker">v2.5.2 · 23 skills</p>
+    <p class="kicker">v2.5.3 · 23 skills</p>
     <h1>Dev flow</h1>
     <p class="lead">Blank Mac to a PR: onboarding and access for any Nawy product, story to its own running worktree copy, review and verification, PR for the tech lead. Plus UAT, bug scan and fix, architecture, health and AI audits, help. Never merges.</p>
     <div class="pair">
@@ -224,7 +224,7 @@ You: yes
 Claude: PRs: nawy-inventory-backend#812, nawy-inventory-frontend#1430 (linked to each other)
 Story → Code Review ✓ · reviewer messaged ✓ · copies removed, branch kept</code></pre>
           <h4>Steps</h4><ol><li>Lists what changed in each copy against its base branch.</li><li>Commits leftovers, runs the repo checks and the <a class="skref" href="dev-flow.html#nawy-dev-flow/review"><code>review</code></a> skill; fixes what is real.</li><li>Completes the Jira story from what was really built; takes screenshots of changed screens.</li><li>Shows one summary and waits for your yes.</li><li>Pushes, opens the PRs, links them, moves the story, messages the reviewer.</li><li>Removes the copies and reports the links.</li></ol>
-          <h4>Good to know</h4><ul><li>Never merges, approves, force-pushes or pushes to staging, testing, main or prod.</li><li>Conflicts with the PR branch are listed for the reviewer, never resolved by merging it in.</li><li>Over ~400 changed lines in a repo → it offers to split into smaller PRs.</li><li>How the PR looks and where it goes → <a class="skref" href="dev-flow.html#nawy-dev-flow/help-pr"><code>help-pr</code></a>.</li></ul>
+          <h4>Good to know</h4><ul><li>Never merges, approves, force-pushes or pushes to staging, testing, main or prod.</li><li>Conflicts with the PR branch are listed for the reviewer, never resolved by merging it in.</li><li>Over ~400 changed lines in a repo → it offers to split into smaller PRs.</li><li>How the PR looks and where it goes → <a class="skref" href="dev-flow.html#nawy-dev-flow/help-pr"><code>help-pr</code></a>.</li><li>Optional: to let Claude answer the tech lead&#39;s comments and fix failed checks while you wait, keep the copy, open a session in it and type <code>/steward</code>. It never merges; product questions in comments still come to you.</li></ul>
           <p class="who">For: PM</p>
         </div>
       </details>

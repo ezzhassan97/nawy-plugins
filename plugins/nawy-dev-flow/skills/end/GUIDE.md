@@ -46,3 +46,5 @@ Story → Code Review ✓ · reviewer messaged ✓ · copies removed, branch kep
 - Conflicts with the PR branch are listed for the reviewer, never resolved by merging it in.
 - Over ~400 changed lines in a repo → it offers to split into smaller PRs.
 - How the PR looks and where it goes → `help-pr`.
+- Optional: to let Claude answer the tech lead's comments and fix failed checks while you wait, keep the copy, open
+  a session in it and type `/steward`. It never merges; product questions in comments still come to you.

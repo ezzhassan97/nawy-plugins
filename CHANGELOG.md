@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.3 — 2026-12-12
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- `end` asks whether to keep the copies, and ends with an optional tip: open a session in the copy and type
+  `/steward` so Claude answers the tech lead's comments and fixes failed checks while you wait. It never merges;
+  conflicts and product questions stay with the reviewer and you.
+
 ## 2.5.2 — 2026-12-12
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

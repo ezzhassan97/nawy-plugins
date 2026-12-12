@@ -25,6 +25,7 @@ A lesson about a product-flow skill (story, design, prd…) → `nawy-product-fl
 | how a skill should behave | that skill's `SKILL.md` |
 | a config key | `plugins/<plugin>/references/nawy-config.md` in **all three** plugins (identical) + the setup that asks it |
 | a new product with no profile | a new `profiles/<product>.json` from that person's `dev-flow.json`, no secrets |
+| a whole new skill | `plugins/<plugin>/skills/<name>/`: written with Claude Code's `skill-creator` skill when installed (draft, test prompts, tune the description), plus its `GUIDE.md` (`CONTRIBUTING.md`) |
 
 ## 3. The edit
 

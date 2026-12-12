@@ -30,6 +30,8 @@ Short and visual. Never more than one screen.
   more."
 - A topic → read `topics/<topic>.md` and show it as it is (`product`, `planning`, `analytics`, `design`).
 - No config (`~/.claude/nawy/config.json`) → say so first and offer `setup`.
+- Something not working (a command missing, a plugin not loading, a setting ignored) → run the built-in `doctor`
+  skill (`/doctor`) first, then `/reload-plugins`.
 
 ## Menu
 

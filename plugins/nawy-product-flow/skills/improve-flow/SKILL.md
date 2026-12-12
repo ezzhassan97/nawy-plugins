@@ -25,6 +25,8 @@ Find the plugins repo: `<root>/nawy-plugins` (default `~/nawy/nawy-plugins`) or 
 "<words>"`) → add to it or stop. Make the smallest change that carries the rule: replace a line rather than add a
 paragraph; keep `SKILL.md` under ~150 lines and its description's trigger words. Never secrets (passwords, tokens,
 account IDs, `.env` values) or personal data. Show the diff.
+A lesson that needs a **new skill**, not an edit → write it with Claude Code's `skill-creator` skill when installed
+(draft, test prompts, tune the description so it triggers), else by hand; then add its `GUIDE.md` (`CONTRIBUTING.md`).
 
 ## 3. Pull request (only on yes)
 

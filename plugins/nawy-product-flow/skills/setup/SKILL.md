@@ -36,6 +36,8 @@ Run `git --version`, `node --version`, `python3 --version`, `gh --version`, `ver
 Only git, Python and gh are needed by everyone; Node only for the JavaScript video renderer or your own site; Vercel
 CLI only for your own site. Missing → `references/install-guide.md` walks them through it, one tool at a time, with
 what it is for in one line. Never install without a yes; anything needing their password they type themselves.
+Then run Claude Code's built-in `doctor` skill (the person can also type `/doctor`): it checks Claude Code's own
+install and settings (duplicate installs, a settings file that stopped loading, broken skills). Fix only on yes.
 
 ## 2. Questions (one message, numbered, recommended first)
 

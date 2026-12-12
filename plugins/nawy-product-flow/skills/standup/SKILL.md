@@ -40,4 +40,6 @@ brief anywhere without a yes. Product: named, else the config's first.
 - **Shipped**: one line; only what was Released or merged to the prod branch ("Ready for Deployment" is not shipped).
 - Issue keys as links (`https://nawy.atlassian.net/browse/<KEY>-<n>`). Names from Jira; no emails or phone numbers.
 
-Want it every morning? Offer a scheduled task that runs this skill (Sun–Thu, 30 min before standup); create it only on yes.
+Want it every morning? Offer a scheduled task that runs this skill (Sun–Thu, 30 min before standup, the time they
+pick): with Claude Code's built-in `schedule` skill (`/schedule`), or in the desktop app's Scheduled tasks. Create it
+only on yes, and say how to pause or delete it.

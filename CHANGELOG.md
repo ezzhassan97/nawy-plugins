@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.2 — 2026-12-12
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- Uses Claude Code's own tools where they fit: `setup` runs the built-in `doctor` check after the tool check, and
+  `help` points to `/doctor` when something isn't working; `standup` offers a daily run with `/schedule` (or the
+  desktop app's Scheduled tasks); both `improve-flow` skills write a brand-new skill with `skill-creator`.
+
 ## 2.5.1 — 2026-12-11
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Sets a Nawy product person up to build in a product's real repos, from a blank Mac - checks the machine and installs what is missing with their OK (Homebrew, git, Node, Yarn, Python, gh, jq, OpenVPN, Docker, MySQL client and Redis only if needed), asks repos (discovered), each repo's base and PR branch, reviewer, local database or staging tunnel and dev Jira defaults; reuses what nawy-product-flow:setup already saved; creates the folder layout, clones the repos, walks through access, writes ~/.claude/nawy/config.json and dev-flow.json, proves it with a test run. Use for "set me up to build", "I want to code", "clone the repos", to change a dev setting (repos, branches, reviewer, database), or when another nawy-dev-flow skill finds no config. Someone brand new ("I'm new") starts at nawy-product-flow:setup, which hands over here.
+description: Sets a Nawy product person up to build in a product's real repos, from a blank Mac or Windows PC - detects which, checks the machine and installs what is missing with their OK (Homebrew, git, Node, Yarn, Python, gh, jq, OpenVPN, Docker, MySQL client and Redis only if needed), asks repos (discovered), each repo's base and PR branch, reviewer, local database or staging tunnel and dev Jira defaults; reuses what nawy-product-flow:setup already saved; creates the folder layout, clones the repos, walks through access, writes ~/.claude/nawy/config.json and dev-flow.json, proves it with a test run. Use for "set me up to build", "I want to code", "clone the repos", to change a dev setting (repos, branches, reviewer, database), or when another nawy-dev-flow skill finds no config. Someone brand new ("I'm new") starts at nawy-product-flow:setup, which hands over here.
 ---
 
 # Setup (dev flow)
@@ -25,7 +25,7 @@ account, reviewer).
 Lets a product person build in the real Nawy repos without being a developer: one command gives you your own running copy of the product for a story, Claude builds with you, and one command checks the work and opens the pull request for the tech lead. Claude never merges.
 
 What it can do:
-- Set up a blank Mac and the repos, and get access (GitHub, VPN, database)
+- Set up a blank Mac or Windows PC and the repos, and get access (GitHub, VPN, database)
 - Start a story in its own copy, build, review, open the PR
 - Test stories on staging (UAT), check releases on production
 - Find and fix bugs, map and health-check the code, audit AI costs
@@ -42,17 +42,20 @@ Then say what setup will do (a few checks, one batch of questions, about 10 minu
 
 ## 1. The machine
 
-`sh ../../scripts/machine-check.sh`, then for each `missing` say in one line what it is and ask before installing:
-- **Homebrew** (installs everything else): they paste the official one-liner from https://brew.sh into Terminal
-  (it asks for their Mac password, which they type there, never here), then run its "Next steps" lines.
-- **git** (keeps code history): `xcode-select --install` (a Mac pop-up; ~5 min).
-- **Node.js** 18+ with npm (runs the apps): `brew install node`. **Python 3** (some repos): `brew install python`.
-- **gh** (talks to GitHub): `brew install gh`. **jq** (reads JSON for the safety hook): `brew install jq`.
+`sh ../../scripts/machine-check.sh` (its first line says the OS: `mac` or `windows`), then for each `missing` say in
+one line what it is and ask before installing, with that OS's command from `../../references/os.md` (the only place
+the Mac and Windows commands differ; everything after this step is the same on both). Installers that ask for the
+computer's password or an admin "Yes" are run by the person, never typed here.
+- **The installer**: Homebrew on a Mac, `winget` on Windows.
+- **git** (keeps code history; on Windows it brings Git Bash, which Claude Code needs).
+- **Node.js** 18+ with npm (runs the apps). **Python 3** (some repos).
+- **gh** (talks to GitHub). **jq** (reads JSON).
 - **Yarn** (installs packages in repos that use it, IMS included): `corepack enable` (comes with Node).
-- Only when the database choice needs them: **MySQL client** `brew install mysql@8.4`, **Redis** `brew install redis`.
-- **OpenVPN Connect** (non-prod network): `brew install --cask openvpn-connect`, only if the product needs the VPN.
-- **Docker / OrbStack** (containers): only if a repo needs `docker-compose*.yml` to run locally;
-  `brew install --cask orbstack` (lighter on a Mac). **AWS CLI**: only if the access step says so.
+- Only when the database choice needs them: a local **MySQL** and **Redis** (Mac: Homebrew; Windows: Docker
+  containers, so Docker too).
+- **OpenVPN Connect** (non-prod network), only if the product needs the VPN.
+- **Docker** (containers): only if a repo needs `docker-compose*.yml` to run locally, or on Windows for the local
+  databases. **AWS CLI**: only if the access step says so.
 - Recommended plugins: `claude plugin install ponytail@nawy`, `mattpocock-skills@nawy`, `impeccable@nawy` (and
   `nawy-product-flow@nawy` if missing); they load next session. Save them in `thirdParty`.
 

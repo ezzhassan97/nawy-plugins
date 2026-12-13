@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // nawy-dev-flow: one private copy of every repo per piece of work, on its own branch and ports, so parallel
 // Claude sessions never switch each other's branches. Settings: dev-flow.json in the workspace (this script's
-// folder's parent). the setup skill copies this file into <workspace>/scripts/; Mac or Linux, Node 18+, no packages.
+// folder's parent). the setup skill copies this file into <workspace>/scripts/; Mac, Windows (Git Bash) or Linux, Node 18+,
+// no packages. Only the OS-dependent bits branch on WIN: port and process lookup, the shell, the VPN route, install hints.
 //
 //   node scripts/dev-flow.mjs start <folder> <branch>  end finished copies, then make or reuse .worktrees/<folder>-<repo>
 //                                                    on <branch> (a new branch starts from the latest origin/<base>)
@@ -14,9 +15,11 @@
 //   node scripts/dev-flow.mjs tunnels                  (re)start the SSH tunnels in dev-flow.json (VPN fallback)
 //   node scripts/dev-flow.mjs doctor                   check tools, clones, .env files, tunnels and the local database
 //   node scripts/dev-flow.mjs sql "<query>"            read-only query for a UAT check (dev-flow.json "db", main clone's .env)
+//   node scripts/dev-flow.mjs port <port>              is something listening on this local port (Mac, Windows, Linux); no connection
 import {execFileSync, spawn} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import {homedir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -29,15 +32,16 @@ function die(msg) {
 	console.error(`✗ ${msg}`);
 	process.exit(1);
 }
-const USAGE = () => console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).join('\n'));
+const USAGE = () => console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 18).join('\n'));
 if (['-h', '--help', 'help', undefined].includes(process.argv[2])) {
 	USAGE();
 	process.exit(0);
 }
-if (!existsSync(CONFIG)) die(`no dev-flow.json in ${ROOT} — run /nawy-dev-flow:setup first`);
-const cfg = JSON.parse(readFileSync(CONFIG, 'utf8'));
+if (!existsSync(CONFIG) && process.argv[2] !== 'port') die(`no dev-flow.json in ${ROOT} — run /nawy-dev-flow:setup first`);
+const cfg = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {repos: []};
 const branches = {base: 'main', uat: 'staging', ...cfg.branches};
 
+const WIN = process.platform === 'win32';
 const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts}).trim();
 const git = (dir, ...args) => sh('git', ['-C', dir, ...args]);
 const tryGit = (dir, ...args) => {
@@ -47,8 +51,20 @@ const tryGit = (dir, ...args) => {
 		return null;
 	}
 };
+// Windows: PIDs listening on a TCP port, from netstat (lines like "TCP  [::]:3000  [::]:0  LISTENING  1234").
+const winListeners = (port) => {
+	try {
+		return sh('netstat', ['-ano', '-p', 'TCP']).split(/\r?\n/).concat(sh('netstat', ['-ano', '-p', 'TCPv6']).split(/\r?\n/))
+			.map((l) => l.trim().split(/\s+/))
+			.filter((c) => c[0] === 'TCP' && c[3] === 'LISTENING' && c[1].endsWith(`:${port}`))
+			.map((c) => Number(c[4]));
+	} catch {
+		return [];
+	}
+};
 // Only ever the local listener: connecting through a tunnel to "check" it counts as a failed database login.
 const listening = (port) => {
+	if (WIN) return winListeners(port).length > 0;
 	try {
 		sh('lsof', ['-nP', `-iTCP:${port}`, '-sTCP:LISTEN']);
 		return true;
@@ -56,6 +72,22 @@ const listening = (port) => {
 		return false;
 	}
 };
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+// The shell for commands from dev-flow.json ("yarn-*.cjs" needs a POSIX shell's globbing). Windows: Git Bash, which
+// Claude Code itself needs there; never C:\Windows\System32\bash.exe (that is WSL, a different machine).
+let shellPath;
+const posixShell = () => {
+	if (shellPath) return shellPath;
+	if (!WIN) return (shellPath = 'sh');
+	const found = [process.env.CLAUDE_CODE_GIT_BASH_PATH];
+	try {
+		for (const g of sh('where', ['git']).split(/\r?\n/)) for (const up of [2, 3]) found.push(join(g.trim(), ...Array(up).fill('..'), 'bin', 'bash.exe'));
+	} catch {}
+	shellPath = found.find((b) => b && existsSync(b)) ?? die('Git Bash not found: install Git for Windows (winget install --id Git.Git -e), then open a new terminal');
+	return shellPath;
+};
+// A dev-flow.json value that differs per OS: a plain string, or {"mac": …, "windows": …}.
+const forOs = (v) => (v && typeof v === 'object' ? (WIN ? v.windows : v.mac) ?? v.mac ?? v.windows : v);
 const baseOf = (repo) => repo.base ?? branches.base;
 const clone = (repo) => join(ROOT, repo.clone);
 const copy = (folder, repo) => join(WT, `${folder}-${repo.name}`);
@@ -91,9 +123,9 @@ function tunnels() {
 			console.log(`  tunnel ${t.port} (${t.name}): up`);
 			continue;
 		}
-		spawn('ssh', ['-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3', '-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes', '-N', t.via, '-L', `${t.port}:${t.to}`], {detached: true, stdio: 'ignore'}).unref();
+		spawn('ssh', ['-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3', '-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes', '-N', t.via, '-L', `${t.port}:${t.to}`], {detached: true, stdio: 'ignore', windowsHide: true}).unref();
 		const wait = (s) => {
-			for (let i = 0; i < s && !listening(t.port); i++) sh('sleep', ['1']);
+			for (let i = 0; i < s && !listening(t.port); i++) sleep(1000);
 			return listening(t.port);
 		};
 		if (wait(15)) {
@@ -103,7 +135,7 @@ function tunnels() {
 		// Bastion unreachable → straight to the database through the VPN, when the VPN routes its host. Checks the
 		// route only, never a connection. "vpn": false in the tunnel turns this off.
 		if (t.vpn !== false && viaVpn(t.to.split(':')[0])) {
-			spawn(process.execPath, [fileURLToPath(import.meta.url), 'forward', String(t.port), t.to], {detached: true, stdio: 'ignore'}).unref();
+			spawn(process.execPath, [fileURLToPath(import.meta.url), 'forward', String(t.port), t.to], {detached: true, stdio: 'ignore', windowsHide: true}).unref();
 			if (wait(5)) {
 				console.log(`  tunnel ${t.port} (${t.name}): up via VPN`);
 				continue;
@@ -113,9 +145,15 @@ function tunnels() {
 	}
 }
 
-// macOS: does the route to this host go through a VPN interface (utun)? Never opens a connection.
+// Does the route to this host go through a VPN interface (macOS utun, Windows OpenVPN/TAP/Wintun adapter)? Never opens
+// a connection.
 function viaVpn(host) {
+	if (!/^[A-Za-z0-9.-]+$/.test(host)) return false;
 	try {
+		if (WIN) {
+			const ps = `$ip = (Resolve-DnsName -Name '${host}' -Type A -ErrorAction Stop | Where-Object IPAddress | Select-Object -First 1).IPAddress; (Find-NetRoute -RemoteIPAddress $ip | Where-Object InterfaceAlias | Select-Object -First 1).InterfaceAlias`;
+			return /openvpn|tap|wintun|tun/i.test(sh('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps]));
+		}
 		const ip = sh('dscacheutil', ['-q', 'host', '-a', 'name', host]).match(/ip_address: (\S+)/)?.[1];
 		return !!ip && /interface: utun/.test(sh('route', ['-n', 'get', ip]));
 	} catch {
@@ -138,10 +176,10 @@ async function forward(port, target) {
 // What the backend needs before it starts: the local database, and the guards from /nawy-dev-flow:setup (e.g. holding the
 // scheduled jobs' locks so a local backend never runs them against shared data).
 function guards() {
-	if (cfg.localDb) console.log(`  local database (${cfg.localDb.name ?? cfg.localDb.port}): ${listening(cfg.localDb.port) ? 'up' : `not running — ${cfg.localDb.start ?? 'start it'}`}`);
+	if (cfg.localDb) console.log(`  local database (${cfg.localDb.name ?? cfg.localDb.port}): ${listening(cfg.localDb.port) ? 'up' : `not running — ${forOs(cfg.localDb.start) ?? 'start it'}`}`);
 	for (const g of cfg.startGuards ?? []) {
 		try {
-			console.log(`  ${g.name}: ${sh('sh', ['-c', g.run], {cwd: ROOT}).split('\n').at(-1) || 'ok'}`);
+			console.log(`  ${g.name}: ${sh(posixShell(), ['-c', forOs(g.run)], {cwd: ROOT}).split('\n').at(-1) || 'ok'}`);
 		} catch (e) {
 			console.log(`  ${g.name}: FAILED — ${(e.stderr || e.message).trim().split('\n').at(-1)}; don't start the backend until it passes`);
 		}
@@ -164,7 +202,7 @@ function launchEntries(folder, ports) {
 	for (const r of ports ? cfg.repos.filter((r) => r.preview && r.start) : []) {
 		data.configurations.push({
 			name: `${folder}-${r.name}`,
-			runtimeExecutable: 'sh',
+			runtimeExecutable: posixShell(),
 			runtimeArgs: ['-c', `cd .worktrees/${folder}-${r.name} && ${fill(r.start, ports, r.name)}`],
 			port: ports[r.name],
 		});
@@ -211,7 +249,7 @@ function install(folder, r) {
 	// ponytail: a full install per copy (minutes, disk); sharing the main clone's node_modules needs per-tool cache fixes
 	if (r.install && !existsSync(join(copy(folder, r), 'node_modules'))) {
 		console.log(`  ${r.name}: installing (${r.install}) …`);
-		execFileSync('sh', ['-c', r.install], {cwd: copy(folder, r), stdio: ['ignore', 'ignore', 'inherit']});
+		execFileSync(posixShell(), ['-c', r.install], {cwd: copy(folder, r), stdio: ['ignore', 'ignore', 'inherit']});
 	}
 }
 
@@ -253,8 +291,10 @@ function add(folder, name) {
 	console.log(`✓ added .worktrees/${folder}-${r.name}`);
 }
 
-// Every process whose working folder is inside dir (dev servers, watchers).
-function pidsIn(dir) {
+// Every process whose working folder is inside dir (dev servers, watchers). Windows has no cheap per-process working
+// folder, so there it is the processes listening on the copy's port (its dev server; a watcher without a port is missed).
+function pidsIn(dir, port) {
+	if (WIN) return port ? winListeners(port).filter((p) => p && p !== process.pid) : [];
 	let out = '';
 	try {
 		out = sh('lsof', ['-a', '-d', 'cwd', '-Fpn']);
@@ -292,7 +332,7 @@ function end(folder) {
 	for (const r of present) {
 		const wt = copy(folder, r);
 		const branch = git(wt, 'branch', '--show-current');
-		for (const pid of pidsIn(wt)) {
+		for (const pid of pidsIn(wt, readJson(portsFile(folder), {})[r.name])) {
 			try {
 				process.kill(pid);
 			} catch {}
@@ -324,7 +364,7 @@ function prune(skip) {
 			const branch = git(wt, 'branch', '--show-current');
 			let n;
 			if (git(wt, 'status', '--porcelain')) why = `${r.name} has unsaved changes`;
-			else if (pidsIn(wt).length) why = `${r.name} is running`;
+			else if (pidsIn(wt, readJson(portsFile(folder), {})[r.name]).length) why = `${r.name} is running`;
 			else if ((n = aheadOf(wt, r))) why = `${r.name} has ${n} commit(s) only on this computer`;
 			else {
 				const states = tryGh(['pr', 'list', '--repo', r.github, '--head', branch, '--state', 'all', '--json', 'state', '-q', '[.[].state] | unique | join(",")'], env);
@@ -407,9 +447,10 @@ function doctor() {
 			return false;
 		}
 	};
-	check(has('git'), 'git', 'install the Xcode command line tools: xcode-select --install');
-	check(Number(process.versions.node.split('.')[0]) >= 18, `node ${process.versions.node}`, 'install Node 18+ from nodejs.org');
-	check(has('gh'), 'GitHub command-line tool (gh)', 'brew install gh, then gh auth login');
+	const fix = (mac, windows) => (WIN ? windows : mac);
+	check(has('git'), 'git', fix('install the Xcode command line tools: xcode-select --install', 'winget install --id Git.Git -e (it brings Git Bash)'));
+	check(Number(process.versions.node.split('.')[0]) >= 18, `node ${process.versions.node}`, fix('brew install node', 'winget install --id OpenJS.NodeJS.LTS -e'));
+	check(has('gh'), 'GitHub command-line tool (gh)', `${fix('brew install gh', 'winget install --id GitHub.cli -e')}, then gh auth login`);
 	if (cfg.github?.account) check(has('gh', ['auth', 'token', '--user', cfg.github.account]), `gh signed in as ${cfg.github.account}`, `gh auth login, with the ${cfg.github.account} account`);
 	for (const r of cfg.repos) {
 		const c = clone(r);
@@ -417,9 +458,9 @@ function doctor() {
 		check(remote?.includes(r.github), `${r.name}: ${r.clone}/ is a clone of ${r.github}`, `git clone https://github.com/${r.github}.git ${c}`);
 		if (remote) check(existsSync(join(c, r.envFile ?? '.env')), `${r.name}: ${r.envFile ?? '.env'}`, 'ask your tech lead for the local .env file');
 	}
-	if (cfg.tunnels?.length) check(['id_ed25519.pub', 'id_rsa.pub'].some((k) => existsSync(join(process.env.HOME, '.ssh', k))), 'an SSH key (~/.ssh)', 'ssh-keygen -t ed25519, then have the public key added to the bastion');
+	if (cfg.tunnels?.length) check(['id_ed25519.pub', 'id_rsa.pub'].some((k) => existsSync(join(homedir(), '.ssh', k))), 'an SSH key (~/.ssh)', 'ssh-keygen -t ed25519, then have the public key added to the bastion');
 	for (const t of cfg.tunnels ?? []) check(listening(t.port), `tunnel ${t.port} (${t.name})`, 'node scripts/dev-flow.mjs tunnels');
-	if (cfg.localDb) check(listening(cfg.localDb.port), `local database (${cfg.localDb.name ?? cfg.localDb.port})`, cfg.localDb.start ?? 'start it');
+	if (cfg.localDb) check(listening(cfg.localDb.port), `local database (${cfg.localDb.name ?? cfg.localDb.port})`, forOs(cfg.localDb.start) ?? 'start it');
 	console.log(bad ? `✗ ${bad} to fix` : '✓ all good');
 }
 
@@ -464,5 +505,6 @@ switch (cmd) {
 	case 'forward': need(2, 'forward <local port> <host:port>'); await forward(a, b); break;
 	case 'doctor': doctor(); break;
 	case 'sql': need(1, 'sql "<query>"'); await sql(a); break;
+	case 'port': need(1, 'port <port>'); console.log(listening(Number(a)) ? `${a}: listening` : `${a}: free`); break;
 	default: USAGE(); process.exit(1);
 }

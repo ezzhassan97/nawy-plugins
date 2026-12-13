@@ -81,7 +81,7 @@ Kept as a file only if they ask: `<product-workspace>/outputs/uat/<date>-<KEY>-<
 Per approved finding, a Sub-task under the story: summary `[Bug] <Area>: <what's wrong>`, assignee = the story's
 assignee, the agreed priority, labels `["<KEY>-<n>", "bug"]`, `contentFormat: "html"`:
 ```html
-<p>Staging (<repo> <code>abc1234</code>, …), Chrome/macOS. Found testing <KEY>-<n>.</p>
+<p>Staging (<repo> <code>abc1234</code>, …), <browser>/<OS>. Found testing <KEY>-<n>.</p>
 <p><strong>Steps</strong></p><ol><li>…</li></ol>
 <p><strong>Expected:</strong> …</p>
 <p><strong>Actual:</strong> …</p>

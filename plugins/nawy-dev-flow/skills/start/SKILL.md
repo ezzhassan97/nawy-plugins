@@ -45,7 +45,7 @@ and suggest the fix.
 ## 3. Start the apps and prove the data flows, before reporting
 
 Never say "ready" until all pass:
-1. **Database**: the `db` skill's Check section. Never test a tunnel by connecting through it (`lsof -iTCP:<port> -sTCP:LISTEN`
+1. **Database**: the `db` skill's Check section. Never test a tunnel by connecting through it (`node scripts/dev-flow.mjs port <port>`
    only). FAILED tunnel → `node scripts/dev-flow.mjs tunnels` once more; still failing → ask them to connect the VPN.
 2. **Backends**: port already listening → skip. Else start in the background (`run_in_background`) with the printed
    command, log to the scratchpad, wait for the port or an error, then `curl localhost:<port><health>` → 200.

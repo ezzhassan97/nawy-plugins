@@ -138,7 +138,7 @@
       "name": "local MySQL (optional, recommended)",
       "localPort": 3307,
       "kind": "mysql",
-      "access": "Homebrew mysql@8.4 on 127.0.0.1:3307, same version and sql_mode as staging, filled from a read-only dump of staging. Schema experiments and migrations run here only."
+      "access": "MySQL 8.4 on 127.0.0.1:3307 (Mac: Homebrew mysql@8.4; Windows: the Docker container local-mysql), same version and sql_mode as staging, filled from a read-only dump of staging. Schema experiments and migrations run here only."
     }
   ],
   "access": {
@@ -154,10 +154,10 @@
     {
       "name": "cron locks",
       "run": "sh scripts/ims-cron-locks.sh ims-backend",
-      "why": "A local backend runs the scheduled jobs against shared staging data unless their Redis leader locks are held. Needs local Redis (brew services start redis)."
+      "why": "A local backend runs the scheduled jobs against shared staging data unless their Redis leader locks are held. Needs local Redis (Mac: brew services start redis; Windows: docker start local-redis)."
     }
   ],
-  "neverProbe": "Never check a tunnel by connecting through it (nc -z, a client that doesn't log in): staging MySQL counts each as a failed login and blocks the bastion after ~100. Check only the local listener: lsof -iTCP:<port> -sTCP:LISTEN.",
+  "neverProbe": "Never check a tunnel by connecting through it (nc -z, a client that doesn't log in): staging MySQL counts each as a failed login and blocks the bastion after ~100. Check only the local listener: node scripts/dev-flow.mjs port <port>.",
   "codeReference": "The owner's ims-code-reference skill (in the ims-nawy workspace .claude/skills/) holds the tech lead's rules learned from pre-merge fixes: limits, AI caps, Mongo, migrations, S3. If the person has it, read it before writing IMS code.",
   "designSystem": "The frontend's own components (MUI theme, shared page tabs, breadcrumbs, menus, cards, tables). Design artifacts follow the IMS Design artifact's DS boards; never invent pieces.",
   "prototype": "https://ims-nawy-prototype.vercel.app (Next.js, shadcn, mocked data; the design lab before anything reaches the real IMS)."

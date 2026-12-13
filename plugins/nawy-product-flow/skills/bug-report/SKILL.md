@@ -11,7 +11,7 @@ ask the product (IMS, E-realty or Listing) and go on, and suggest `setup` once a
 
 ## 1. Understand
 
-From the description, screenshot or recording (`../story/scripts/video_frames.swift` for a video): where it
+From the description, screenshot or recording (for a video, the frames as the `story` skill takes them: Swift on a Mac, ffmpeg on Windows): where it
 happens (page, environment: production / staging / local), what was done, what happened, what should happen, who
 is affected and how often. Ask once, in one message, only what is missing for someone to reproduce it.
 

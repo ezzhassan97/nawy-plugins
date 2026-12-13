@@ -1,7 +1,7 @@
 {
   "name": "nawy-dev-flow",
-  "version": "2.5.3",
-  "description": "Build in any Nawy product's real repos as a product person, from a blank Mac: onboarding and access, one folder layout, start a story in its own worktree copy running locally, follow each repo's conventions, review and verify, and end in a PR for the tech lead. Plus UAT, bug scan and bug fix, architecture maps, health and AI audits, help topics and a learn loop. Never merges, never pushes to protected branches, never migrates outside local.",
+  "version": "2.6.0",
+  "description": "Build in any Nawy product's real repos as a product person, from a blank Mac or Windows PC: onboarding and access, one folder layout, start a story in its own worktree copy running locally, follow each repo's conventions, review and verify, and end in a PR for the tech lead. Plus UAT, bug scan and bug fix, architecture maps, health and AI audits, help topics and a learn loop. Never merges, never pushes to protected branches, never migrates outside local.",
   "author": {
     "name": "Ezz Hassan"
   },

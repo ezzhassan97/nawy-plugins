@@ -16,8 +16,8 @@ description: One-screen summary of the access a Nawy product person needs to bui
 
 - **SRE Bot** = a Slack app; open it from Apps in Slack's sidebar and type its `/` commands there.
 - **Secrets never go in the chat.** You paste passwords into the file Claude names; Claude only checks key names.
-- **Expired?** "password expired" → `/db-access` again; `ExpiredToken` → fresh AWS keys; VPN times out → allow
-  OpenVPN in Mac Login Items, else `/add-vpn-user` again.
+- **Expired?** "password expired" → `/db-access` again; `ExpiredToken` → fresh AWS keys; VPN times out → on a Mac allow
+  OpenVPN in Login Items, else `/add-vpn-user` again.
 
 Guided, with checks of what you already have: "walk me through access" (the `access` skill).
 Not sure which of these your product needs → ask your tech lead.

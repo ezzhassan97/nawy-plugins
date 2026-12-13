@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Safety net for every Bash command Claude runs while a nawy plugin is on (PreToolUse hook, hooks/hooks.json).
+// Safety net for every Bash (or, on Windows, PowerShell) command Claude runs while a nawy plugin is on (PreToolUse hook, hooks/hooks.json).
 // Blocks what the skills already forbid, in case a session drifts: merging or approving a PR, pushing to a protected
 // branch, merging a shared PR branch into a feature branch, deploying. Exit 2 = blocked, the reason goes to Claude.
 // Identical copy in both plugins (scripts/validate.sh checks). Self-check: node scripts/guard.mjs --test

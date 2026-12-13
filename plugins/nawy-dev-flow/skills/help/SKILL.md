@@ -10,7 +10,7 @@ description: Help for building in the repos with nawy-dev-flow - what the plugin
 Lets a product person build in the real Nawy repos without being a developer: one command gives you your own running copy of the product for a story, Claude builds with you, and one command checks the work and opens the pull request for the tech lead. Claude never merges.
 
 What it can do:
-- Set up a blank Mac and the repos, and get access (GitHub, VPN, database)
+- Set up a blank Mac or Windows PC and the repos, and get access (GitHub, VPN, database)
 - Start a story in its own copy, build, review, open the PR
 - Test stories on staging (UAT), check releases on production
 - Find and fix bugs, map and health-check the code, audit AI costs

@@ -4,7 +4,7 @@ category: Get started
 who: PM
 ---
 ## What it does
-Takes a Mac from zero to building in Nawy's real code. It checks and installs the tools (with your OK), asks a few multiple-choice questions about your product, clones the repos, walks you through access and proves it all works with a test run.
+Takes a Mac or Windows PC from zero to building in Nawy's real code. It checks and installs the tools (with your OK), asks a few multiple-choice questions about your product, clones the repos, walks you through access and proves it all works with a test run.
 ## Use it when
 - It is your first day building with Claude in a Nawy product
 - Another dev-flow command says it can't find your setup
@@ -15,7 +15,7 @@ Takes a Mac from zero to building in Nawy's real code. It checks and installs th
 - "Change the reviewer for the backend to none"
 - "I'm new and want to code in E-realty"
 ## What you get
-- The tools installed and GitHub signed in (on your Mac)
+- The tools installed and GitHub signed in (on your computer; Mac and Windows each get their own install commands)
 - The repos cloned into `~/nawy/<product>/repos/` with the folder layout around them
 - Your settings saved in `~/.claude/nawy/config.json` and `repos/dev-flow.json`
 - A passing test run and a 5-minute tour; optional shortcuts like `/jd-start`
@@ -24,7 +24,7 @@ Takes a Mac from zero to building in Nawy's real code. It checks and installs th
 You: set me up to build in IMS
 
 Claude: Machine check
-  ✓ git  ✓ Node 20  – gh (talks to GitHub)  – jq   → install gh and jq with Homebrew? (yes/no)
+  ✓ git  ✓ Node 20  – gh (talks to GitHub)  – jq   → install gh and jq with Homebrew (Mac) / winget (Windows)? (yes/no)
 ...
 Repos for IMS — please confirm
 | Repo     | New branches from | PRs go into | Reviewer   |

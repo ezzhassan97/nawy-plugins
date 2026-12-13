@@ -4,7 +4,7 @@ category: Access and data
 who: Everyone
 ---
 ## What it does
-The app you run on your laptop needs data to show. This connects it either to a local copy of the database on your Mac (safe to play with) or to staging's shared database through a secure tunnel (look, don't change). It also fixes "no data" errors and runs database structure changes, but only on your local copy.
+The app you run on your laptop needs data to show. This connects it either to a local copy of the database on your computer (safe to play with) or to staging's shared database through a secure tunnel (look, don't change). It also fixes "no data" errors and runs database structure changes, but only on your local copy.
 ## Use it when
 - Your local app shows no data or "connection refused"
 - You want a safe local copy to experiment on

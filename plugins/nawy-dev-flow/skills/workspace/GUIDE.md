@@ -4,7 +4,7 @@ category: Get started
 who: Everyone
 ---
 ## What it does
-Decides where everything lives on your Mac: one folder per product, with `repos/` for the code and `product-workspace/outputs/` for every file the plugins make, sorted by type. It tells any skill where to save, and tidies duplicates like `-v2` or `final` copies after you say yes.
+Decides where everything lives on your computer: one folder per product, with `repos/` for the code and `product-workspace/outputs/` for every file the plugins make, sorted by type. It tells any skill where to save, and tidies duplicates like `-v2` or `final` copies after you say yes.
 ## Use it when
 - You can't find a bug report or story Claude made last week
 - Your outputs folder is full of `-v2`, `final` and `copy` files

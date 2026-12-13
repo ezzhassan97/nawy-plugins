@@ -6,7 +6,7 @@ fail=0
 for p in . plugins/nawy-dev-flow plugins/nawy-product-flow plugins/nawy-design-flow; do
   echo "== $p"; claude plugin validate "$p" || fail=1
 done
-for f in references/nawy-config.md scripts/guard.mjs hooks/hooks.json; do
+for f in references/nawy-config.md references/os.md scripts/guard.mjs hooks/hooks.json; do
   for q in nawy-product-flow nawy-design-flow; do
     cmp -s "plugins/nawy-dev-flow/$f" "plugins/$q/$f" \
       || { echo "✗ $f differs between nawy-dev-flow and $q: keep them identical"; fail=1; }

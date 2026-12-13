@@ -1,5 +1,5 @@
 #!/bin/sh
-# nawy-dev-flow: read-only check of what a Mac has for building in Nawy repos and what access is in place.
+# nawy-dev-flow: read-only check of what this computer (Mac, or Windows in Git Bash) has for building in Nawy repos.
 # Prints one line per item: "ok", "missing" or "check". Installs nothing, reads no secrets (names only).
 # Used by the setup and access skills.   sh scripts/machine-check.sh [--help]
 case "$1" in -h|--help)
@@ -12,20 +12,35 @@ tool() { # name, version command, what it is for
   if has "$1"; then line ok "$1" "$(sh -c "$2" 2>&1 | head -1)"; else line missing "$1" "$3"; fi
 }
 
+# Only the OS-dependent parts branch: the installer, how git and Python are found, the OpenVPN app's place.
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) os=windows ;; Darwin) os=mac ;; *) os=linux ;; esac
+echo "== OS: $os"
 echo "== Tools"
-tool brew "brew --version" "Homebrew: installs the other tools"
-if xcode-select -p >/dev/null 2>&1 && has git; then line ok git "$(git --version)"; else line missing git "git: xcode-select --install"; fi
+if [ $os = windows ]; then
+  tool winget "winget --version" "winget: Windows' own installer (App Installer from the Microsoft Store)"
+  if has git; then line ok git "$(git --version)"; else line missing git "git + Git Bash: winget install --id Git.Git -e"; fi
+else
+  tool brew "brew --version" "Homebrew: installs the other tools"
+  if { [ $os != mac ] || xcode-select -p >/dev/null 2>&1; } && has git; then line ok git "$(git --version)"; else line missing git "git: xcode-select --install"; fi
+fi
 tool node "node --version" "Node.js: runs the apps and dev-flow.mjs (need 18+)"
 tool npm "npm --version" "npm: comes with Node"
-tool python3 "python3 --version" "Python 3: some repos and site builds"
+if [ $os = windows ]; then tool python "python --version" "Python 3: some repos and site builds"
+else tool python3 "python3 --version" "Python 3: some repos and site builds"; fi
 tool yarn "yarn --version" "Yarn: installs packages in repos that use it (IMS, design-system work); corepack enable"
 tool gh "gh --version" "GitHub CLI: clones repos, opens PRs"
 tool jq "jq --version" "jq: reads JSON in hooks"
 tool aws "aws --version" "AWS CLI: only for repos that need AWS (S3, CodeArtifact)"
-tool docker "docker --version" "Docker/OrbStack: only if a repo runs its services in containers"
-tool mysql "mysql --version" "MySQL client: only for a local database copy (brew install mysql@8.4)"
-tool redis-server "redis-server --version" "Redis: only for repos whose backend needs it locally (brew install redis)"
-if [ -d "/Applications/OpenVPN Connect.app" ] || [ -d "/Applications/OpenVPN Connect/OpenVPN Connect.app" ]; then
+tool docker "docker --version" "Docker (OrbStack on a Mac, Docker Desktop on Windows): containers; on Windows also the local MySQL and Redis"
+if [ $os = windows ]; then
+  tool mysql "mysql --version" "MySQL client: only for a local database copy (the database itself runs in Docker)"
+  if has redis-cli || docker ps --format '{{.Names}}' 2>/dev/null | grep -qx local-redis; then line ok redis "local"; else line missing redis "Redis: only for backends that need it (Docker container local-redis)"; fi
+else
+  tool mysql "mysql --version" "MySQL client: only for a local database copy (brew install mysql@8.4)"
+  tool redis-server "redis-server --version" "Redis: only for repos whose backend needs it locally (brew install redis)"
+fi
+if [ -d "/Applications/OpenVPN Connect.app" ] || [ -d "/Applications/OpenVPN Connect/OpenVPN Connect.app" ] \
+  || [ -d "/c/Program Files/OpenVPN Connect" ] || [ -d "/c/Program Files (x86)/OpenVPN Connect" ]; then
   line ok "OpenVPN Connect" "installed"
 else line missing "OpenVPN Connect" "VPN client for the non-prod network"; fi
 

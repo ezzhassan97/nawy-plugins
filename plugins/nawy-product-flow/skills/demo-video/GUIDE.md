@@ -44,6 +44,6 @@ About 25 seconds. Change anything before I render stills?
 5. It renders the MP4 and gives you the path with one line per scene.
 
 ## Good to know
-- Renders locally: Swift on a Mac, or JavaScript (Node) anywhere; setup asks which.
+- Renders locally: Swift on a Mac, or JavaScript (Node) anywhere; on Windows always JavaScript, on a Mac setup asks which.
 - Silent by default: no music or voice-over unless you ask; paid AI video or voice needs a cost and a yes first.
 - `weekly-review` uses it for each feature's demo; `release-announce` offers a launch film.

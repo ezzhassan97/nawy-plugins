@@ -17,8 +17,9 @@ describes entry points, behaviour, data and rules. Product: from the config's `p
 
 - **Screenshots**: go through each slowly with `references/reading-designs.md` (entry point, search and filters,
   sorting, group by, columns, row and bulk actions, pop-ups and forms, states).
-- **A recording**: `swift <this skill>/scripts/video_frames.swift <video> <out-folder> [every-seconds] [max-frames]`
-  (defaults 2 s, 40), then read the frames in order as a flow. No Swift → ask for screenshots.
+- **A recording**: Mac: `swift <this skill>/scripts/video_frames.swift <video> <out-folder> [every-seconds] [max-frames]`
+  (defaults 2 s, 40). Windows, or no Swift: `ffmpeg -i <video> -vf fps=1/2 -frames:v 40 <out-folder>/frame-%03d.png`
+  (install: `../../references/os.md`). Then read the frames in order as a flow. Neither → ask for screenshots.
 - **A description** outranks what screenshots suggest. **No design**: triggers, rules, which records, old → new
   mapping, how to verify.
 - Never invent behaviour: write the point with "(to confirm)" and ask after.

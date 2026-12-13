@@ -2,7 +2,7 @@
   "description": "Safety net: blocks merging or approving PRs, pushing to protected branches, merging shared PR branches into feature branches, and deploying.",
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.mjs\"" } ] }
+      { "matcher": "Bash|PowerShell", "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.mjs\"" } ] }
     ]
   }
 }

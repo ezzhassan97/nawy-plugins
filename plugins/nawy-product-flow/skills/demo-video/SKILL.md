@@ -28,7 +28,8 @@ Two renderers in `scripts/`, one storyboard format, the same video:
 | Needs | Apple's Command Line Tools: check `swift --version`; if missing, `xcode-select --install` (an Apple download of 1-2 GB) | Node 18+ (`node --version`; from nodejs.org), and once, `npm install` in `scripts/` (two packages, ~100 MB) |
 | Run with | `swift <scripts>/demo_video.swift …` | `node <scripts>/demo_video.mjs …` |
 
-Use `video.renderer` from `~/.claude/nawy/config.json` when set. Otherwise ask which they prefer, say
+Use `video.renderer` from `~/.claude/nawy/config.json` when set. On Windows (`uname -s` = `MINGW…`/`MSYS…`) it is always
+JavaScript: save `node` without asking. On a Mac otherwise ask which they prefer, say
 what each needs, and save the answer in the config. On the JavaScript renderer's first run, if it reports ffmpeg missing
 (recent npm versions block its download step), run `npm approve-scripts ffmpeg-static && npm rebuild ffmpeg-static`
 in `scripts/`.

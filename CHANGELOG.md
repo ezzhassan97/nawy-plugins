@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.6.0 — 2026-12-13
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- **Mac and Windows.** The plugins detect the computer they run on and change only what differs: installing tools
+  (Homebrew on a Mac, `winget` on Windows), the local MySQL and Redis (Homebrew services or Docker containers), the
+  VPN steps, frames from a screen recording (Swift or ffmpeg), the video renderer (always JavaScript on Windows).
+  One table holds every difference: `references/os.md`.
+- `dev-flow.mjs` works on Windows (in Git Bash): port and running-server checks use `netstat` there instead of `lsof`
+  (before, every port looked free on Windows, so `end` could remove a copy whose server was still running), commands
+  run in Git Bash, the VPN route check knows Windows adapters. New `node scripts/dev-flow.mjs port <port>` checks a
+  local port the same way on both. `localDb.start` and `startGuards[].run` can be `{"mac": …, "windows": …}`.
+- The safety hook also checks PowerShell commands on Windows.
+- A GitHub check runs the scripts and a full start → end cycle on a Mac and on Windows for every change.
+
 ## 2.5.3 — 2026-12-12
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

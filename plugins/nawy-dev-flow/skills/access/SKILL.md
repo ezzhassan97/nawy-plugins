@@ -39,9 +39,9 @@ check from step 1 again. Wait for them between steps; one step at a time.
    browser; they run it) → `gh auth setup-git` → NawyRE invitation (infra channel) → `/repo-access` per repo.
 2. **AWS** (skip unless a repo uses S3 / CodeArtifact / other AWS directly): invitation → portal password + MFA →
    role request (infra channel or the TEAM app). Region `eu-central-1`.
-3. **VPN**: `/add-vpn-user` → `nawy-non-prod` → install OpenVPN Connect (offer `brew install --cask
-   openvpn-connect`, ask first) → import the profile from the guide link the bot sends → allow it in the background
-   (Mac Login Items) → connect.
+3. **VPN**: `/add-vpn-user` → `nawy-non-prod` → install OpenVPN Connect (its command for this OS in
+   `../../references/os.md`, ask first) → import the profile from the guide link the bot sends → Mac: allow it in the
+   background (Login Items); Windows: nothing to allow, it sits in the tray → connect.
 4. **SSH key** (only with tunnels): no key → with their OK `ssh-keygen -t ed25519 -C "<name> laptop" -N "" -f
    ~/.ssh/id_ed25519`; show `cat ~/.ssh/id_ed25519.pub` (public, safe) → the bot's add-SSH-key command →
    `/ssh-info <env>` for the bastion host → into `dev-flow.json` `tunnels` (the `db` skill).
@@ -58,7 +58,7 @@ Done → `node scripts/dev-flow.mjs doctor` in the workspace; every ✗ maps to 
 |---|---|---|
 | "Your password has expired", "Access denied for user" | DB user (every 7 days) | `/db-access` again → new password into `.env` → Claude copies the DB keys to the copies on staging (`db` skill) |
 | `ExpiredToken`, `CredentialsProviderError`, `security token … expired` | AWS keys (hours) | fresh keys from the AWS access portal pasted by them into `~/.aws/credentials` under the same profile (or `aws sso login --profile <p>` if SSO is set up), restart the backend |
-| VPN connects then times out | VPN password or background permission | Login Items → allow OpenVPN; else `/add-vpn-user` again |
+| VPN connects then times out | VPN password, or (Mac) background permission | Mac: Login Items → allow OpenVPN; Windows: another VPN or antivirus blocking it; else `/add-vpn-user` again |
 | "Permission denied (publickey)" | SSH key removed from bastions | re-add the public key with the bot |
 | `Repository not found` / 403 on clone or push | repo access or wrong GitHub account | `/repo-access`; check `github.account` in config is the NawyRE one |
 | Error 1129 "blocked because of many connection errors" | someone probed the tunnel | infra channel: ask SRE to flush hosts; never probe again (`db` skill) |

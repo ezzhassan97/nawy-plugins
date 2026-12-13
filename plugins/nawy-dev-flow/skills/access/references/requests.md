@@ -38,12 +38,14 @@ You need a GitHub account (a new one with your @nawy.com email is the usual choi
 1. In the SRE Bot: `/add-vpn-user` → environment `nawy-non-prod` (never `nawy-prod` for product work). The bot
    DMs your username and password, and the connection guide link
    (https://docs.cooingestate.com/infra/vpn/openvpn-connection.html) which has the profile to import.
-2. Install **OpenVPN Connect** (openvpn.net → Download → macOS; or `brew install --cask openvpn-connect`).
+2. Install **OpenVPN Connect** (openvpn.net → Download → macOS or Windows; or Mac `brew install --cask openvpn-connect`,
+   Windows `winget install --id OpenVPNTechnologies.OpenVPNConnect -e`).
 3. Import the profile from the guide, sign in with the bot's username and password (you type them in the app).
 4. Mac: System Settings → General → Login Items & Extensions → Allow in the Background → turn on OpenVPN.
-   (Without it the connection times out; seen 2026-10.)
+   (Without it the connection times out; seen 2026-10.) Windows: nothing to allow; the first connect may ask an admin
+   "Yes" for its network driver.
 5. Times out anyway → run `/add-vpn-user` again (it resets the password) and retry; still failing → post
-   `@<SRE team> OpenVPN can not connect, keeps timing out, Mac, nawy-non-prod`.
+   `@<SRE team> OpenVPN can not connect, keeps timing out, <Mac or Windows>, nawy-non-prod`.
 
 ## 4. SSH key on the bastions (tunnels to staging/testing databases)
 

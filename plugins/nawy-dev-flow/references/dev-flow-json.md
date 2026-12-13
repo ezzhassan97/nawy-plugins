@@ -58,7 +58,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
   "tunnels": [
     { "name": "staging MySQL", "port": 3308, "via": "ec2-user@bastion.example.com", "to": "db.internal.example.com:3306" }
   ],
-  "localDb": { "name": "local MySQL", "port": 3307, "start": "brew services start mysql@8.4" },
+  "localDb": { "name": "local MySQL", "port": 3307, "start": { "mac": "brew services start mysql@8.4", "windows": "docker start local-mysql" } },
   "startGuards": [
     { "name": "cron locks", "run": "sh scripts/hold-cron-locks.sh" }
   ],
@@ -133,7 +133,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `repos[].health` | start | a path that answers 200 when the app is up |
 | `repos[].deployWorkflow` | uat-start | the GitHub Actions workflow that deploys `branches.uat`; optional |
 | `tunnels` | script | SSH tunnels the local apps need: local `port`, through `via`, to `to`. Bastion unreachable and the host routed through the VPN → the script forwards the same local port straight through the VPN (`"vpn": false` turns that off) |
-| `localDb` | script, start | optional: a database on this computer that new copies use (point the backend's DB keys at it in `repos[].env`); `start` is how to start it when it is down |
+| `localDb` | script, start | optional: a database on this computer that new copies use (point the backend's DB keys at it in `repos[].env`); `start` is how to start it when it is down: a string, or `{"mac": …, "windows": …}` when it differs per OS |
 | `startGuards` | script | optional: commands run at every start before the apps start, e.g. holding the scheduled jobs' locks so a local backend never runs them against shared data; a failure means don't start the backend |
 | `migrations` | start, end | optional: the repo (one of `repos`, usually `onDemand`) and folder where schema changes are written, the commands that apply and undo them on the **local** database only, and who reviews that PR. No `migrations` → a schema change stops the work and goes to the tech lead |
 | `health.out` | health | where health writes its reports (default `<product-workspace>/outputs/health`, see `workspace-layout.md`) |

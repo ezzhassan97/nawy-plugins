@@ -1,0 +1,71 @@
+# Runs the OS-dependent scripts on a Mac and on Windows (Git Bash), so a change that works on one and breaks the other
+# is caught before teammates update: the safety hook, the port check, machine-check, and a full start → end cycle of
+# dev-flow.mjs on a throwaway repo (copy, ports, launch entry, guard, the server stopped by end).
+name: Mac and Windows check
+on:
+  push:
+    paths: ['plugins/**', '.github/workflows/os-check.yml']
+  pull_request:
+    paths: ['plugins/**', '.github/workflows/os-check.yml']
+  workflow_dispatch:
+jobs:
+  scripts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Safety hook and syntax
+        run: |
+          node plugins/nawy-dev-flow/scripts/guard.mjs --test
+          node --check plugins/nawy-dev-flow/scripts/dev-flow.mjs
+          sh -n plugins/nawy-dev-flow/scripts/ims-cron-locks.sh
+          sh -n plugins/nawy-dev-flow/scripts/machine-check.sh
+      - name: machine-check names the OS
+        run: |
+          sh plugins/nawy-dev-flow/scripts/machine-check.sh | tee out.txt
+          want=$([ "$RUNNER_OS" = Windows ] && echo windows || echo mac)
+          grep -qx "== OS: $want" out.txt
+      - name: Port check sees a listener and a free port
+        run: |
+          F=plugins/nawy-dev-flow/scripts/dev-flow.mjs
+          node -e "require('net').createServer().listen(45678)" & pid=$!
+          sleep 2
+          node $F port 45678 | grep -q listening
+          node $F port 45679 | grep -q free
+          kill $pid
+      - name: start, list and end on a throwaway repo
+        run: |
+          set -e
+          T=$(mktemp -d); cd "$T"
+          git config --global user.email ci@example.com; git config --global user.name ci; git config --global init.defaultBranch main
+          git init -q --bare origin.git; git clone -q origin.git app; cd app
+          printf '{"name":"app"}\n' > package.json; printf 'PORT=1\n' > .env; printf '.env\nnode_modules\n' > .gitignore
+          git add package.json .gitignore; git commit -qm init; git push -q origin main; cd ..
+          mkdir scripts; cp "$GITHUB_WORKSPACE/plugins/nawy-dev-flow/scripts/dev-flow.mjs" scripts/
+          cat > dev-flow.json <<'J'
+          {"repos":[{"name":"web","github":"x/app","clone":"app","port":4100,"preview":true,"start":"node server.js","env":{"PORT":"{port}"}}],
+           "localDb":{"name":"test db","port":45999,"start":{"mac":"MAC-START","windows":"WINDOWS-START"}},
+           "startGuards":[{"name":"guard","run":"echo guard ok"}]}
+          J
+          node scripts/dev-flow.mjs start demo demo-branch | tee out.txt
+          want=$([ "$RUNNER_OS" = Windows ] && echo WINDOWS-START || echo MAC-START)
+          grep -q "not running — $want" out.txt
+          grep -q 'guard: guard ok' out.txt
+          node scripts/dev-flow.mjs list | grep -q 'demo .*web .*demo-branch .*4101'
+          node -p "require('./.claude/launch.json').configurations[0].runtimeExecutable"
+          (cd .worktrees/demo-web && node -e "require('http').createServer().listen(4101)") & sleep 2
+          node scripts/dev-flow.mjs port 4101 | grep -q listening
+          git -C .worktrees/demo-web push -q -u origin demo-branch
+          node scripts/dev-flow.mjs end demo
+          sleep 2
+          node scripts/dev-flow.mjs port 4101 | grep -q free
+          [ ! -d .worktrees/demo-web ]

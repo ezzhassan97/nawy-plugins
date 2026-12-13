@@ -1,12 +1,12 @@
 ---
 name: workspace
-description: Sets up and keeps ONE folder structure per Nawy product on the person's Mac - <root>/<product>/repos for the code (clones, worktree copies) and <root>/<product>/product-workspace/outputs/<type>/ for everything the plugins generate, with one short AGENTS.md per folder - and a tidy mode that finds duplicate, versioned or misplaced outputs (-v2, final, copy, outputs outside the layout) and proposes merging or moving them, acting only after a yes. Use when the user says "set up my folders", "where do my files go", "tidy my workspace", "clean up duplicates", "I can't find my outputs", when setup creates the layout, or when outputs pile up. Never deletes without a list and a yes.
+description: Sets up and keeps ONE folder structure per Nawy product on the person's computer (Mac or Windows) - <root>/<product>/repos for the code (clones, worktree copies) and <root>/<product>/product-workspace/outputs/<type>/ for everything the plugins generate, with one short AGENTS.md per folder - and a tidy mode that finds duplicate, versioned or misplaced outputs (-v2, final, copy, outputs outside the layout) and proposes merging or moving them, acting only after a yes. Use when the user says "set up my folders", "where do my files go", "tidy my workspace", "clean up duplicates", "I can't find my outputs", when setup creates the layout, or when outputs pile up. Never deletes without a list and a yes.
 argument-hint: "[setup|tidy|where <type>] [product]"
 ---
 
 # Workspace
 
-In plain words: this skill decides **where things live on your Mac**. Each product gets one folder with two parts:
+In plain words: this skill decides **where things live on your computer**. Each product gets one folder with two parts:
 `repos/` (the company's code, plus the private copies you build in) and `product-workspace/outputs/` (every file the
 plugins make for you: stories, bug reports, health checks…, sorted by type). It creates those folders, tells any
 skill where to save, and tidies duplicates and strays, only after you say yes.

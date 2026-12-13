@@ -25,7 +25,7 @@ Claude:
 | Database user | SRE Bot /db-access               | 7 days     |
 | AWS keys      | AWS access portal                | hours      |
 | VPN           | SRE Bot /add-vpn-user            | until reset|
-"Password expired" → /db-access again. VPN times out → allow OpenVPN in Login Items.
+"Password expired" → /db-access again. VPN times out → on a Mac allow OpenVPN in Login Items; on Windows check another VPN or antivirus.
 Want me to walk you through it with checks? Say "walk me through access".
 ```
 ## Steps

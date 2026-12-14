@@ -138,7 +138,12 @@ on the local database only; never touch deployed things; never commit `.env` or 
 ## 7. Test run
 
 1. `cd <workspace> && node scripts/dev-flow.mjs doctor` → fix every ✗ (most map to the `access` skill).
-2. `node scripts/dev-flow.mjs start setup-check setup-check`, start the apps as `start` step 3 does, prove data flows
+2. Before the first start, review the `.env` files and access against the code instead of meeting them one crash at a
+   time (key names and hosts only): every key the code reads at startup (its env/config class) is set and not
+   commented out, including keys added after this `.env` was made (`git log -S <KEY>`); URLs have no trailing `/` when
+   the code appends a path; SDK calls at boot (S3, SQS, Cognito) have credentials, e.g. `AWS_PROFILE` on a read-only
+   role in that environment's account; the DB user can read what the copy needs (`db` skill, Option A).
+3. `node scripts/dev-flow.mjs start setup-check setup-check`, start the apps as `start` step 3 does, prove data flows
    (a list page calling the local backend with 200s). Then `node scripts/dev-flow.mjs end setup-check` and
    `git -C <clone> branch -D setup-check` in each clone.
 

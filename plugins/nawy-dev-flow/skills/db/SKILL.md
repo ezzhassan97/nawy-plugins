@@ -47,7 +47,10 @@ tech lead or the `.env`, into `dev-flow.json` `tunnels`; never into the plugin.
 Same engine and version as staging (IMS: MySQL 8.4 on 127.0.0.1:3307, same `sql_mode`: Homebrew on a Mac, a Docker container on Windows, `../../references/os.md`). Filled from a
 read-only dump of staging over the tunnel (`mysqldump --single-transaction --no-tablespaces`, big non-product tables
 without rows), restored locally; refresh weekly or when needed. Before the first dump say the rough size and time
-and get a yes. The dump file is staging data: write it to the scratchpad (never inside a repo or `product-workspace/`), never
+and get a yes. Before dumping, check the DB user's rights per table and column (`has_table_privilege`,
+`has_column_privilege`; new rights can take minutes to apply): roles often hide personal-data columns, so a full dump
+fails. Then copy the readable columns and fill hidden ones with placeholders (NULL, unique per row for unique columns,
+`{}` for JSON, an enum's first value), which also keeps personal data off the laptop. The dump file is staging data: write it to the scratchpad (never inside a repo or `product-workspace/`), never
 commit or share it, and move it to the Trash after the restore. Never dump production. Save `localDb` (port, start command for this OS) and point the
 backend's DB keys at it in `repos[].env` (key names and local values only). New copies use it; safe to experiment,
 and the only place migrations run. IMS Mongo has no local copy: all copies use the testing DocumentDB tunnel.

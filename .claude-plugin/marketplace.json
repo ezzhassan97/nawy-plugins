@@ -13,7 +13,7 @@
       "name": "nawy-dev-flow",
       "source": "./plugins/nawy-dev-flow",
       "description": "Blank Mac to a PR: onboarding and access for any Nawy product, story to its own running worktree copy, review and verification, PR for the tech lead. Plus UAT, bug scan and fix, architecture, health and AI audits, help. Never merges.",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "category": "development"
     },
     {

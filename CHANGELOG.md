@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.1 — 2026-12-14 (nawy-dev-flow)
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- Setup test run and `db`: check `.env` keys and database rights before the first start instead of meeting them one
+  crash at a time (commented-out or newly added keys, a trailing `/` on URLs the code appends to, AWS credentials for
+  SDK calls at boot, roles that hide personal-data columns: copy the readable columns and fill the rest with placeholders).
+
 ## 2.6.0 — 2026-12-13
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

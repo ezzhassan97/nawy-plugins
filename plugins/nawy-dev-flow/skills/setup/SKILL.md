@@ -11,7 +11,7 @@ multiple choice with the recommended answer first. Keep a checklist in the chat 
 
 Files: `~/.claude/nawy/config.json` (format `../../references/nawy-config.md`, plus the 2.1 keys in
 `../../references/workspace-layout.md`), `<workspace>/dev-flow.json` (format `../../references/dev-flow-json.md`), the
-built-in profiles `../../profiles/<product>.json` (IMS, E-realty). Any other product works too: discover it (step 3).
+built-in profiles `../../profiles/<product>.json` (IMS, E-realty, CMS). Any other product works too: discover it (step 3).
 
 **Already set up?** Config exists → show it as a short table, ask what to change, change only that (merge, never
 overwrite), refresh `<workspace>/scripts/` from `../../scripts/` when they differ, rerun `node scripts/dev-flow.mjs
@@ -79,7 +79,7 @@ talks to GitHub runs with `export GH_TOKEN=$(gh auth token --user <account>)` in
    - **base** (new branches start here): the default branch (`gh repo view <r> --json defaultBranchRef`), usually `main`;
    - **PR branch** (PRs open into it): the most common `baseRefName` of PRs merged in 60 days (`gh pr list --repo <r>
      --state merged --limit 50 --json baseRefName,mergedBy`) next to the profile's. Today: IMS frontend/backend →
-     `staging` (`testing` is reserved for the Postgres migration), ims-ai → `testing`, E-realty → `test`. Never
+     `staging` (`testing` is reserved for the Postgres migration), ims-ai → `testing`, E-realty → `test`, CMS → `staging`. Never
      `main`/`prod` unless that repo's leads say so;
    - **reviewer**: who merged most of those PRs, the profile's, another login, or **none** (`[]`: the PR opens
      without a reviewer and no review message is sent).

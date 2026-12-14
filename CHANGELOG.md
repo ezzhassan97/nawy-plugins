@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.2 — 2026-12-14
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- Windows fixes from a real Windows 11 setup (CMS): the VPN route check in `dev-flow.mjs` reads the network adapter's
+  description, not its name (OpenVPN Connect's adapter is usually named "Local Area Connection", so the tunnel's VPN
+  fallback never started). The hook that keeps UAT copies read-only runs on Node instead of `jq` and also catches
+  Windows paths with backslashes. `references/os.md` adds a local PostgreSQL and Redis in WSL without Docker.
+
 ## 2.6.0 — 2026-12-13
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

@@ -51,8 +51,9 @@ computer's password or an admin "Yes" are run by the person, never typed here.
 - **Node.js** 18+ with npm (runs the apps). **Python 3** (some repos).
 - **gh** (talks to GitHub). **jq** (reads JSON).
 - **Yarn** (installs packages in repos that use it, IMS included): `corepack enable` (comes with Node).
-- Only when the database choice needs them: a local **MySQL** and **Redis** (Mac: Homebrew; Windows: Docker
-  containers, so Docker too).
+- Only when the database choice needs them: a local **MySQL** or **PostgreSQL** (the version staging runs) and
+  **Redis** (Mac: Homebrew; Windows: PostgreSQL from `winget`, MySQL and Redis as Docker containers, or Redis in WSL
+  without Docker; see `../../references/os.md`).
 - **OpenVPN Connect** (non-prod network), only if the product needs the VPN.
 - **Docker** (containers): only if a repo needs `docker-compose*.yml` to run locally, or on Windows for the local
   databases. **AWS CLI**: only if the access step says so.
@@ -119,10 +120,11 @@ talks to GitHub runs with `export GH_TOKEN=$(gh auth token --user <account>)` in
 3. `<workspace>/dev-flow.json`: the profile (or the discovered facts) merged with the answers; **every repo gets its own
    `base`, `pr` and `reviewers`**. Drop the profile's `_about`, `flow`, `notes`, `stack`, `databases`, `access`;
    keep `rules`. Show it.
-4. `<workspace>/.claude/settings.json` (merge): the hook that keeps UAT copies read-only:
+4. `<workspace>/.claude/settings.json` (merge): the hook that keeps UAT copies read-only (Node, so it needs no `jq`
+   and also catches Windows paths written with backslashes):
    ```json
    { "hooks": { "PreToolUse": [ { "matcher": "Edit|Write|NotebookEdit", "hooks": [ { "type": "command",
-     "command": "jq -r '.tool_input.file_path // .tool_input.notebook_path // \"\"' | grep -q '/\\.worktrees/uat-' && { echo 'UAT copies (.worktrees/uat-*) are read-only: UAT never changes code.' >&2; exit 2; } || exit 0" } ] } ] } }
+     "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{let p='';try{const t=JSON.parse(d).tool_input||{};p=String(t.file_path||t.notebook_path||'').replace(/\\\\\\\\/g,'/')}catch{}if(p.includes('/.worktrees/uat-')){console.error('UAT copies (.worktrees/uat-*) are read-only: UAT never changes code.');process.exit(2)}process.exit(0)})\"" } ] } ] } }
    ```
 5. `<workspace>/CLAUDE.md` (create, or update only its nawy section): product, repos table with base → PR branch and
    reviewer, the commands, and the safety rules below.

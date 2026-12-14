@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.1 — 2026-12-14
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- **CMS profile.** `profiles/cms.json` for CMS (Campaigns Management, Jira CM): cms-frontend and cms-backend, `main` →
+  PR into `staging`, the testing Postgres tunnel, a local PostgreSQL 18 and Redis, CodeArtifact installs, migrations
+  and the squad's rules. Built from the first working CMS workspace (Windows 11). New start guard
+  `scripts/redis-wsl-up.sh`: Redis 7 in WSL Ubuntu on Windows, no Docker needed.
+
 ## 2.6.0 — 2026-12-13
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.

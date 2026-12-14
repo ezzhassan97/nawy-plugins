@@ -1,0 +1,147 @@
+{
+  "_about": "CMS (Campaigns Management) repo profile. /nawy-dev-flow:setup merges it with the person's answers into <workspace>/dev-flow.json (format: references/dev-flow-json.md). Built from the first working CMS workspace (Windows 11, 2026-12-14). Facts only, never secrets: .env files come from the tech lead, logins from the SRE Bot.",
+  "product": "CMS",
+  "jira": {
+    "project": "CM",
+    "board": 31,
+    "codeReviewerField": "customfield_10095",
+    "developmentField": "customfield_10000",
+    "statuses": {
+      "start": "In Progress",
+      "review": "Code Review",
+      "uat": ["Product UAT"],
+      "passed": "Ready for Deployment",
+      "returned": "Returned for Fix",
+      "released": "Ready for Deployment",
+      "done": "Done"
+    }
+  },
+  "branches": {
+    "base": "main",
+    "pr": "staging",
+    "uat": "staging",
+    "protected": ["main", "staging", "testing", "dev", "prod"],
+    "pattern": "feat/{KEY}-{n}-{Title-Words}"
+  },
+  "flow": [
+    "Every branch starts from the latest main; frontend and backend use the same branch name feat/CM-<n>-<Title-Words> (fix/… for bugs).",
+    "PRs from cms-frontend and cms-backend go into staging (a push to staging deploys staging). Never into main, testing, dev or prod; leads promote.",
+    "Never merge staging (or main) into a feature branch."
+  ],
+  "repos": [
+    {
+      "name": "frontend",
+      "github": "NawyRE/cms-frontend",
+      "clone": "cms-frontend",
+      "base": "main",
+      "pr": "staging",
+      "stack": "React, Vite, TypeScript",
+      "install": "npm ci --no-audit --no-fund --//nawy-872712267052.d.codeartifact.eu-central-1.amazonaws.com/npm/npm-store/:_authToken=$(aws codeartifact get-authorization-token --profile nawy --domain nawy --domain-owner 872712267052 --region eu-central-1 --query authorizationToken --output text)",
+      "start": "npx vite --port {port} --strictPort",
+      "port": 2999,
+      "preview": true,
+      "env": {
+        "VITE_BACKEND": "http://localhost:{port:backend}",
+        "VITE_COGNITO_REDIRECT_URI": "http://localhost:{port}/authorize"
+      },
+      "checks": ["npm run lint", "npm run typecheck", "npm run build"],
+      "deployWorkflow": "deploy-on-s3-staging.yml",
+      "notes": "Google/Microsoft sign-in only returns to http://localhost:3000/authorize. The base port is 2999 so the first work copy gets 3000; a second parallel copy can only use phone sign-in. The install reads @ums packages from CodeArtifact (registry in the repo's .npmrc): needs the AWS profile 'nawy' signed in (aws sso login --profile nawy)."
+    },
+    {
+      "name": "backend",
+      "github": "NawyRE/cms-backend",
+      "clone": "cms-backend",
+      "base": "main",
+      "pr": "staging",
+      "stack": "NestJS, TypeORM on PostgreSQL 18, Redis",
+      "install": "npm ci --no-audit --no-fund --//nawy-872712267052.d.codeartifact.eu-central-1.amazonaws.com/npm/npm-store/:_authToken=$(aws codeartifact get-authorization-token --profile nawy --domain nawy --domain-owner 872712267052 --region eu-central-1 --query authorizationToken --output text)",
+      "start": "npm run start:dev",
+      "port": 3010,
+      "health": "/health",
+      "env": {
+        "SERVER_PORT": "{port}",
+        "CONSUMER_MACHINE": "no",
+        "AWS_PROFILE": "nawy-testing"
+      },
+      "checks": ["npx tsc --noEmit", "npm run lint", "npx jest --onlyChanged --maxWorkers=2"],
+      "deployWorkflow": "build-image-staging-from-staging.yml",
+      "notes": "CONSUMER_MACHINE=no plus a local Redis keeps a local backend from consuming shared SQS queues or running scheduled jobs on shared data. AWS_PROFILE nawy-testing (read-only) is for the permission rules in S3. UMS_BACKEND_API_URL in .env must have no trailing slash. Never run the whole jest suite or two jest runs at once (memory)."
+    }
+  ],
+  "review": {
+    "github": ["mostafa-abdelmotaal-11", "ahmed-hesham-1"],
+    "removeAutoReviewers": true,
+    "notes": "Both review CMS frontend and backend PRs; setup looks up their Jira and Slack ids. CONFIRM WITH OWNER."
+  },
+  "tunnels": [
+    {
+      "name": "CMS testing Postgres (read-only use: copy to local)",
+      "port": 1111,
+      "via": "ec2-user@bastion.testing.kafrelmatloob.com",
+      "to": "postgres-v2-testing-db-private.cku1zd9a2ola.eu-central-1.rds.amazonaws.com:5432"
+    }
+  ],
+  "localDb": {
+    "name": "local PostgreSQL 18",
+    "port": 5432,
+    "start": {
+      "mac": "brew services start postgresql@18",
+      "windows": "net start postgresql-x64-18 (admin PowerShell)"
+    }
+  },
+  "startGuards": [
+    {
+      "name": "local Redis",
+      "run": {
+        "mac": "brew services start redis >/dev/null 2>&1; redis-cli ping",
+        "windows": "sh scripts/redis-wsl-up.sh"
+      },
+      "why": "The backend's scheduled jobs must use this computer's Redis, never a shared one. Windows: Redis 7 in WSL Ubuntu (no Docker needed); the guard starts it and keeps WSL awake."
+    }
+  ],
+  "migrations": {
+    "repo": "backend",
+    "dir": "src/database/migrations",
+    "up": "npx typeorm-ts-node-commonjs migration:run -d src/config/migration.config.ts",
+    "down": "npx typeorm-ts-node-commonjs migration:revert -d src/config/migration.config.ts",
+    "reviewers": ["mostafa-abdelmotaal-11", "ahmed-hesham-1"],
+    "notes": "Only with the owner's explicit yes, then the tech lead's; run on the local database only."
+  },
+  "databases": [
+    {
+      "name": "testing PostgreSQL (shared)",
+      "localPort": 1111,
+      "kind": "postgres",
+      "access": "SSH tunnel through the testing bastion, or the non-prod OpenVPN when the bastion is unreachable (dev-flow.mjs tunnels forwards through the VPN route). A personal testing DB user from the SRE Bot (/db-access). Used only to copy into the local database, never written to."
+    },
+    {
+      "name": "local PostgreSQL 18 (recommended)",
+      "localPort": 5432,
+      "kind": "postgres",
+      "access": "PostgreSQL 18 on 127.0.0.1:5432, the same major version as testing (Mac: brew install postgresql@18; Windows: winget install --id PostgreSQL.PostgreSQL.18 -e). The testing DB role cannot read personal-data columns, so a plain pg_dump fails: the copy must list readable columns per table and fill the hidden ones with placeholders. Schema experiments and migrations run here only."
+    }
+  ],
+  "access": {
+    "needs": ["github", "vpn", "ssh", "db", "env", "aws"],
+    "repoAccess": ["cms-frontend", "cms-backend"],
+    "dbAccess": [
+      { "system": "CMS", "environment": "Testing", "type": "Read access", "for": "the testing Postgres (tunnel 1111), only to copy it to the local database" }
+    ],
+    "aws": "Profile 'nawy' (main account, SSO) for the CodeArtifact token every install needs; profile 'nawy-testing' (read-only) for the local backend's AWS_PROFILE. Both expire: aws sso login --profile nawy."
+  },
+  "neverProbe": "Never check a tunnel by connecting through it; check only the local listener: node scripts/dev-flow.mjs port <port>.",
+  "rules": [
+    "Never merge or approve a PR; never push to main, staging, testing, dev or prod.",
+    "Every piece of work ends in a PR into staging; never merge staging (or main) into a feature branch.",
+    "Database schema changes: stop and ask me, then the tech lead, before writing one; migrations run on the local database only.",
+    "Never touch deployed things (staging, production, AWS queues, shared Redis).",
+    "Never commit .env files or secrets.",
+    "Commit messages follow the repo rule: feat[CM-1234]: … or fix[CM-1234]: … (story number from the branch).",
+    "cms-backend tests: never run the whole jest suite or two jest runs at once (memory); run only the changed specs.",
+    "The local backend keeps CONSUMER_MACHINE=no and a local Redis, so it never consumes shared SQS queues or runs scheduled jobs on shared data.",
+    "Read each repo's own rules first (AGENTS.md / CLAUDE.md, .claude/skills).",
+    "Google/Microsoft sign-in only returns to http://localhost:3000/authorize: the first work copy gets frontend port 3000; a second parallel copy can only use phone sign-in.",
+    "cms-backend rewrites src/i18n/i18n.d.ts (line endings only) on every start on Windows: if git shows it as the only change, restore it with git checkout -- src/i18n/i18n.d.ts; never commit it alone."
+  ]
+}

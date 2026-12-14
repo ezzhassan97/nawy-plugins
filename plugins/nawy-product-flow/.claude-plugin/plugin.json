@@ -1,6 +1,6 @@
 {
   "name": "nawy-product-flow",
-  "version": "2.6.0",
+  "version": "2.6.2",
   "description": "The product side for Nawy squads: guided onboarding and help, user stories filed to Jira, ideation, PRDs, quarter planning and QBRs on impact, roadmaps, weekly and monthly reviews, standups, product data analysis, Mixpanel audits, backlog grooming, designs and prototypes as Claude artifacts (design system: nawy-design-flow), animated visual specs, release announcements, demo and launch videos, AI opportunities, and publishing to the product workspace site.",
   "author": {
     "name": "Ezz Hassan"

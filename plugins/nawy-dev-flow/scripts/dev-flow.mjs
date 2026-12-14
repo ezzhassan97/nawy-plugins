@@ -151,8 +151,9 @@ function viaVpn(host) {
 	if (!/^[A-Za-z0-9.-]+$/.test(host)) return false;
 	try {
 		if (WIN) {
-			const ps = `$ip = (Resolve-DnsName -Name '${host}' -Type A -ErrorAction Stop | Where-Object IPAddress | Select-Object -First 1).IPAddress; (Find-NetRoute -RemoteIPAddress $ip | Where-Object InterfaceAlias | Select-Object -First 1).InterfaceAlias`;
-			return /openvpn|tap|wintun|tun/i.test(sh('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps]));
+			// The adapter's description, not its name: OpenVPN Connect's TAP adapter is usually named "Local Area Connection".
+			const ps = `$ip = (Resolve-DnsName -Name '${host}' -Type A -ErrorAction Stop | Where-Object IPAddress | Select-Object -First 1).IPAddress; $i = (Find-NetRoute -RemoteIPAddress $ip | Where-Object InterfaceIndex | Select-Object -First 1).InterfaceIndex; (Get-NetAdapter -InterfaceIndex $i -IncludeHidden).InterfaceDescription`;
+			return /openvpn|tap-windows|wintun|wireguard/i.test(sh('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps]));
 		}
 		const ip = sh('dscacheutil', ['-q', 'host', '-a', 'name', host]).match(/ip_address: (\S+)/)?.[1];
 		return !!ip && /interface: utun/.test(sh('route', ['-n', 'get', ip]));

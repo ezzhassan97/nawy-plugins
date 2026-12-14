@@ -31,7 +31,9 @@ After a `winget` install, open a new terminal (or restart Claude Code) so the ne
 | | Mac | Windows |
 |---|---|---|
 | Local MySQL (same version and `sql_mode` as staging) | `brew install mysql@8.4`; port in `my.cnf`; start `brew services start mysql@8.4` | Docker: `docker run -d --name local-mysql --restart unless-stopped -p 127.0.0.1:<port>:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.4 --sql-mode="<staging's>"`; start `docker start local-mysql` |
+| Local PostgreSQL (same major version as staging, e.g. 18) | `brew install postgresql@18`; start `brew services start postgresql@18` | `winget install --id PostgreSQL.PostgreSQL.18 -e` (the person runs it: it asks an admin "Yes" and a password for the `postgres` user); a Windows service `postgresql-x64-18` that starts with the PC; start `net start postgresql-x64-18` in an admin PowerShell |
 | Local Redis | `brew install redis`; start `brew services start redis` | `docker run -d --name local-redis --restart unless-stopped -p 127.0.0.1:6379:6379 redis:7`; start `docker start local-redis` |
+| Local Redis without Docker | — | Redis 7 in WSL: `wsl --install -d Ubuntu`, then `wsl -d Ubuntu -u root sh -c "apt-get update && apt-get install -y redis-server"`; start `wsl -d Ubuntu -u root service redis-server start`. WSL stops an idle distro (and Redis with it), so use a start guard that starts it and keeps WSL awake (`scripts/redis-wsl-up.sh`, with the CMS profile) |
 | Dump staging / restore locally | `mysqldump` / `mysql` on the Mac (from `mysql@8.4`) | the same commands inside the container: `docker exec local-mysql mysqldump -h host.docker.internal -P <tunnel port> …` and `docker exec -i local-mysql mysql … < <dump>` (the container reaches the tunnel through `host.docker.internal`) |
 | After a restart | `brew services` restarts them | Docker Desktop must be running; `--restart unless-stopped` brings the containers back |
 

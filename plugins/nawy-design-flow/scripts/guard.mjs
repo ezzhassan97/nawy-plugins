@@ -5,13 +5,29 @@
 // Identical copy in both plugins (scripts/validate.sh checks). Self-check: node scripts/guard.mjs --test
 // ponytail: a token scan, not a shell parser; quoting tricks can slip past it. It is a net, the skills are the rules.
 
+import {existsSync, readFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const PROTECTED = new Set(['main', 'master', 'staging', 'test', 'testing', 'prod', 'production', 'dev', 'uae-main', 'uae-testing']);
+const PROTECTED = ['main', 'master', 'staging', 'test', 'testing', 'prod', 'production', 'dev', 'uae-main', 'uae-testing'];
 const SHARED = new Set(['staging', 'test', 'testing', 'prod', 'production', 'uae-testing']); // never merged into a feature branch
+// The workspace's dev-flow.json (written by setup) names its protected branches; without one, the safe default.
+export function protectedFor(cwd) {
+	for (let dir = cwd; dir; dir = dirname(dir) === dir ? '' : dirname(dir)) {
+		const file = join(dir, 'dev-flow.json');
+		if (!existsSync(file)) continue;
+		try {
+			const list = JSON.parse(readFileSync(file, 'utf8')).branches?.protected;
+			return new Set(Array.isArray(list) ? list : PROTECTED);
+		} catch {
+			break;
+		}
+	}
+	return new Set(PROTECTED);
+}
 const ref = (t) => t.replace(/^\+/, '').split(':').pop().replace(/^refs\/heads\//, '').replace(/^origin\//, '');
 
-export function why(command) {
+export function why(command, protectedBranches = new Set(PROTECTED)) {
 	for (const part of command.split(/&&|\|\||[;|\n]/)) {
 		const t = part.trim().split(/\s+/);
 		const at = (...w) => w.every((x, i) => t[i] === x);
@@ -24,7 +40,7 @@ export function why(command) {
 			const args = g.slice(1).filter((x) => !x.startsWith('-'));
 			if (g[0] === 'push') {
 				const refs = args.slice(1); // after the remote
-				const bad = refs.map(ref).find((r) => PROTECTED.has(r));
+				const bad = refs.map(ref).find((r) => protectedBranches.has(r));
 				if (bad) return `Never push to ${bad}: push your own branch and open a PR.`;
 			}
 			if (g[0] === 'merge' || g[0] === 'pull' || g[0] === 'rebase') {
@@ -44,6 +60,8 @@ if (process.argv[2] === '--test') {
 	const allowed = ['git push -u origin IMS-1234-main-page', 'gh pr create --base staging --head IMS-1-x', 'git pull origin main',
 		'git fetch origin staging', 'git log origin/staging', 'gh pr view 4', 'git merge-tree --write-tree origin/staging HEAD',
 		'git checkout -b IMS-2-test-page origin/main'];
+	const own = new Set(['main', 'staging']); // a workspace whose dev-flow.json leaves testing open
+	if (why('git push origin abc123:refs/heads/testing', own) || !why('git push origin staging', own)) blocked.push('protected list ignored');
 	const bad = [...blocked.filter((c) => !why(c)), ...allowed.filter((c) => why(c))];
 	console.log(bad.length ? `✗ wrong: ${bad.join(' | ')}` : `✓ guard ok (${blocked.length} blocked, ${allowed.length} allowed)`);
 	process.exit(bad.length ? 1 : 0);
@@ -54,10 +72,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 	process.stdin.on('data', (d) => (input += d));
 	process.stdin.on('end', () => {
 		let command = '';
+		let cwd = process.cwd();
 		try {
-			command = JSON.parse(input).tool_input?.command ?? '';
+			const event = JSON.parse(input);
+			command = event.tool_input?.command ?? '';
+			cwd = event.cwd ?? cwd;
 		} catch {}
-		const reason = command && why(command);
+		const reason = command && why(command, protectedFor(cwd));
 		if (reason) {
 			console.error(`Blocked by nawy safety rules: ${reason}`);
 			process.exit(2);

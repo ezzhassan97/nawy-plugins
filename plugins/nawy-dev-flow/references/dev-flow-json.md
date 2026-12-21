@@ -13,6 +13,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
     "base": "main",
     "pr": "staging",
     "uat": "staging",
+    "test": null,
     "protected": ["main", "staging", "prod"],
     "pattern": "{KEY}-{n}-{Title-Words}"
   },
@@ -116,7 +117,8 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `branches.base` | script | new branches start from the latest `origin/<base>` |
 | `branches.pr` | end | PRs go into this branch (a repo's own `pr` wins) |
 | `branches.uat` | script, uat | what the staging deploy runs; UAT copies are made from it |
-| `branches.protected` | end | never pushed to, never merged into |
+| `branches.test` | end | optional: the branch work is merged into first (no PR) for the tester, e.g. `"testing"`; `null` = PRs go straight to `pr` |
+| `branches.protected` | end, guard | never pushed to, never merged into; the safety hook reads it from this file (without one it protects main, staging, testing, prod and the like). Leave `branches.test` out of it |
 | `branches.pattern` | start | `{KEY}` the Jira project key, `{n}` the story number, `{Title-Words}` the title, hyphenated |
 | `repos[].name` | all | short name; copies are `.worktrees/<folder>-<name>` |
 | `repos[].base`, `repos[].pr` | script, start, end | this repo's own start branch and PR branch. Setup asks for both per repo and writes them on every repo; `branches.base` / `branches.pr` are only the fallback |
@@ -139,6 +141,7 @@ workspace is the folder holding the main clones, `scripts/dev-flow.mjs`, `.workt
 | `health.out` | health | where health writes its reports (default `<product-workspace>/outputs/health`, see `workspace-layout.md`) |
 | `jira.developmentField` | end | the story's Development field (the branches and PRs GitHub for Jira links); null if the site has none |
 | `db` | script `sql` | optional; read data for UAT with the main clone's driver (`mysql2` or `pg`) and env keys, inside a read-only transaction |
+| `jira.statuses.testing` / `retest` / `staging` | end | with `branches.test`: the status after the merge into it, after a fix merged again, and the one the tester sets when it passes (then the PRs open) |
 | `jira.*` | start, end, uat | the site, project, you, the Code Reviewer field (null if the project has none), the statuses each step moves to |
 | `review.*` | end | who reviews: GitHub logins, whether to remove CODEOWNERS auto-added reviewers, their Jira id, their Slack DM |
 | `prod.app`, `jira.statuses.released` / `done` | release-check | the live app (looked at read-only), the status a released story is in and the one it moves to once checked on production |

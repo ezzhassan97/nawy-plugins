@@ -3,17 +3,22 @@
   "product": "IMS",
   "jira": {
     "project": "IMS",
-    "board": 1197
+    "board": 1197,
+    "statuses": {
+      "testing": "Ready For Testing",
+      "retest": "Ready for Re-test",
+      "staging": "Ready For Staging"
+    }
   },
   "branches": {
     "base": "main",
     "pr": "staging",
     "uat": "staging",
+    "test": "testing",
     "protected": [
       "main",
       "staging",
       "prod",
-      "testing",
       "dev",
       "uae-testing"
     ],
@@ -21,10 +26,11 @@
   },
   "flow": [
     "Every branch starts from the latest main; frontend and backend use the same branch name IMS-<n>-<Title-Words>.",
-    "PRs from ims-frontend and ims-backend go into staging only (a push to staging deploys staging). Never into main, prod or testing (testing is reserved for the Postgres migration). ims-ai (brochure-extractor) is the exception: see its repo entry.",
+    "Testing first (2026-12-21): when the work is done, the branch is merged straight into testing (no PR; a push to testing deploys testing), listing-backend first when there is a migration, and the story moves to Ready For Testing. The tester comments; fixes go on the same branch and are merged into testing again (Ready for Re-test).",
+    "Once the tester passes the story (Ready For Staging), one PR per repo goes into staging from the latest branch, reviewed by Mazen and Nour Salem. Never into main or prod. ims-ai (brochure-extractor) is the exception: see its repo entry.",
     "Leads release main -> prod through promotion PRs (EG + UAE, + Iraq for the frontend). PMs never open or merge those.",
     "Adjustments after a merge: same branch, commit, push, a NEW PR into staging.",
-    "Never merge staging into a feature branch (staging is not a superset of main). Conflicts with staging are listed for the reviewer, never resolved here."
+    "Never merge staging or testing into a feature branch (neither is a superset of main). A conflict merging into testing stops for the owner; conflicts with staging are listed for the reviewer, never resolved here."
   ],
   "repos": [
     {
@@ -94,21 +100,22 @@
   ],
   "review": {
     "github": [
-      "mazenfayez"
+      "mazenfayez",
+      "nsalem95"
     ],
     "removeAutoReviewers": true,
     "autoReviewers": [
       "ahmedkoshek",
       "saeedalabbar"
     ],
-    "notes": "Mazen (mazenfayez, tech lead) is the only reviewer of IMS frontend/backend PRs (merged 152 of 208 backend and 124 of 142 frontend PRs in the last 60 days); CODEOWNERS auto-adds others, remove them."
+    "notes": "Mazen (mazenfayez, tech lead) and Nour Salem (nsalem95) review every IMS PR: frontend, backend and the listing-backend migrations (2026-12-21). CODEOWNERS auto-adds others, remove them."
   },
   "migrations": {
     "repo": "listing",
     "dir": "src/database/migrations",
     "reviewers": [
       "mazenfayez",
-      "saeedalabbar"
+      "nsalem95"
     ],
     "autoReviewers": [
       "ahmedkoshek",
@@ -119,7 +126,7 @@
       "backend",
       "frontend"
     ],
-    "notes": "A MySQL schema change is a third PR on nawy-listing-backend into its staging, merged first; the backend PR lists it under 'Depends on' with the exact DDL in Notes for the reviewer. New Mongo collections need no migration. Only with the owner's explicit yes, every time."
+    "notes": "A MySQL schema change goes to nawy-listing-backend too: merged into its testing first (that deploy runs the migration on testing's database, so the owner's yes names the DDL), later a PR into its staging, merged first; the backend PR lists it under 'Depends on' with the exact DDL in Notes for the reviewer. New Mongo collections need no migration. Only with the owner's explicit yes, every time."
   },
   "databases": [
     {

@@ -14,6 +14,18 @@ adjust and show it again; nothing leaves and the copies stay. **Never** merge, a
 (`branches.protected`), force-push (`--force`), resolve conflicts with the PR branch, deploy or run a migration
 outside local. Every GitHub command: `export GH_TOKEN=$(gh auth token --user <github.account>)` in the same shell.
 
+## Testing first (`branches.test` set)
+
+Two rounds. **`end <folder>`** (default): steps 1–3, push, then merge each repo's branch straight into `branches.test`
+(no PR), migration repo first, in a merge commit only that branch gets: `git fetch origin <test>`;
+`git merge-tree --write-tree --name-only origin/<test> HEAD` → any conflict stops for the user, never resolved here;
+else `tree=$(git merge-tree --write-tree origin/<test> HEAD)`,
+`sha=$(git commit-tree $tree -p origin/<test> -p HEAD -m "Merge branch '<branch>' into <test>")`,
+`git push origin $sha:refs/heads/<test>` (rejected → fetch and repeat, never force). A migration repo's merge runs the
+migration on that environment when it deploys: the user's own yes naming the DDL first, and wait for its deploy
+before the next repo. Story → `jira.statuses.testing` (after fixes → `retest`). No PR, no review message, copies stay.
+**`end <folder> <pr branch>`**, once the story is in `jira.statuses.staging`: the steps below as written.
+
 ## 1. What is being shipped
 
 Each `.worktrees/<folder>-<repo>`: branch, story key, commits and changes against `origin/<base>` (`repos[].base`,

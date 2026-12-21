@@ -21,7 +21,7 @@ Two rounds. **`end <folder>`** (default): steps 1–3, push, then merge each rep
 `git merge-tree --write-tree --name-only origin/<test> HEAD` → any conflict stops for the user, never resolved here;
 else `tree=$(git merge-tree --write-tree origin/<test> HEAD)`,
 `sha=$(git commit-tree $tree -p origin/<test> -p HEAD -m "Merge branch '<branch>' into <test>")`,
-`git push origin $sha:refs/heads/<test>` (rejected → fetch and repeat, never force). A migration repo's merge runs the
+`git push origin "${sha}:refs/heads/<test>"` (rejected → fetch and repeat, never force). A migration repo's merge runs the
 migration on that environment when it deploys: the user's own yes naming the DDL first, and wait for its deploy
 before the next repo. Story → `jira.statuses.testing` (after fixes → `retest`). No PR, no review message, copies stay.
 **`end <folder> <pr branch>`**, once the story is in `jira.statuses.staging`: the steps below as written.

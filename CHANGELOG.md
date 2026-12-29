@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.1 — 2026-12-29
+
+Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
+
+- Version bump so installs pick up the `end` skill fix from c36c7f6 (the testing push is quoted, so zsh keeps the
+  ref). Installs that already had 2.7.0 kept the old file, because the version had not changed.
+- From now on, every change to plugin files gets a new version number.
+
 ## 2.6.0 — 2026-12-13
 
 Update: `/plugin marketplace update nawy`, then `/reload-plugins`.
